@@ -281,7 +281,9 @@ private fun Split(game: UpdatesController) {
 private fun UpdatesPanel(game: UpdatesController, modifier: Modifier) {
     val model = game.model
     val k = game.kind
-    Column(modifier.background(Palette.panel).verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    PanelWithAction(modifier, action = {
+        PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
+    }) {
         Txt(t(k.name), Type.heading)
         Txt(t(k.description), Type.style(15, color = Palette.secondary))
         Txt(t("%@ times a year; each time open %lld min, closed %lld min; %@ changes; an answer is %lld KB.",
@@ -322,7 +324,6 @@ private fun UpdatesPanel(game: UpdatesController, modifier: Modifier) {
         }
         HDivider()
         Txt(t("We count a year: the energy of the phones, of the servers (with a PUE of %@) and of the network (by the data sent), location-based.", Format.number(model.pueHundredths / 100.0, 2)), Type.caption)
-        PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
     }
 }
 

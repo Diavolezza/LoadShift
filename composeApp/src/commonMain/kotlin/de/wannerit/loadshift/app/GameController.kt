@@ -208,6 +208,8 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     val year: Int get() = scenario.renewal?.year(currentDay.coerceAtMost(scenario.days - 1)) ?: 0
     /** New servers the budget still pays for this year. */
     val budgetLeft: Int get() = version.let { (scenario.renewal?.budgetPerYear ?: 0) - (boughtInYear[year] ?: 0) }
+    /** New servers bought for a site this year. */
+    fun boughtThisYear(site: Int): Int = version.let { renewLog.filterKeys { yearOf(it) == year }.values.sumOf { it[site] } }
     val canRenew: Boolean get() = hasRenewal && !isFinished
 
     fun changeRenewal(site: Int, delta: Int) {

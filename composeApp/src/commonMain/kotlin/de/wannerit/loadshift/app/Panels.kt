@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -364,8 +366,11 @@ private fun BatchRules(game: GameController) {
                 minus = { game.draftThreshold = maxOf(range.first, game.draftThreshold - 10) },
                 plus = { game.draftThreshold = minOf(range.last, game.draftThreshold + 10) })
         }
+        // Without effect for the other two rules: gray, and it cannot be changed.
+        val safetyCounts = game.draftKind == GameController.RuleKind.HOUR || game.draftKind == GameController.RuleKind.THRESHOLD
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { game.draftSafety = !game.draftSafety }.padding(vertical = 4.dp),
+            Modifier.fillMaxWidth().alpha(if (safetyCounts) 1f else 0.4f).clip(RoundedCornerShape(10.dp))
+                .clickable(enabled = safetyCounts) { game.draftSafety = !game.draftSafety }.padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Tick(game.draftSafety)
@@ -375,6 +380,16 @@ private fun BatchRules(game: GameController) {
             }
         }
         ApplyRow(game) { ruleText(it) }
+    }
+}
+
+/** A long panel whose button stays in view below the scrolling part (E1, E8, E9). */
+@Composable
+fun PanelWithAction(modifier: Modifier, action: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.background(Palette.panel)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        HDivider()
+        Box(Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) { action() }
     }
 }
 

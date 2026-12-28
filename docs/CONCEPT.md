@@ -1201,6 +1201,7 @@ the numbers stay so that saved stars keep their scenario):
 | D39 | One reference for every CO₂ change | "What if" compares with the reference, like the stars and the end card – no longer with the player's own run |
 | D40 | Purchases after "Play again" (B7) | the last run's purchases are filled in at the pause at the start of each year, within the budget, so the panel shows what will be bought; the first change by hand in a year drops the rest of that year's purchases from the last run; a line in the panel says how many were filled in |
 | D41 | Expected SLA before the start (B5) | the placement panel shows the SLA to expect from the daily profiles, so that a warning about a short peak can be weighed against the goal |
+| D42 | Last scenario of a track | with three stars the end card names the end of the track and offers the overview first; with fewer stars "Play again" stays first |
 
 ---
 
