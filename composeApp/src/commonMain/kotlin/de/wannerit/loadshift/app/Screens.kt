@@ -87,8 +87,8 @@ fun AboutContent(modifier: Modifier = Modifier) {
         }
         Txt(t("A simulation game for teaching Green IT, in three tracks:"), Type.body)
         for ((track, text) in listOf(
-            t("Operations") to t("Run a data center so that it serves its users reliably and emits as little CO₂ as possible – switch servers, shift work in time, cool wisely."),
-            t("Engineering") to t("Build software and architectures that do the same work with less – measure first, cache what repeats, choose the pattern that fits the problem."),
+            t("Operations") to t("Run a data center so that it serves its users reliably and emits as little CO₂ as possible: switch servers, shift work in time, cool wisely."),
+            t("Engineering") to t("Build software and architectures that do the same work with less: measure first, cache what repeats, choose the pattern that fits the problem."),
             t("Portfolio") to t("Find out where the IT emissions of a whole organization come from and decide what to change first."),
         )) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -178,7 +178,7 @@ fun ScenarioListScreen(onLexicon: () -> Unit = {}, onSelect: (Scenario) -> Unit)
                 RackIcon(if (narrow) 44.dp else 56.dp)
                 Column(Modifier.weight(1f)) {
                     Txt("Load Shift", Type.style(if (narrow) 32 else 44, FontWeight.Bold))
-                    Txt(t("Green IT – from code to portfolio"), Type.style(if (narrow) 15 else 19, color = Palette.secondary))
+                    Txt(t("Green IT from code to portfolio"), Type.style(if (narrow) 15 else 19, color = Palette.secondary))
                 }
                 if (!narrow) buttons()
             }
@@ -576,7 +576,7 @@ private fun SideCard(scenario: Scenario, texts: ScenarioTexts, onStart: () -> Un
         } else if (updates != null) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Fact(t("A delivery app on %@ phones", Format.number(updates.phones.toDouble())))
             Fact(t("%lld kinds of update, open and closed", updates.kinds.size))
-            Fact(t("We count one year – phones, servers and network, location-based"))
+            Fact(t("We count one year: phones, servers and network, location-based"))
         } else if (repatriation != null) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Fact(t("%lld applications in the cloud in Frankfurt", repatriation.apps.size))
             Fact(t("Four places: two cloud regions, a colocation, the company's own server room"))

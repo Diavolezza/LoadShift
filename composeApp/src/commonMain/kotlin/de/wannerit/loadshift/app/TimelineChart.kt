@@ -158,7 +158,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
                     }
                 }
                 axis(topTop, topBottom, scaleTop.toInt().toString())
-                val caption = if (scenario.streaming != null) t("Carbon intensity of the grid, g CO₂/kWh – dashed: forecast; green: eco mode on") else t("Carbon intensity of the grid, g CO₂/kWh – dashed: forecast")
+                val caption = if (scenario.streaming != null) t("Carbon intensity of the grid, g CO₂/kWh (dashed: forecast; green: eco mode on)") else t("Carbon intensity of the grid, g CO₂/kWh (dashed: forecast)")
                 text(if (siteName != null) "$siteName · $caption" else caption, Offset(left, topTop - 12f * density), Type.style(12, FontWeight.SemiBold))
             }
         }
@@ -174,7 +174,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             drawContract(lowTop, contractBottom)
             drawLoad(loadTop, loadBottom, future)
             drawJobs(loadBottom + gap, lowBottom)
-            text(t("Batch jobs – light: arrival to deadline, outlined: planned, filled: running or done"), Offset(left, loadBottom + gap - 12f * density), Type.style(12, FontWeight.SemiBold))
+            text(t("Batch jobs (light: arrival to deadline, outlined: planned, filled: running or done)"), Offset(left, loadBottom + gap - 12f * density), Type.style(12, FontWeight.SemiBold))
         } else if (lane == Lane.CONTRACT) {
             drawContract(lowTop, lowBottom)
         } else if (scenario.services != null) {
@@ -194,13 +194,13 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             val jobsBottom = jobsTop + h * 0.42f
             drawLoad(lowTop, loadBottom, future)
             drawJobs(jobsTop, jobsBottom)
-            text(t("Batch jobs – light: arrival to deadline, outlined: planned, filled: running or done"), Offset(left, jobsTop - 12f * density), Type.style(12, FontWeight.SemiBold))
+            text(t("Batch jobs (light: arrival to deadline, outlined: planned, filled: running or done)"), Offset(left, jobsTop - 12f * density), Type.style(12, FontWeight.SemiBold))
             drawTraining(jobsBottom + gap, lowBottom)
         } else if (lane == Lane.TRAINING || (lane == null && scenario.training != null)) {
             drawTraining(lowTop, lowBottom)
         } else if (batchLane) {
             drawJobs(lowTop, lowBottom)
-            text(t("Batch jobs – light: arrival to deadline, outlined: planned, filled: running or done"), Offset(left, lowTop - 12f * density), Type.style(12, FontWeight.SemiBold))
+            text(t("Batch jobs (light: arrival to deadline, outlined: planned, filled: running or done)"), Offset(left, lowTop - 12f * density), Type.style(12, FontWeight.SemiBold))
         } else {
             drawLoad(lowTop, lowBottom, future)
         }
@@ -352,7 +352,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             gb += model.gbPerServer
         }
         axis(top, bottom, scaleTop.toInt().toString())
-        val title = t("Cache memory, GB – areas: used, by kind; line: memory of the running cache servers; dotted: expected; red: stale answers")
+        val title = t("Cache memory, GB (areas: used, by kind; line: memory of the running cache servers; dotted: expected; red: stale answers)")
         text(title, Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
         // Legend: the kinds in the cache now, top right of the lane.
         var lx = right
@@ -409,7 +409,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
         drawLine(Palette.accent.copy(alpha = 0.3f), Offset(left, top), Offset(right, top), 1f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f * density, 3f * density)))
         text("100 %", Offset(right + 6f * density, top))
         drawLine(Color.Gray.copy(alpha = 0.5f), Offset(left, bottom), Offset(right, bottom), 1f)
-        text(t("Training – green: progress, violet: GPUs training, light blue: loading after a pause; dashed: the plan with the current rules"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("Training (green: progress, violet: GPUs training, light blue: loading after a pause; dashed: the plan with the current rules)"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
     /** Scenario 6: outside temperature (line, dashed ahead), setpoint (step line), hours the outside air cools (green). */
@@ -445,7 +445,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             text("$degrees", Offset(left - 6f * density, yT(degrees * 10)), anchorX = 1f)
         }
         axis(top, bottom, scaleTop.toInt().toString())
-        text(t("Outside temperature, °C – dashed: forecast; black: setpoint; green: the outside air cools"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("Outside temperature, °C (dashed: forecast; black: setpoint; green: the outside air cools)"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
     /** B12: the data center's power (line) and the clean energy there for it in the same hour (green). */
@@ -501,7 +501,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             drawPath(line, Palette.ink.copy(alpha = 0.6f), style = Stroke(1.2f * density))
         }
         axis(top, bottom, if (scaleTop.toInt() == 1) t("1 core") else t("%lld cores", scaleTop.toInt()))
-        text(t("CPU – blue: tracking, violet: route optimization, amber: communication, external calls, idle instances; line: servers ready"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("CPU (blue: tracking, violet: route optimization, amber: communication, external calls, idle instances; line: servers ready)"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
     /** E11: build agents and test environment servers on, stacked; a violet mark for the nightly UI tests. */
@@ -528,7 +528,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             }
         }
         axis(top, bottom, "${scaleTop.toInt()}") // the title says "servers"; the word would run out of the chart
-        text(t("Servers on – blue: build agents, light blue: test environments; violet: UI tests at night"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("Servers on (blue: build agents, light blue: test environments; violet: UI tests at night)"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
     /** E5: the power of a visit's three parts, stacked: data center, network, visitors' devices. */
@@ -555,7 +555,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             }
         }
         axis(top, bottom, "${scaleTop.toInt()} kW")
-        text(t("Power, kW – blue: data center, amber: network, violet: visitors' devices"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("Power, kW (blue: data center, amber: network, violet: visitors' devices)"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
     /** E10: the shop assistant's power, stacked by kind of question; grey the idle rest of the GPU servers. */
@@ -599,7 +599,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             drawPath(line, Palette.ink.copy(alpha = 0.5f), style = Stroke(1.5f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f * density, 3f * density))))
         }
         axis(top, bottom, "${scaleTop.toInt()} kW")
-        text(t("Shop assistant, kW – colors: the kinds of question as in the panel; grey: GPU servers idle; dashed: expected with the rules now"),
+        text(t("Shop assistant, kW (colors: the kinds of question as in the panel; grey: GPU servers idle; dashed: expected with the rules now)"),
             Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
@@ -670,7 +670,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             }
         }
         axis(top, bottom, unitsTop.toInt().toString())
-        text(t("Load (line) and capacity of the running servers (area) – red: slow requests"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("Load (line) and capacity of the running servers (area); red: slow requests"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
     private fun DrawScope.drawJobs(top: Float, bottom: Float) {

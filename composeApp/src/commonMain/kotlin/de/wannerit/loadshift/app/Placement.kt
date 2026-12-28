@@ -214,7 +214,7 @@ fun PlacementPanel(game: GameController) {
     val servers = game.simulation.servers
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Placement"), Type.heading)
-        Txt(t("The previous team spread the 24 VMs over all ten hosts. Pack them onto fewer hosts – a host without a VM is switched off. Drag a VM onto another host, or click it and then the host. Once the day runs, the placement is fixed."), Type.style(15, color = Palette.secondary))
+        Txt(t("The previous team spread the 24 VMs over all ten hosts. Pack them onto fewer hosts. A host without a VM is switched off. Drag a VM onto another host, or click it and then the host. Once the day runs, the placement is fixed."), Type.style(15, color = Palette.secondary))
         val used = placement.toSet()
         val ramUsed = vms.sumOf { it.ramGb }
         val ramAll = used.sumOf { servers[it].kind.ramGb }
@@ -244,9 +244,9 @@ fun PlacementPanel(game: GameController) {
             val over = peak > servers[host].kind.capacity * 1_000
             Row(Modifier.fillMaxWidth().background((if (over) Palette.red else Palette.amber).copy(alpha = if (over) 0.1f else 0.15f), RoundedCornerShape(10.dp)).padding(10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CheckMark(ok = false, warning = true)
-                if (over) Txt(t("Host %lld: expected peak %@ of %lld load units – more than the host can serve.", host + 1,
+                if (over) Txt(t("Host %lld: expected peak %@ of %lld load units, more than the host can serve.", host + 1,
                     Format.number(peak / 1_000.0, 1), servers[host].kind.capacity), Type.callout, Modifier.weight(1f))
-                else Txt(t("Host %lld: expected peak %@ of %lld load units – above %@ requests get slow.", host + 1,
+                else Txt(t("Host %lld: expected peak %@ of %lld load units. Above %@ requests get slow.", host + 1,
                     Format.number(peak / 1_000.0, 1), servers[host].kind.capacity, Format.wholePercent(Packing.SAFE)), Type.callout, Modifier.weight(1f))
             }
         }

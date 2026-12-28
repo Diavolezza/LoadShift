@@ -45,11 +45,11 @@ fun SprintPanel(game: GameController) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Sprint %lld of %lld", day + 1, scenario.days), Type.heading)
         Txt(
-            if (growth != null) t("Each game day stands for a month, with one sprint at its start. The team has %lld story points per sprint for performance – the rest goes into features. Items bigger than a sprint carry over; started items are continued first, the others in the order you pick them – what you pick first is done first.", scenario.sprintPoints)
-            else t("Each game day stands for the week after a sprint. Your team has %lld story points per sprint. Pick items from the backlog and start the sprint – their effect counts from this day on. Items that do not fit carry over into the next sprint.", scenario.sprintPoints),
+            if (growth != null) t("Each game day stands for a month, with one sprint at its start. The team has %lld story points per sprint for performance. The rest goes into features. Items bigger than a sprint carry over; started items are continued first, the others in the order you pick them: what you pick first is done first.", scenario.sprintPoints)
+            else t("Each game day stands for the week after a sprint. Your team has %lld story points per sprint. Pick items from the backlog and start the sprint. Their effect counts from this day on. Items that do not fit carry over into the next sprint.", scenario.sprintPoints),
             Type.style(15, color = Palette.secondary),
         )
-        if (game.canPlanSprint) Txt(t("Sprint %lld: plan it now – the game is paused.", day + 1), Type.style(14, FontWeight.SemiBold, Palette.accent))
+        if (game.canPlanSprint) Txt(t("Sprint %lld: plan it now. The game is paused.", day + 1), Type.style(14, FontWeight.SemiBold, Palette.accent))
 
         // The CPU profile
         Card(Modifier.fillMaxWidth(), color = Palette.background, padding = 14.dp) {
@@ -127,7 +127,7 @@ fun SprintPanel(game: GameController) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PrimaryButton(t("Start sprint"), enabled = game.canPlanSprint) { game.startSprint() }
             Txt(
-                if (carry > 0) t("%lld of %lld story points – %lld carry over", minOf(points, scenario.sprintPoints), scenario.sprintPoints, carry)
+                if (carry > 0) t("%lld of %lld story points, %lld carry over", minOf(points, scenario.sprintPoints), scenario.sprintPoints, carry)
                 else t("%lld of %lld story points", points, scenario.sprintPoints),
                 Type.style(14, color = Palette.secondary), Modifier.weight(1f),
             )

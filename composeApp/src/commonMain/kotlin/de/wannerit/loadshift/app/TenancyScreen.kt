@@ -112,7 +112,7 @@ fun tenancyTitle(t: Tenancy): String = when (t) {
 
 private fun tenancyText(t: Tenancy, data: Boolean): String = when (t) {
     Tenancy.OWN -> t("Silo: each customer of the group has an instance of its own, with its own servers.")
-    Tenancy.BRIDGE -> t("Bridge: the customers share the database servers, but each has a database of its own on them – which costs some memory and work per database.")
+    Tenancy.BRIDGE -> t("Bridge: the customers share the database servers, but each has a database of its own on them, which costs some memory and work per database.")
     Tenancy.SHARED -> if (data) t("Pool: one database for all customers that share; each row carries the customer's tenant ID.")
         else t("Pool: one instance for all customers that share; each request carries the customer's tenant ID.")
 }
@@ -124,7 +124,7 @@ fun ruleTitle(r: TenancyRule): String = when (r) {
 }
 
 fun ruleText(r: TenancyRule): String = when (r) {
-    TenancyRule.CONTRACT -> t("The bank and the health insurer: their personnel data – the database and the documents – on servers of their own.")
+    TenancyRule.CONTRACT -> t("The bank and the health insurer: their personnel data (the database and the documents) on servers of their own.")
     TenancyRule.MONTH_END -> t("While the large customer's payroll runs at the end of the month, every other customer works as fast as usual.")
     TenancyRule.RESTORE -> t("A single customer's data can be restored to yesterday's state within 4 hours, without touching the others.")
 }
@@ -280,7 +280,7 @@ private fun TenancyPanel(game: TenancyController, modifier: Modifier) {
         Txt(t("The peaks of many customers rarely come at the same time: %lld customers together need about %@ of the sum of their peaks.",
             model.groups.first().count.toLong(), Format.wholePercent((model.diversity(model.groups.first().count) * 1_000).toInt())), Type.caption)
         if (c.monthEnd) Txt(t("At the end of the month the payroll run takes every worker and every database connection it gets."), Type.style(13, FontWeight.SemiBold))
-        if (c.restore) Txt(t("With one database for all, the backup holds everyone's rows together: bringing back one customer means restoring the whole database into a copy and copying that customer's rows back – about 10 hours. With a database per customer, it is that customer's database alone – about an hour."), Type.style(13, FontWeight.SemiBold))
+        if (c.restore) Txt(t("With one database for all, the backup holds everyone's rows together: bringing back one customer means restoring the whole database into a copy and copying that customer's rows back, about 10 hours. With a database per customer, it is that customer's database alone, about an hour."), Type.style(13, FontWeight.SemiBold))
         HDivider()
         Txt(t("Tenancy models"), Type.subheading)
         for (o in c.options) Column(

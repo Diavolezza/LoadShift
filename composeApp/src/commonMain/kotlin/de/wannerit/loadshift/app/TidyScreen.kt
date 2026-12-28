@@ -236,7 +236,7 @@ private fun Matrix(game: TidyController) {
     @Suppress("UNUSED_VARIABLE") val redraw = game.plan to game.selected
     val maxKg = model.apps.maxOf { it.kgPerYear }.toFloat()
     Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp)) {
-        Txt(t("The applications by business value and technical condition – the size of a bubble is its CO₂ a year; click one to decide"), Type.style(13, FontWeight.SemiBold))
+        Txt(t("The applications by business value and technical condition; the size of a bubble is its CO₂ a year; click one to decide"), Type.style(13, FontWeight.SemiBold))
         Canvas(Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp).pointerInput(Unit) {
             detectTapGestures { p ->
                 val left = 44f * density
@@ -295,7 +295,7 @@ private fun ProjectPlan(game: TidyController) {
     val rows = model.apps.filter { game.choice(it).decision != Decision.TOLERATE }
     val load = game.load
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Txt(t("Projects – the team runs at most %lld at a time", model.capacity), Type.style(13, FontWeight.SemiBold))
+        Txt(t("Projects (the team runs at most %lld at a time)", model.capacity), Type.style(13, FontWeight.SemiBold))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Txt(t("At a time"), Type.caption, Modifier.width(180.dp))
             for (q in 0 until model.quarters) {
@@ -344,9 +344,9 @@ private fun TidyPanel(game: TidyController, modifier: Modifier) {
         a.mustKeep?.let { Txt(t(it), Type.style(15, FontWeight.SemiBold)) }
         RuleOption(c.decision == Decision.TOLERATE, { game.decide(Decision.TOLERATE) }, t("Tolerate"), t("Leave it as it is."))
         RuleOption(c.decision == Decision.INVEST, { game.decide(Decision.INVEST) }, t("Invest"),
-            t("%@ – %@, then %@ less CO₂.", t(a.invest.title), quarters(a.invest.quarters), Format.wholePercent((100 - a.invest.leftPercent) * 10)))
+            t("%@: %@, then %@ less CO₂.", t(a.invest.title), quarters(a.invest.quarters), Format.wholePercent((100 - a.invest.leftPercent) * 10)))
         RuleOption(c.decision == Decision.MIGRATE, { game.decide(Decision.MIGRATE) }, t("Migrate"),
-            t("%@ – %@. The new system needs %@ of today's CO₂; it runs next to the old one from the start. The old system runs until it is switched off.",
+            t("%@: %@. The new system needs %@ of today's CO₂; it runs next to the old one from the start. The old system runs until it is switched off.",
                 t(a.migrate.title), quarters(a.migrate.quarters), Format.wholePercent(a.migrate.leftPercent * 10))) {
             Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { game.toggleDecommission() }.padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -355,7 +355,7 @@ private fun TidyPanel(game: TidyController, modifier: Modifier) {
             }
         }
         RuleOption(c.decision == Decision.ELIMINATE, { game.decide(Decision.ELIMINATE) }, t("Eliminate"),
-            t("Move the users and data elsewhere, then switch it off – %@.", quarters(a.eliminateQuarters)))
+            t("Move the users and data elsewhere, then switch it off: %@.", quarters(a.eliminateQuarters)))
         if (c.decision != Decision.TOLERATE) {
             Txt(t("Start"), Type.subheading)
             Stepper(t("Quarter %lld, year %lld", c.start % 4 + 1, c.start / 4 + 1), { game.moveStart(-1) }, { game.moveStart(1) })
@@ -423,7 +423,7 @@ private fun QuarterLines(game: TidyController) {
     val mine = model.byQuarter(game.plan)
     val measurer = rememberTextMeasurer()
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Txt(t("CO₂ a year in each quarter, t – dashed: without measures"), Type.style(13, FontWeight.SemiBold))
+        Txt(t("CO₂ a year in each quarter, t (dashed: without measures)"), Type.style(13, FontWeight.SemiBold))
         Canvas(Modifier.fillMaxWidth().height(150.dp)) {
             val left = 36f * density
             val bottom = size.height - 16f * density

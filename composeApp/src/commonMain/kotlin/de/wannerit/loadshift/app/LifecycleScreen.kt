@@ -102,7 +102,7 @@ fun tierName(t: StorageTier): String = when (t) {
 }
 
 private fun tierText(t: StorageTier, kg: Double, hours: Int): String = when (t) {
-    StorageTier.HOT -> t("SSD storage, three copies: read at once. About %@ kg CO₂ per TB and year – the power and the manufacturing of the SSDs.", Format.number(kg))
+    StorageTier.HOT -> t("SSD storage, three copies: read at once. About %@ kg CO₂ per TB and year: the power and the manufacturing of the SSDs.", Format.number(kg))
     StorageTier.WARM -> t("HDD storage with erasure coding (1.5 times the data): read within a second. About %@ kg CO₂ per TB and year.", Format.number(kg))
     StorageTier.COLD -> t("Archive on tape, two copies: reading takes about %lld hours. About %@ kg CO₂ per TB and year.", hours.toLong(), Format.number(kg))
 }
@@ -228,7 +228,7 @@ private fun TierSplit(game: LifecycleController) {
     val colors = mapOf(StorageTier.HOT to Palette.red, StorageTier.WARM to Palette.amber, StorageTier.COLD to Palette.demand)
     fun kg(x: DataResult, t0: StorageTier) = x.tb.getValue(t0) * model.kgPerTbYear.getValue(t0)
     Column(Modifier.fillMaxWidth().background(Palette.panel, RoundedCornerShape(10.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Txt(t("CO₂ a year, t – by storage tier; the live data (%@ TB) is always hot", tb(model.recentTb)), Type.style(13, FontWeight.SemiBold))
+        Txt(t("CO₂ a year, t (by storage tier); the live data (%@ TB) is always hot", tb(model.recentTb)), Type.style(13, FontWeight.SemiBold))
         val maxKg = r0.planKg.toFloat()
         for ((label, x) in listOf(t("today") to r0, t("plan") to r)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

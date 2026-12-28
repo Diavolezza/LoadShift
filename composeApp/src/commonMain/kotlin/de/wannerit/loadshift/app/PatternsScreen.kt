@@ -235,7 +235,7 @@ private fun PatternPanel(game: PatternsController, modifier: Modifier) {
         Txt(t("A server for a year: about %@ kWh, with a PUE of %@ and %lld g CO₂ per kWh about %@ t CO₂. A TB of storage: about %lld kg a year.",
             Format.number(model.serverKwh.toDouble()), Format.number(model.pueHundredths / 100.0, 2), model.gramsPerKwh.toLong(),
             Format.number(model.serverKg / 1_000, 1), model.kgPerTb.toLong()), Type.caption)
-        Txt(t("We count a year: servers, storage and – for the notifications – phones and network, location-based."), Type.caption)
+        Txt(t("We count a year: servers, storage and, for the notifications, phones and network, location-based."), Type.caption)
         PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
     }
 }

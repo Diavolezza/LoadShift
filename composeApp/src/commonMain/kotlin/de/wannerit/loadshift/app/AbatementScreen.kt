@@ -321,7 +321,7 @@ private fun AbatementPanel(game: AbatementController, modifier: Modifier) {
                 }
             }
         }
-        Txt(t("For these measures the consultant's list gives %@ t over three years – %@ of the %@ t the company emits in that time.",
+        Txt(t("For these measures the consultant's list gives %@ t over three years, which is %@ of the %@ t the company emits in that time.",
             tonnes(game.promisedKg), Format.wholePercent((game.promisedKg * 1_000 / model.baselineKg).toInt()), tonnes(model.baselineKg)), Type.callout)
         Txt(t("We count three years, quarter by quarter, location-based. The stars go by what really changes."), Type.caption)
         PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.plan.isNotEmpty()) { game.finish() }

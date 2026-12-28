@@ -162,7 +162,7 @@ fun ManualCapacity(game: GameController) {
     val total = game.scenario.fleet.filter { it.kind.servesInteractive }.sumOf { it.count }
     val perServer = game.scenario.fleet.firstOrNull()?.kind?.capacity ?: 0
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Txt(t("An idle server still draws about a quarter of its maximum power. Switch off what is not needed – but a server you switch on takes 30 minutes before it can work."), Type.style(15, color = Palette.secondary))
+        Txt(t("An idle server still draws about a quarter of its maximum power. Switch off what is not needed, but a server you switch on takes 30 minutes before it can work."), Type.style(15, color = Palette.secondary))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             RoundButton(plus = false, enabled = wanted > 0 && !game.isFinished) { game.setWantedServers(wanted - 1) }
             Column(Modifier.widthIn(min = 110.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -235,7 +235,7 @@ fun BatchPanel(game: GameController) {
         Txt(t("Batch jobs"), Type.heading)
         if (!byRule) Txt(t("Each job needs servers for some hours and must be finished by its deadline. When it starts, its servers switch on and boot for 30 minutes first; servers without a job are off."), Type.style(15, color = Palette.secondary))
         Txt(t("Servers in use: %lld of %lld", busy, simulation.batchCapacity), Type.subheading)
-        if (game.scenario.batchLimit != null) Txt(t("Batch jobs may use at most %lld servers at a time – the others belong to the shop.", simulation.batchCapacity), Type.caption)
+        if (game.scenario.batchLimit != null) Txt(t("Batch jobs may use at most %lld servers at a time. The others belong to the shop.", simulation.batchCapacity), Type.caption)
         game.urgentJob?.let { urgent ->
             val spec = simulation.jobs[urgent].spec
             Row(
@@ -284,7 +284,7 @@ private fun JobRow(game: GameController, job: BatchJob) {
                     Txt("×", Type.style(17, color = Palette.secondary), Modifier.clip(CircleShape).clickable { game.unplan(job.id) }.padding(6.dp))
                 }
                 if (start > spec.latestStart) {
-                    Txt(t("Too late for the deadline – start by %@.", timeText(spec.latestStart)), Type.style(13, FontWeight.SemiBold, Palette.red))
+                    Txt(t("Too late for the deadline. Start by %@.", timeText(spec.latestStart)), Type.style(13, FontWeight.SemiBold, Palette.red))
                 } else {
                     val mean = BatchPlanner.meanForecast(spec, start, game.simulation.grid, now)
                     Txt(t("Forecast while it runs: %lld g/kWh · start by %@", (mean + 5) / 10, timeText(spec.latestStart)), Type.caption)
@@ -340,7 +340,7 @@ private fun BatchRules(game: GameController) {
             }
         }
         Txt(t("Batch rule"), Type.heading)
-        Txt(t("A rule sets when each job starts – you no longer plan every job by hand. Choose a rule and apply it; you can change it at any time."), Type.style(15, color = Palette.secondary))
+        Txt(t("A rule sets when each job starts. You no longer plan every job by hand. Choose a rule and apply it; you can change it at any time."), Type.style(15, color = Palette.secondary))
         RuleOption(game.draftKind == GameController.RuleKind.ASAP, { game.draftKind = GameController.RuleKind.ASAP }, t("As soon as possible"), t("Every job starts when it arrives."))
         RuleOption(game.draftKind == GameController.RuleKind.HOUR, { game.draftKind = GameController.RuleKind.HOUR }, t("At a fixed hour"), t("Every job starts at the next %@ after it arrives.", GameTime.at(0, game.draftHour).clockText)) {
             Stepper(GameTime.at(0, game.draftHour).clockText,
@@ -358,7 +358,7 @@ private fun BatchRules(game: GameController) {
                     SecondaryButton(t("Plan again with the latest forecast")) { game.replan() }
             }
         }
-        RuleOption(game.draftKind == GameController.RuleKind.THRESHOLD, { game.draftKind = GameController.RuleKind.THRESHOLD }, t("Below a threshold"), t("A job starts as soon as the grid is at or below %lld g/kWh – the value now, not the forecast.", game.draftThreshold)) {
+        RuleOption(game.draftKind == GameController.RuleKind.THRESHOLD, { game.draftKind = GameController.RuleKind.THRESHOLD }, t("Below a threshold"), t("A job starts as soon as the grid is at or below %lld g/kWh: the value now, not the forecast.", game.draftThreshold)) {
             val range = Policy.THRESHOLD_RANGE
             Stepper("${game.draftThreshold} g/kWh",
                 minus = { game.draftThreshold = maxOf(range.first, game.draftThreshold - 10) },
@@ -385,7 +385,7 @@ fun ApplyRow(game: GameController, describe: (Policy) -> String) {
         PrimaryButton(t("Apply"), enabled = !game.draftIsActive && !game.isFinished) { game.applyDraft() }
         // A change that is not applied yet is easy to overlook: say so in amber.
         Txt(
-            if (game.draftIsActive) t("This rule is active.") else t("Not applied yet – active: %@", describe(game.simulation.policy)),
+            if (game.draftIsActive) t("This rule is active.") else t("Not applied yet; active: %@", describe(game.simulation.policy)),
             Type.style(14, if (game.draftIsActive) FontWeight.Normal else FontWeight.SemiBold, if (game.draftIsActive) Palette.accent else Color(0xFFB0741A)), Modifier.weight(1f),
         )
     }
@@ -398,7 +398,7 @@ private fun CapacityRules(game: GameController) {
     val total = game.scenario.fleet.filter { it.kind.servesInteractive }.sumOf { it.count }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Capacity rule"), Type.heading)
-        Txt(t("A rule switches the servers – you no longer do it by hand. One server handles %lld load units; it takes 30 minutes to boot. Above 85 %% utilization, requests get slow.", perServer), Type.style(15, color = Palette.secondary))
+        Txt(t("A rule switches the servers. You no longer do it by hand. One server handles %lld load units; it takes 30 minutes to boot. Above 85 %% utilization, requests get slow.", perServer), Type.style(15, color = Palette.secondary))
         val kind = game.capKind
         RuleOption(kind == GameController.CapacityKind.ALL_ON, { game.capKind = GameController.CapacityKind.ALL_ON },
             t("All on"), t("All %lld servers run all the time.", total))
@@ -408,7 +408,7 @@ private fun CapacityRules(game: GameController) {
                 minus = { game.capFixed = maxOf(1, game.capFixed - 1) }, plus = { game.capFixed = minOf(total, game.capFixed + 1) })
         }
         RuleOption(kind == GameController.CapacityKind.AUTOSCALE, { game.capKind = GameController.CapacityKind.AUTOSCALE },
-            t("Autoscaling"), t("Keeps enough servers on for the expected load of the next hour – or the measured load, if it is higher – at %@ utilization. The rest is headroom.", Format.wholePercent(game.capTarget))) {
+            t("Autoscaling"), t("Keeps enough servers on for the expected load of the next hour (or the measured load, if it is higher) at %@ utilization. The rest is headroom.", Format.wholePercent(game.capTarget))) {
             val range = Policy.TARGET_RANGE
             Txt(t("Target utilization"), Type.caption)
             Stepper(Format.wholePercent(game.capTarget),

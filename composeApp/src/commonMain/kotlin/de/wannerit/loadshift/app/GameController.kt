@@ -757,7 +757,7 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         val kind = scenario.vms[vm]
         val free = simulation.servers[host].kind.ramGb - Packing.ramUsed(scenario.vms, p, host)
         if (kind.ramGb > free) {
-            placementMessage = t("%@ needs %lld GB – host %lld has only %lld GB free.", t(kind.title), kind.ramGb, host + 1, free)
+            placementMessage = t("%@ needs %lld GB, but host %lld has only %lld GB free.", t(kind.title), kind.ramGb, host + 1, free)
             return
         }
         setPolicy(Policy(CapacityMode.Placed(p.toMutableList().also { it[vm] = host })))
@@ -911,7 +911,7 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
             sol.servers.isNotEmpty() -> {
                 val plan = sol.servers
                 lines += t("Switch to %lld servers at the start.", plan.values.first().toLong())
-                lines += t("Then keep just enough servers on for the expected load of the next 90 minutes at about 80 % – a server needs 30 minutes to start, so switch on before the load rises:")
+                lines += t("Then keep just enough servers on for the expected load of the next 90 minutes at about 80 %. A server needs 30 minutes to start, so switch on before the load rises:")
                 lines += plan.entries.drop(1).joinToString(" · ") { t("%@ → %lld", at(it.key), it.value.toLong()) }
             }
             sol.renewal.isNotEmpty() -> {
