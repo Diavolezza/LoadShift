@@ -28,7 +28,7 @@ enum class Source(val title: String, val quality: Int) {
     RECALCULATED("recalculated from usage, location-based", 3),
     SPEND("spend-based estimate", 1),
     SUPPLIER("data from the supplier", 3),
-    DECLINED("supplier sends no data – spend-based", 1),
+    DECLINED("supplier sends no data, spend-based", 1),
 }
 
 /** A measure for one application: what it costs once and how much of the application's footprint it removes. */

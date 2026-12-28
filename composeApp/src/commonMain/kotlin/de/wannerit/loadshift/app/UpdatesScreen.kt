@@ -117,11 +117,11 @@ fun closedTitle(c: Closed): String = when (c) {
 
 /** What a way does while the app is open. */
 private fun openText(o: Open): String = when (o) {
-    is Open.Poll -> t("The app asks every %lld seconds whether anything has changed – also when nothing has.", o.seconds.toLong())
+    is Open.Poll -> t("The app asks every %lld seconds whether anything has changed, also when nothing has.", o.seconds.toLong())
     Open.OnOpen -> t("The app loads the data once, when it is opened.")
     Open.LongPoll -> t("The app asks, and the server holds back the answer until something changes or a minute is over; then the app asks again.")
     Open.Stream -> t("While the app is open, one connection (WebSocket) stays open, and the server sends each change at once.")
-    Open.Push -> t("The server hands each change to the phone platform's push service, which delivers it – usually within seconds, without a guarantee, and throttled when messages come often.")
+    Open.Push -> t("The server hands each change to the phone platform's push service, which delivers it, usually within seconds, without a guarantee, and throttled when messages come often.")
 }
 
 /** What a way does while the app is closed. */
@@ -254,7 +254,7 @@ private fun Split(game: UpdatesController) {
     val r0 = game.model.result(game.model.reference)
     val parts = listOf(t("Phones") to Palette.demand, t("Servers") to Palette.amber, t("Network") to Palette.cache, t("Rest of the app") to Color(0xFFB8C0BC))
     Column(Modifier.fillMaxWidth().background(Palette.panel, RoundedCornerShape(10.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Txt(t("CO₂ a year, t – the rest of the app (browsing, ordering) stays as it is"), Type.style(13, FontWeight.SemiBold))
+        Txt(t("CO₂ a year, t; the rest of the app (browsing, ordering) stays as it is"), Type.style(13, FontWeight.SemiBold))
         val maxKg = maxOf(r0.planKg, r.planKg).toFloat()
         for ((label, x) in listOf(t("today") to r0, t("plan") to r)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -299,7 +299,7 @@ private fun UpdatesPanel(game: UpdatesController, modifier: Modifier) {
         }
         if (k.closedOptions.size > 1) {
             Txt(t("While it is closed"), Type.subheading)
-            Txt(t("A phone that is woken up switches its radio on for some seconds – about %@ J each time, whether there is news or not.", Format.number(model.wakeJ)), Type.caption)
+            Txt(t("A phone that is woken up switches its radio on for some seconds, about %@ J each time, whether there is news or not.", Format.number(model.wakeJ)), Type.caption)
             for (c in k.closedOptions) {
                 val fresh = model.closedSeconds(game.plan.copy(closed = game.plan.closed + (k.name to c)), k)
                 RuleOption(game.closed(k) == c, { game.setClosed(k, c) }, closedTitle(c).replaceFirstChar { it.uppercase() },

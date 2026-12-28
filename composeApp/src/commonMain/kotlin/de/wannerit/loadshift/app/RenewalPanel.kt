@@ -25,7 +25,7 @@ fun RenewalPanel(game: GameController) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Hardware renewal"), Type.heading)
         Txt(t("New servers arrive at the start of the next quarter. A new server does the work of two old ones; making it emits about 550 kg CO₂, booked over its six years. Old servers past six years begin to fail. The shop grows by 15 % a year."), Type.style(15, color = Palette.secondary))
-        Txt(t("Budget year %lld: %lld of %lld new servers left – what is not spent by the end of the year is gone.", game.year + 1, maxOf(0, game.budgetLeft), model.budgetPerYear), Type.style(15, FontWeight.SemiBold))
+        Txt(t("Budget year %lld: %lld of %lld new servers left. What is not spent by the end of the year is gone.", game.year + 1, maxOf(0, game.budgetLeft), model.budgetPerYear), Type.style(15, FontWeight.SemiBold))
         if (game.purchasesTakenOver > 0)
             Txt(t("Already filled in for this year: %lld new servers from the last run or the solution. You can change them.", game.purchasesTakenOver), Type.style(14, FontWeight.SemiBold, Palette.accent))
         val saving = 1_000 - model.generationPower(day)
@@ -60,7 +60,7 @@ fun RenewalPanel(game: GameController) {
                     t("Capacity %lld, peak this quarter %lld", capacity, peak),
                     Type.style(13, if (short) FontWeight.SemiBold else FontWeight.Normal, if (short) warn else Palette.secondary),
                 )
-                if (over) Txt(t("Too little: the peak is above the capacity – requests get slow or are lost."), Type.style(12, FontWeight.SemiBold, Palette.red))
+                if (over) Txt(t("Too little: the peak is above the capacity. Requests get slow or are lost."), Type.style(12, FontWeight.SemiBold, Palette.red))
                 else if (short) Txt(t("Tight: above 85 % utilization, requests get slow."), Type.style(12, FontWeight.SemiBold, warn))
                 // The failures to come, where the decision is made (playtest round 2): old servers past their life fail.
                 if (old.isNotEmpty() && (age ?: 0) + 365 >= de.wannerit.loadshift.core.Units.LIFESPAN_DAYS)

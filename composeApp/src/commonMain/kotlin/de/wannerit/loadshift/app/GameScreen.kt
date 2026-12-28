@@ -597,7 +597,7 @@ private fun EndCard(game: GameController, onExit: () -> Unit, onNext: ((Scenario
                     if (game.hasSprints) {
                         // E2: the SCI per functional unit (1,000 requests served) – the debrief refers to it.
                         fun sci(x: de.wannerit.loadshift.core.Totals) = Format.number(x.emissions / 1e6 / maxOf(1L, x.requestsServed), 2)
-                        add(t("SCI – Software Carbon Intensity (g CO₂ per 1,000 requests)") to (sci(you) to sci(ref)))
+                        add(t("SCI: Software Carbon Intensity (g CO₂ per 1,000 requests)") to (sci(you) to sci(ref)))
                     }
                     if (scenario.inference != null) {
                         add(t("Quality of the answers") to (Format.percent(you.meanAnswerQuality) to Format.percent(ref.meanAnswerQuality)))
@@ -721,7 +721,7 @@ private fun WhatIf(game: GameController) {
     val alternatives = computed ?: emptyList()
     Card(Modifier.fillMaxWidth(), color = Palette.background, padding = 14.dp) {
         Txt(t("What if …"), Type.subheading)
-        Txt(t("The same run with exactly the same load and grid mix – only the rules differ:"), Type.style(15, color = Palette.secondary))
+        Txt(t("The same run with exactly the same load and grid mix. Only the rules differ:"), Type.style(15, color = Palette.secondary))
         Spacer(Modifier.height(8.dp))
         val pue = game.scenario.cooling != null
         val labelWeight = if (pue) 0.38f else 0.50f

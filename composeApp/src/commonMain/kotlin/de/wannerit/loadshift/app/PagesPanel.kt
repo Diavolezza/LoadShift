@@ -32,7 +32,7 @@ fun PagesPanel(game: GameController) {
     fun set(c: PageConfig) { game.pageDraft = c }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Pages"), Type.heading)
-        Txt(t("Every byte of a visit travels through the network and is processed on the visitor's device – this scenario counts both, not only the data center. The page must stay fast: the largest image or text block must appear within %@ s (LCP).",
+        Txt(t("Every byte of a visit travels through the network and is processed on the visitor's device. This scenario counts both, not only the data center. The page must stay fast: the largest image or text block must appear within %@ s (LCP).",
             Format.number(model.lcpLimit / 10.0, 1)), Type.style(15, color = Palette.secondary))
 
         Section(t("Product images")) {

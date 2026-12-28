@@ -361,7 +361,7 @@ fun sourceTitle(s: Source): String = when (s) {
     Source.RECALCULATED -> t("recalculated, location-based")
     Source.SPEND -> t("spend-based")
     Source.SUPPLIER -> t("supplier's data")
-    Source.DECLINED -> t("no data from the supplier – spend-based")
+    Source.DECLINED -> t("no data from the supplier, spend-based")
 }
 
 @Composable
@@ -372,7 +372,7 @@ private fun PortfolioPanel(game: PortfolioController, modifier: Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             QualityDots(3); Txt(t("good data"), Type.caption); Spacer(Modifier.width(10.dp)); QualityDots(1); Txt(t("rough"), Type.caption)
         }
-        Txt(if (game.replay) t("Another try: your last choices are set, and every one can be changed – the data too.")
+        Txt(if (game.replay) t("Another try: your last choices are set, and every one can be changed, the data too.")
             else t("Data you have bought stays yours. It costs from the same budget as the measures."), Type.style(15, color = Palette.secondary))
         Txt(t("Own data center: how the meter's energy is split"), Type.subheading)
         val notes = mapOf(
@@ -413,7 +413,7 @@ private fun PortfolioPanel(game: PortfolioController, modifier: Modifier) {
                 }
             }
         }
-        Txt(t("According to your inventory, the measures save %@ t a year – %@ of %@ t.", tonnes(game.expectedSaving),
+        Txt(t("According to your inventory, the measures save %@ t a year, %@ of %@ t.", tonnes(game.expectedSaving),
             Format.wholePercent(if (game.inventoryKg == 0L) 0 else (game.expectedSaving * 1_000 / game.inventoryKg).toInt()), tonnes(game.inventoryKg)), Type.callout)
         Txt(t("The measures take effect next year. The stars go by what really changes."), Type.caption)
         PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.plan.isNotEmpty()) { game.finish() }

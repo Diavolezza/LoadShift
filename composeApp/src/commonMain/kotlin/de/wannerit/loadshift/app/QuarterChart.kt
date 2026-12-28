@@ -112,7 +112,7 @@ private class QuarterDrawing(val game: GameController, val sims: List<Simulation
             }
         }
         axis(topTop, topBottom, Format.number(scaleTop, 0))
-        text(t("CO₂ per quarter, t – dark: electricity, light: hardware; red: Warsaw, green: Paris; black line: reference"), Offset(left, topTop - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("CO₂ per quarter, t (dark: electricity, light: hardware; red: Warsaw, green: Paris; black line: reference)"), Offset(left, topTop - 12f * density), Type.style(12, FontWeight.SemiBold))
 
         // Capacity and peak load per site
         val peaks = sims.map { sim -> (0 until days).map { d -> (0 until GameTime.TICKS_PER_DAY).maxOf { sim.scenario.interactive.expected(scenario.startTick + d * GameTime.TICKS_PER_DAY + it) } } }
@@ -137,7 +137,7 @@ private class QuarterDrawing(val game: GameController, val sims: List<Simulation
         drawPath(past, Palette.ink, style = Stroke(1.8f * density))
         if (current < days - 1) drawPath(ahead, Palette.ink.copy(alpha = 0.5f), style = Stroke(1.5f * density, pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f * density, 3f * density))))
         axis(lowTop, lowBottom, maxU.toInt().toString())
-        text(t("Capacity of the servers – red: Warsaw, green: Paris; black: peak load of a site, dotted ahead; load units"), Offset(left, lowTop - 12f * density), Type.style(12, FontWeight.SemiBold))
+        text(t("Capacity of the servers (red: Warsaw, green: Paris; black: peak load of a site, dotted ahead; load units)"), Offset(left, lowTop - 12f * density), Type.style(12, FontWeight.SemiBold))
 
         // Quarters and now
         for (d in 0..days) {

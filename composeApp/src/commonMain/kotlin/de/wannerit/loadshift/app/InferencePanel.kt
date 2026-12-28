@@ -79,7 +79,7 @@ fun InferencePanel(game: GameController) {
 
         // Batching
         Txt(t("Batching"), Type.style(15, FontWeight.SemiBold))
-        Txt(t("The GPU servers wait up to this long to answer several questions together: the model's weights are read once for all of them, so a fuller batch needs less energy per answer – but every answer waits that long."), Type.caption)
+        Txt(t("The GPU servers wait up to this long to answer several questions together: the model's weights are read once for all of them, so a fuller batch needs less energy per answer, but every answer waits that long."), Type.caption)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (w in InferenceModel.WINDOWS) Chip(windowText(w), w == game.aiWindow) { game.aiWindow = w }
         }

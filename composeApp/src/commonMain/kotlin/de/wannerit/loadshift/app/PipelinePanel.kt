@@ -58,7 +58,7 @@ fun PipelinePanel(game: GameController) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (tr in Trigger.entries) Chip(t(tr.label), d.trigger == tr) { set(d.copy(trigger = tr)) }
             }
-            Txt(t("Collected commits share one run – and wait for it."), Type.caption)
+            Txt(t("Collected commits share one run and wait for it."), Type.caption)
         }
         Section(t("Test environments")) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -31,7 +31,7 @@ fun CoolingPanel(game: GameController) {
         }
         // The stepper edits the draft; until "Apply" the cooling keeps the old setpoint – say so, or the panel seems to lie.
         if (game.draftSetpoint != setpoint)
-            Txt(t("Running now: %lld °C – “Apply” switches to the new setpoint.", setpoint), Type.style(14, FontWeight.SemiBold, Palette.red))
+            Txt(t("Running now: %lld °C. “Apply” switches to the new setpoint.", setpoint), Type.style(14, FontWeight.SemiBold, Palette.red))
         Txt(t("ASHRAE recommends 18 to 27 °C at the server inlets."), Type.caption)
         val mechanical = cooling.mechanicalPermille(tick, setpoint)
         val last = simulation.history.lastOrNull()

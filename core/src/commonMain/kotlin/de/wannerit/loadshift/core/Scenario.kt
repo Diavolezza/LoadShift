@@ -618,7 +618,7 @@ data class Scenario(
                 kinds = listOf(
                     QuestionKind("Where is my order?", 300, listOf(980, 950, 970, 970), "The status of one order, from the order database."),
                     QuestionKind("Greetings and thanks", 100, listOf(950, 970, 980, 980), "\"Hello\", \"Thank you\", \"Bye\"."),
-                    QuestionKind("Questions about a product", 300, listOf(700, 880, 960, 970), "Size, material, care – the answer is in the product data."),
+                    QuestionKind("Questions about a product", 300, listOf(700, 880, 960, 970), "Size, material, care: the answer is in the product data."),
                     QuestionKind("Returns and complaints", 150, listOf(750, 780, 930, 960), "Needs the order, the return rules and a friendly tone."),
                     QuestionKind("Outfit advice", 150, listOf(600, 800, 950, 960), "What goes with these shoes? Needs taste and the whole catalog."),
                 ),
@@ -971,7 +971,7 @@ data class Scenario(
                         TenancyComponent("Database", "The personnel data", peaks(0.4, 2.0, 5.0), 0.3, 2, data, contract = true, monthEnd = true, restore = true),
                         TenancyComponent("Documents", "Contracts, certificates and payslips as files", peaks(0.2, 1.2, 3.0), 0.5, 3, compute, contract = true),
                         TenancyComponent("Search", "Finds employees and documents", peaks(0.2, 1.0, 2.0), 0.25, 2, compute),
-                        TenancyComponent("Reports", "Head count, absences, costs – mostly at the start of the month", peaks(0.2, 1.0, 3.0), 0.1, 2, compute),
+                        TenancyComponent("Reports", "Head count, absences, costs, mostly at the start of the month", peaks(0.2, 1.0, 3.0), 0.1, 2, compute),
                     ),
                     regulated = "Regulated customers", large = "Large customer",
                     example = TenancyPlan(mapOf(
@@ -1010,7 +1010,7 @@ data class Scenario(
                                 DataRequirement("Customers see their orders of the last 2 years in their account at once", 2.0, fast = true))),
                         DataKind("Images of old products", "Photos and all their sizes, of products no longer sold", 30.0,
                             listOf(KeepPlan("0", "delete at once", listOf(0.0 to 1.0)), years(1), years(5), forever),
-                            listOf(DataRequirement("A product that comes back has its images within a day – it happens within a year, if at all", 1.0))),
+                            listOf(DataRequirement("A product that comes back has its images within a day; it happens within a year, if at all", 1.0))),
                         DataKind("Inactive customer accounts", "Accounts without a login", 2.5,
                             listOf(years(3), years(8), forever),
                             listOf(DataRequirement("A customer who comes back can log in at once", 3.0, fast = true)),
@@ -1051,12 +1051,12 @@ data class Scenario(
             goals = StarGoals(400, SpecialGoal.Reduction(540)),
             patterns = PatternModel(
                 subsystems = listOf(
-                    Subsystem("Timetable information", "Connections from A to B – 2,000 queries a second at the peak; the timetable changes a few times a year, disruptions every day", listOf(
+                    Subsystem("Timetable information", "Connections from A to B: 2,000 queries a second at the peak; the timetable changes a few times a year, disruptions every day", listOf(
                         PatternOption("layers", "Layers", "Presentation, logic and one normalized database; each query computes its connections from the timetable tables. To answer within a second at the peak it needs 30 servers.", 30.0, 2.0),
                         PatternOption("cqrs", "CQRS", "Changes go to a write model; a read model with the connections computed in advance answers the queries and is rebuilt when the timetable changes. 9 servers, 2 TB.", 9.0, 2.0),
                         PatternOption("es-cqrs", "Event Sourcing + CQRS", "Every change is stored as an event, and the read model is built from the events. 13 servers, 8 TB of events.", 13.0, 8.0),
                     )),
-                    Subsystem("Booking", "Seats and tickets – about as many changes as queries", listOf(
+                    Subsystem("Booking", "Seats and tickets, about as many changes as queries", listOf(
                         PatternOption("layers", "Layers", "One model and one database for writing and reading. 4 servers, 3 TB.", 4.0, 3.0),
                         PatternOption("cqrs", "CQRS", "A write model and a read model, kept in step by messages. 6 servers, 5 TB.", 6.0, 5.0),
                         PatternOption("es-cqrs", "Event Sourcing + CQRS", "Every reservation, change and cancellation is an event, kept for good; read models are built from them. 9 servers, 60 TB.", 9.0, 60.0),
@@ -1077,14 +1077,14 @@ data class Scenario(
                         PatternOption("kappa", "Kappa", "One stream computes everything; for a correction it replays the stored log. 6 servers, 30 TB.", 6.0, 30.0),
                     )),
                     Subsystem("Timetable import", "Every night 12 transport companies send their timetable data", listOf(
-                        PatternOption("services", "Pipes and Filters as services", "Each step – check, convert, merge, publish – runs as a service of its own and waits for files all day. 6 servers.", 6.0),
-                        PatternOption("batch", "Pipes and Filters as a batch", "The same steps run as a job once the files are in, in the hours before 6:00 with the most wind power – about 40 % less CO₂ per kWh. 1 server on average.", 1.0, shifted = true),
+                        PatternOption("services", "Pipes and Filters as services", "Each step (check, convert, merge, publish) runs as a service of its own and waits for files all day. 6 servers.", 6.0),
+                        PatternOption("batch", "Pipes and Filters as a batch", "The same steps run as a job once the files are in, in the hours before 6:00 with the most wind power, about 40 % less CO₂ per kWh. 1 server on average.", 1.0, shifted = true),
                         PatternOption("script", "One import script", "A single script reads all files in one go. 0.8 servers on average.", 0.8, fails = setOf("isolation")),
                     )),
                 ),
                 qualities = listOf(
                     PatternQuality("query", "Timetable query", "A connection query is answered within a second, also at the peak."),
-                    PatternQuality("audit", "Audit trail", "For 10 years the state of every payment at any past moment can be reconstructed – for disputes and audits."),
+                    PatternQuality("audit", "Audit trail", "For 10 years the state of every payment at any past moment can be reconstructed, for disputes and audits."),
                     PatternQuality("delay", "Delay", "A delay is on the phone of everyone who follows the line within 30 seconds."),
                     PatternQuality("live", "Control center", "The control center sees the occupancy of the lines within a minute."),
                     PatternQuality("isolation", "Faulty file", "A faulty file from one company does not stop the import of the others."),

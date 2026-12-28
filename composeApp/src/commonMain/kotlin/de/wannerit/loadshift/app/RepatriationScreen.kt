@@ -257,7 +257,7 @@ private fun Comparison(game: RepatriationController, modifier: Modifier) {
         val maxKg = maxOf(r.baselineKg, r.planKg, r.reportKg, r.baselineReportKg).toFloat()
         Bars(t("In the report (market-based), t CO₂"), r.baselineReportKg / maxKg, r.reportKg / maxKg,
             tonnes(r.baselineReportKg), tonnes(r.reportKg), if (r.reportKg > r.baselineReportKg) Palette.red else Palette.accent, Modifier.fillMaxWidth())
-        Bars(t("Location-based incl. manufacturing – counts for the stars"), r.baselineKg / maxKg, r.planKg / maxKg,
+        Bars(t("Location-based incl. manufacturing (counts for the stars)"), r.baselineKg / maxKg, r.planKg / maxKg,
             tonnes(r.baselineKg), tonnes(r.planKg), if (r.planKg > r.baselineKg) Palette.red else Palette.accent, Modifier.fillMaxWidth())
         val maxEuro = maxOf(r.baselineEuro, r.planEuro).toFloat()
         Bars(t("Costs in three years"), r.baselineEuro / maxEuro, r.planEuro / maxEuro,
@@ -325,7 +325,7 @@ private fun RepatriationPanel(game: RepatriationController, modifier: Modifier) 
             val euro = model.euro(a, Move(s.place, m.offOutsideUse)).toLong()
             RuleOption(m.place == s.place, { game.place(a, s.place) }, t(s.title),
                 facts.joinToString(" · ") + if (!fits) "" else "\n" + t("Costs in three years: €%@", Format.number(euro.toDouble())) +
-                    (if (s.cloud) "" else " " + t("– plus the team for own hardware, €%@ a year, once for all applications", Format.number(model.teamEuroPerYear.toDouble()))))
+                    (if (s.cloud) "" else ". " + t("The team for own hardware adds €%@ a year, once for all applications", Format.number(model.teamEuroPerYear.toDouble()))))
         }
         HDivider()
         Txt(t("We count three years. In the cloud server manufacturing is part of each server equivalent; in the colocation new servers are bought; the server room's are already manufactured. A team for own hardware costs €%@ a year.",

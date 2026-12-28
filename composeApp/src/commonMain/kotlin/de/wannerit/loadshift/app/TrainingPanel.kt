@@ -52,7 +52,7 @@ fun TrainingPanel(game: GameController) {
                 plus = { game.trainServers = minOf(TrainingModel.SERVERS.last, game.gpuCount, game.trainServers + 1) })
         }
         val efficiency = 1_000 - model.scalingLoss * (game.trainServers - 1)
-        Txt(t("Together they do %@ times the work of one server – each one %@, because they wait for each other.",
+        Txt(t("Together they do %@ times the work of one server, each one %@, because they wait for each other.",
             Format.number(game.trainServers * efficiency / 1_000.0, 1), Format.wholePercent(efficiency)), Type.caption)
 
         // Power cap
@@ -73,14 +73,14 @@ fun TrainingPanel(game: GameController) {
         }
         val kind = ServerKind.GPU_CURRENT
         val watts = kind.idlePower + (kind.maxPower - kind.idlePower) * model.draw(game.trainCap) / 1_000
-        Txt(t("A cap does not make the GPUs work less: they stay fully busy, only at a lower clock – and the last watts bring little speed. Below a certain cap, though, the rest of the server runs so much longer that it costs more than it saves."), Type.caption)
+        Txt(t("A cap does not make the GPUs work less: they stay fully busy, only at a lower clock, and the last watts bring little speed. Below a certain cap, though, the rest of the server runs so much longer that it costs more than it saves."), Type.caption)
         Txt(t("Each GPU server draws %@ kW while training and works at %@ of full speed.",
             Format.kilowatts(watts), Format.wholePercent(model.speed(game.trainCap))), Type.caption)
 
         // When
         RuleOption(!game.trainGreenest, { game.trainGreenest = false }, t("Without a break"), t("Trains from now on until the model is done."))
         RuleOption(game.trainGreenest, { game.trainGreenest = true }, t("Greenest hours"),
-            t("Trains in the hours with the lowest forecast that are needed before the deadline – with a reserve of 10 %. The plan is made again every 15 minutes with the latest forecast."))
+            t("Trains in the hours with the lowest forecast that are needed before the deadline, with a reserve of 10 %. The plan is made again every 15 minutes with the latest forecast."))
 
         // Estimate
         val left = maxOf(0L, model.work - totals.trainingDone)

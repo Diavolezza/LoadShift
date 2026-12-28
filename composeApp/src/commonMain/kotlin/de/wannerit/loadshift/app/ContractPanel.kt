@@ -22,7 +22,7 @@ fun ContractPanel(game: GameController) {
         val notes = mapOf(
             Contract.GREY to t("The grid as it is, %@ cents/kWh.", Format.number(model.priceTenthsCent / 10.0, 1)),
             Contract.CERTIFICATES to t("Guarantees of origin from hydro plants that have run for decades, +%@ cents/kWh.", Format.number(Contract.CERTIFICATES.surchargeTenthsCent / 10.0, 1)),
-            Contract.PPA to t("A wind farm delivers as much energy over the week as the data center uses without changes – when the wind blows; what is not used in that hour goes to the grid. +%@ ct for each of its kWh.", Format.number(Contract.PPA.surchargeTenthsCent / 10.0, 1)),
+            Contract.PPA to t("A wind farm delivers as much energy over the week as the data center uses without changes, but only when the wind blows; what is not used in that hour goes to the grid. +%@ ct for each of its kWh.", Format.number(Contract.PPA.surchargeTenthsCent / 10.0, 1)),
             Contract.HOURLY to t("A supplier covers %@ of every hour with wind, sun and storage, +%@ cents/kWh.", Format.wholePercent(model.hourlyShare), Format.number(Contract.HOURLY.surchargeTenthsCent / 10.0, 1)),
         )
         for (c in Contract.entries) {
