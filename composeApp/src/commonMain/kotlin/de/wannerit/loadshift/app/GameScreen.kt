@@ -81,7 +81,9 @@ fun GameScreen(game: GameController, onExit: () -> Unit, onNext: ((Scenario) -> 
                     val sites = game.scenario.renewal?.sites ?: game.scenario.location?.sites ?: emptyList()
                     for ((i, site) in sites.withIndex()) {
                         Column(Modifier.weight(1f).fillMaxHeight()) {
-                            Txt(t("%@ · grid on average %lld g/kWh", t(site.title), (site.region.annualMean + 5) / 10), Type.style(16, FontWeight.SemiBold), Modifier.padding(start = 16.dp, top = 12.dp))
+                            // O10 plays three days: their mean; O7 plays years: the mean of the year.
+                            val mean = remember(game, i) { if (game.hasRenewal) site.region.annualMean else game.simulationOf(i).grid.meanTenths(game.scenario.days) }
+                            Txt(t("%@ · grid on average %lld g/kWh", t(site.title), (mean + 5) / 10), Type.style(16, FontWeight.SemiBold), Modifier.padding(start = 16.dp, top = 12.dp))
                             HallView(game.simulationOf(i).servers, game.version, interactive = game.hasRenewal, batch = !game.hasRenewal, modifier = Modifier.weight(1f).fillMaxWidth(), compact = true)
                         }
                     }

@@ -15,7 +15,7 @@ enum class Runners(val label: String) { ALWAYS_ON("always on"), ON_DEMAND("on de
 
 enum class HeavyTests(val label: String) { EVERY_COMMIT("with every commit"), NIGHTLY("every night, in the greenest hours"), NEVER("never") }
 
-enum class Environments(val label: String) { ALWAYS("day and night"), OFFICE_HOURS("weekdays 7–19"), ON_DEMAND("on demand per acceptance test") }
+enum class Environments(val label: String) { ALWAYS("day and night"), OFFICE_HOURS("weekdays 7:00–19:00"), ON_DEMAND("on demand per acceptance test") }
 
 enum class Trigger(val label: String, val minutes: Int) { EVERY_COMMIT("every commit", 0), EVERY_30_MIN("every 30 minutes", 30), EVERY_2_H("every 2 hours", 120) }
 
