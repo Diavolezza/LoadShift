@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,6 +27,8 @@ import de.wannerit.loadshift.core.StayReason
 fun LocationPanel(game: GameController) {
     val model = game.scenario.location ?: return
     val greenest = game.simulation.policy.batch == BatchMode.Greenest
+    // The mean of the days played, not of the year: the estimates on the cards then fit the end card.
+    val siteMeans = remember(game) { model.sites.indices.map { game.simulationOf(it).grid.meanTenths(game.scenario.days) } }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Location"), Type.heading)
         Txt(t("Before the start you decide which jobs run in Oslo: the grid there is almost free of CO₂, but only %lld servers are available. A job that moves needs its data there first – the transfer takes time, and the network needs energy in the German grid.", model.servers[1]), Type.style(15, color = Palette.secondary))
@@ -50,7 +53,7 @@ fun LocationPanel(game: GameController) {
                 // Enough to weigh it: the computing at each site, the cost of moving the data, and what binds the job.
                 val pue = game.scenario.facility.facilityPower(1_000) / 1_000.0
                 val computeKWh = job.spec.servers * job.spec.duration / GameTime.TICKS_PER_HOUR.toDouble() * ServerKind.CPU_CURRENT.maxPower / 1_000.0 * pue
-                fun kg(kWh: Double, site: Int) = kWh * model.sites[site].region.annualMean / 10_000.0
+                fun kg(kWh: Double, site: Int) = kWh * siteMeans[site] / 10_000.0
                 fun kgText(x: Double) = Format.number(x, if (x < 10) 1 else 0)
                 Txt(t("Computing: about %@ kWh – in Frankfurt about %@ kg CO₂, in Oslo about %@ kg", Format.number(computeKWh, 0),
                     kgText(kg(computeKWh, 0)), kgText(kg(computeKWh, 1))), Type.caption)

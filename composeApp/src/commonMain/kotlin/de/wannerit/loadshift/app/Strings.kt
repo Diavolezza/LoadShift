@@ -223,7 +223,7 @@ internal val GERMAN: Map<String, String> = mapOf(
     "%lld servers, %lld load units each" to
         "%1\$lld Server mit je %2\$lld Lasteinheiten",
     "%lld servers, on average %@ busy. It fails about %lld times a year." to
-        "%lld Server, im Mittel zu %@ ausgelastet. Er fällt etwa %lld-mal im Jahr aus.",
+        "%lld Server, im Mittel zu %@ ausgelastet. Der Baustein fällt etwa %lld-mal im Jahr aus.",
     "%lld SP" to
         "%lld SP",
     "%lld subsystems · a year" to
@@ -287,7 +287,7 @@ internal val GERMAN: Map<String, String> = mapOf(
     "20,000 images of about 2 MB each." to
         "20.000 Bilder mit je etwa 2 MB.",
     "24 and a \"more\" button" to
-        "24 und ein „Mehr“-Knopf",
+        "24 und ein „Mehr“-Button",
     "24 per list" to
         "24 pro Liste",
     "24 small servers" to
@@ -340,8 +340,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "8 Server, genutzt werktags 8–18 Uhr",
     "8 years" to
         "8 Jahre",
-    "99.99 % for everything was more than any scenario asked for. Each building block needs only what the scenarios that call it need – but shared blocks need more than any single one: reporting a claim waits for the claims intake, the login and the policy database, and their availabilities multiply. Three warm standbys in a row are just enough for 4.4 hours a year; with a cold database they are not. Decoupling changes the calculation: with claims in a queue the intake no longer waits for the database, which can then run as a cold standby, and the queue evens out the peaks. With a circuit breaker the contract overview shows the contracts even when the recommendations fail, so these need no redundancy at all. Availability is bought with running servers; the architecture decides where it is needed." to
-        "99,99 % für alles war mehr, als irgendein Szenario verlangte. Jeder Baustein braucht nur, was die Szenarien brauchen, die ihn aufrufen. Gemeinsam genutzte Bausteine brauchen aber mehr als jeder einzelne: Eine Schadenmeldung wartet auf die Schadenannahme, das Login und die Bestandsdatenbank. Deren Verfügbarkeiten multiplizieren sich. Drei Warm Standbys hintereinander reichen knapp für 4,4 Stunden im Jahr; mit einer kalten Datenbank reicht es nicht. Entkopplung ändert die Rechnung: Mit einer Queue für Schadenmeldungen wartet die Annahme nicht mehr auf die Datenbank. Diese kann dann als Cold Standby laufen, außerdem glättet die Queue die Spitzen. Mit einem Circuit Breaker zeigt die Vertragsübersicht die Verträge auch dann, wenn die Empfehlungen ausfallen. Diese brauchen dann gar keine Redundanz. Verfügbarkeit kostet laufende Server; wo sie nötig ist, ist eine Entscheidung der Architektur.",
+    "99.99 % for everything was more than any scenario asked for. Each building block needs only what the scenarios that call it need – but shared blocks need more than any single one: reporting a claim waits for the claims intake, the login and the policy database, and their availabilities multiply. Three warm standbys in a row come to 3.0 hours a year, 4.4 are allowed; with a cold database they are not. Decoupling changes the calculation: with claims in a queue the intake no longer waits for the database, which can then run as a cold standby, and the queue evens out the peaks. With a circuit breaker the contract overview shows the contracts even when the recommendations fail, so these need no redundancy at all. Availability is bought with running servers; the architecture decides where it is needed." to
+        "99,99 % für alles war mehr, als irgendein Szenario verlangte. Jeder Baustein braucht nur, was die Szenarien brauchen, die ihn aufrufen. Gemeinsam genutzte Bausteine brauchen aber mehr als jeder einzelne: Eine Schadenmeldung wartet auf die Schadenannahme, das Login und die Bestandsdatenbank. Deren Verfügbarkeiten multiplizieren sich. Drei Warm Standbys hintereinander kommen auf 3,0 Stunden im Jahr, erlaubt sind 4,4; mit einer kalten Datenbank reicht es nicht. Entkopplung ändert die Rechnung: Mit einer Queue für Schadenmeldungen wartet die Annahme nicht mehr auf die Datenbank. Diese kann dann als Cold Standby laufen, außerdem glättet die Queue die Spitzen. Mit einem Circuit Breaker zeigt die Vertragsübersicht die Verträge auch dann, wenn die Empfehlungen ausfallen. Diese brauchen dann gar keine Redundanz. Verfügbarkeit kostet laufende Server; wo sie nötig ist, ist eine Entscheidung der Architektur.",
     "\"Hello\", \"Thank you\", \"Bye\"." to
         "„Hallo“, „Danke“, „Tschüss“.",
     "A bank and a health insurer, 3,000 employees each" to
@@ -1357,7 +1357,7 @@ internal val GERMAN: Map<String, String> = mapOf(
     "Each step – check, convert, merge, publish – runs as a service of its own and waits for files all day. 6 servers." to
         "Jeder Schritt (prüfen, umwandeln, zusammenführen, veröffentlichen) läuft als eigener Service und wartet den ganzen Tag auf Dateien. 6 Server.",
     "Each tab has its rules; Apply applies the changes of all tabs." to
-        "Jeder Tab hat seine Regeln; Anwenden wendet die Änderungen aller Tabs an.",
+        "Jeder Tab hat seine Regeln; „Übernehmen“ gilt für die Änderungen aller Tabs.",
     "Earn a star in scenario %@ first." to
         "Hol dir zuerst einen Stern in Szenario %@.",
     "eco above %lld" to
@@ -1646,8 +1646,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Grüne Zertifikate",
     "green certificates (guarantees of origin)" to
         "grüne Zertifikate (Herkunftsnachweise)",
-    "Green certificates made the report zero and changed nothing in the grid: the hydro plants behind them run anyway. In the report the plain grid contract even looked worse than the grid's average – the residual mix is what is left after others have claimed the green part [S36]. The wind farm adds clean energy, but only while the wind blows: moving the batch jobs into the windy hours let the data center use more of it. 24/7 carbon-free energy covers every hour – and it was affordable only once the data center needed less energy. Google reports 66 % carbon-free energy in the hour across its data centers [S38]; the GHG Protocol's revision of Scope 2 moves the market-based report towards matching in the hour [S37]." to
-        "Grüne Zertifikate machten den Bericht zu null und änderten nichts im Netz: Die Wasserkraftwerke dahinter laufen ohnehin. Im Bericht sah der Graustrom sogar schlechter aus als der Durchschnitt des Netzes: Der Residualmix ist das, was übrig bleibt, nachdem andere den grünen Teil für sich beansprucht haben [S36]. Der Windpark bringt sauberen Strom dazu, aber nur, solange der Wind weht: Die Batch-Jobs in die windigen Stunden zu legen, ließ das Rechenzentrum mehr davon nutzen. 24/7 CO₂-freier Strom deckt jede Stunde, war aber erst bezahlbar, als das Rechenzentrum weniger Energie brauchte. Google meldet 66 % CO₂-freien Strom in der Stunde über seine Rechenzentren [S38]; die Überarbeitung von Scope 2 im GHG Protocol führt den marktbasierten Bericht hin zum Abgleich in der Stunde [S37].",
+    "Green certificates made the report zero and changed nothing in the grid: the hydro plants behind them run anyway. In the report the plain grid contract even looked worse than the grid's average – the residual mix is what is left after others have claimed the green part [S36]. The wind farm adds clean energy, but only while the wind blows: moving the batch jobs into the windy hours let the data center use more of it. 24/7 carbon-free energy covers every hour – and it was affordable only once the data center needed less energy. For 2025 Google reports 65 % carbon-free energy in the hour across its data centers [S38]. A proposal for the GHG Protocol's new Scope 2 rules recommends matching in the hour at first and would require it later [S37]." to
+        "Grüne Zertifikate machten den Bericht zu null und änderten nichts im Netz: Die Wasserkraftwerke dahinter laufen ohnehin. Im Bericht sah der Graustrom sogar schlechter aus als der Durchschnitt des Netzes: Der Residualmix ist das, was übrig bleibt, nachdem andere den grünen Teil für sich beansprucht haben [S36]. Der Windpark bringt sauberen Strom dazu, aber nur, solange der Wind weht: Die Batch-Jobs in die windigen Stunden zu legen, ließ das Rechenzentrum mehr davon nutzen. 24/7 CO₂-freier Strom deckt jede Stunde, war aber erst bezahlbar, als das Rechenzentrum weniger Energie brauchte. Für 2025 meldet Google 65 % CO₂-freien Strom in der Stunde über seine Rechenzentren [S38]. Ein Vorschlag für die neuen Scope-2-Regeln des GHG Protocol empfiehlt den Abgleich in der Stunde zunächst nur und soll ihn später verlangen [S37].",
     "Green IT – from code to portfolio" to
         "Green IT vom Code bis zum Portfolio",
     "Green on paper" to
@@ -1692,8 +1692,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Herkunftsnachweise für das eigene Rechenzentrum",
     "Guarantees of origin from hydro plants that have run for decades, +%@ cents/kWh." to
         "Herkunftsnachweise von Wasserkraftwerken, die seit Jahrzehnten laufen, +%@ ct/kWh.",
-    "Half of the weight was a video that nobody had asked to watch. Then the images: a modern format, in the size the screen needs, and only when someone scrolls to them. Two changes seemed to save energy but made the page slow: converting the images on every request instead of once, and lazy loading the first image as well – the LCP measures exactly that image [S30]. Light pages are fast pages; here the two goals point the same way. The energy per gigabyte used here is a model value: it spreads the energy of networks and devices over the data they move [S28], and it is disputed – a network does not need much more energy for one more gigabyte. It shows what heavy pages cause on average, not what a single byte costs. Not counted here: phones replaced early because the web has become too heavy for them." to
-        "Die Hälfte des Gewichts war ein Video, das niemand sehen wollte. Dann die Bilder: ein modernes Format, in der Größe, die der Bildschirm braucht. Geladen werden sie erst, wenn jemand zu ihnen scrollt. Zwei Änderungen sahen grün aus und machten die Seite langsam: die Bilder bei jedem Request umzuwandeln statt einmal und auch das erste Bild lazy zu laden. Der LCP misst genau dieses Bild [S30]. Leichte Seiten sind schnelle Seiten; hier zeigen beide Ziele in dieselbe Richtung. Die Energie pro GB ist ein Modellwert: Sie verteilt die Energie von Netzen und Geräten auf die Daten, die sie bewegen [S28]. Der Wert ist umstritten, denn ein Netz braucht für ein Gigabyte mehr kaum mehr Energie. Sie zeigt, was schwere Seiten im Mittel verursachen, nicht, was ein einzelnes Byte kostet. Nicht gezählt: Smartphones, die früher ersetzt werden, weil das Web für sie zu schwer geworden ist.",
+    "Half of the weight was a video that only one visit in twenty watches. Then the images: a modern format, in the size the screen needs, and only when someone scrolls to them. Two changes seemed to save energy but made the page slow: converting the images on every request instead of once, and lazy loading the first image as well – the LCP measures exactly that image [S30]. Light pages are fast pages; here the two goals point the same way. The energy per gigabyte used here is a model value: it spreads the energy of networks and devices over the data they move [S28], and it is disputed – a network does not need much more energy for one more gigabyte. It shows what heavy pages cause on average, not what a single byte costs. Not counted here: phones replaced early because the web has become too heavy for them." to
+        "Die Hälfte des Gewichts war ein Video, das nur bei jedem zwanzigsten Besuch angeschaut wird. Dann die Bilder: ein modernes Format, in der Größe, die der Bildschirm braucht. Geladen werden sie erst, wenn jemand zu ihnen scrollt. Zwei Änderungen sahen grün aus und machten die Seite langsam: die Bilder bei jedem Request umzuwandeln statt einmal und auch das erste Bild lazy zu laden. Der LCP misst genau dieses Bild [S30]. Leichte Seiten sind schnelle Seiten; hier zeigen beide Ziele in dieselbe Richtung. Die Energie pro GB ist ein Modellwert: Sie verteilt die Energie von Netzen und Geräten auf die Daten, die sie bewegen [S28]. Der Wert ist umstritten, denn ein Netz braucht für ein Gigabyte mehr kaum mehr Energie. Sie zeigt, was schwere Seiten im Mittel verursachen, nicht, was ein einzelnes Byte kostet. Nicht gezählt: Smartphones, die früher ersetzt werden, weil das Web für sie zu schwer geworden ist.",
     "Hardly used since the new wiki" to
         "Seit dem neuen Wiki kaum genutzt",
     "Hardware renewal" to
@@ -1778,8 +1778,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Im Bericht (marktbasiert)",
     "In the report (market-based), t CO₂" to
         "Im Bericht (marktbasiert), t CO₂",
-    "In the report every move out of the cloud looked worse: there the cloud showed zero emissions, because the provider's certificates count market-based. Location-based accounting depends on the physics. Steady load such as the ERP database could leave: own servers sized for it are well used, the CO₂ stays about the same and the costs fall to less than half. The web shop could not: for its campaigns it would need 22 servers that idle most of the year – in the cloud it uses only what it needs. The largest saving came neither from leaving nor from staying, but from Stockholm: the same servers on a grid with less than a tenth of the CO₂. For the plant's ERP that is too far: 200 queries one after the other make a booking take almost three seconds. And switching off pays everywhere: test environments that are off at night cost less and emit less, in the cloud as on own servers." to
-        "Im Bericht sah jeder Umzug aus der Cloud schlechter aus: Dort stand die Cloud bei null, weil marktbasiert die Zertifikate des Anbieters zählen. Standortbasiert zählt der Strom, der am Standort aus dem Netz kommt. Gleichmäßige Last wie die ERP-Datenbank konnte umziehen: Passend bemessene eigene Server sind gut ausgelastet, das CO₂ bleibt etwa gleich. Die Kosten sinken auf weniger als die Hälfte. Der Webshop nicht: Für seine Kampagnen bräuchte er 22 Server, die fast das ganze Jahr leer laufen. In der Cloud belegt er nur, was er braucht. Am meisten sparte weder Gehen noch Bleiben, sondern Stockholm: dieselben Server an einem Netz mit weniger als einem Zehntel des CO₂. Für das ERP des Werks ist das zu weit: 200 Abfragen nacheinander machen aus einer Buchung fast drei Sekunden. Und Abschalten lohnt sich überall: Testumgebungen, die nachts aus sind, kosten weniger und verursachen weniger CO₂, in der Cloud wie auf eigenen Servern.",
+    "In the report every move out of the cloud looked worse: there the cloud showed zero emissions, because the provider's certificates count market-based. Location-based accounting depends on the physics. Steady load such as the ERP database could leave: own servers sized for it are well used, the CO₂ stays about the same and the costs fall to less than half – but the team for the company's own hardware adds €165,000 over three years. The web shop could not: for its campaigns it would need 22 servers that idle most of the year – in the cloud it uses only what it needs. The largest saving came neither from leaving nor from staying, but from Stockholm: the same servers on a grid with less than a tenth of the CO₂. For the plant's ERP that is too far: 200 queries one after the other make a booking take almost three seconds. And switching off pays everywhere: test environments that are off at night cost less and emit less, in the cloud as on own servers." to
+        "Im Bericht sah jeder Umzug aus der Cloud schlechter aus: Dort stand die Cloud bei null, weil marktbasiert die Zertifikate des Anbieters zählen. Standortbasiert zählt der Strom, der am Standort aus dem Netz kommt. Gleichmäßige Last wie die ERP-Datenbank konnte umziehen: Passend bemessene eigene Server sind gut ausgelastet, das CO₂ bleibt etwa gleich. Die Kosten sinken auf weniger als die Hälfte; dazu kommt aber das Team für die eigene Hardware mit 165.000 € in drei Jahren. Der Webshop nicht: Für seine Kampagnen bräuchte er 22 Server, die fast das ganze Jahr leer laufen. In der Cloud belegt er nur, was er braucht. Am meisten sparte weder Gehen noch Bleiben, sondern Stockholm: dieselben Server an einem Netz mit weniger als einem Zehntel des CO₂. Für das ERP des Werks ist das zu weit: 200 Abfragen nacheinander machen aus einer Buchung fast drei Sekunden. Und Abschalten lohnt sich überall: Testumgebungen, die nachts aus sind, kosten weniger und verursachen weniger CO₂, in der Cloud wie auf eigenen Servern.",
     "In time" to
         "In der Zeit",
     "In time: %@" to
@@ -2270,8 +2270,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Betrieb",
     "Optimizing by gut feeling is a gamble: the team expects the most from the image resizing and from rewriting the checkout. Only a measurement can show whether that is true. Profiling costs a few story points and shows where the CPU time really goes – then you fix the hot spots first." to
         "Optimieren nach Bauchgefühl ist ein Glücksspiel: Das Team erwartet am meisten vom Bildskalieren und vom Neuschreiben des Checkouts. Ob das stimmt, zeigt nur eine Messung. Profiling kostet ein paar Story Points und zeigt, wofür die CPU-Zeit verbraucht wird. Dann behebst du zuerst die Hotspots.",
-    "Order history without an index" to
-        "Bestellhistorie ohne Index",
+    "Order history" to
+        "Bestellhistorie",
     "Order status and greetings without AI" to
         "Bestellstatus und Grüße ohne KI",
     "Order status and greetings without AI, batching 1 s" to
@@ -2430,8 +2430,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Produktbilder",
     "Product lists" to
         "Produktlisten",
-    "Product lookup in a list" to
-        "Produktsuche in einer Liste",
+    "Product lookup" to
+        "Produktsuche",
     "Product video" to
         "Produktvideo",
     "Product video encoding" to
@@ -3092,8 +3092,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Das vorige Team hat die 24 VMs auf alle zehn Hosts verteilt. Packe sie auf weniger Hosts. Ein Host ohne VM wird abgeschaltet. Zieh eine VM auf einen anderen Host oder klick sie an und dann den Host. Sobald der Tag läuft, steht die Verteilung fest.",
     "The project plan: each project over twelve quarters, and how many run at a time." to
         "Der Projektplan: jedes Projekt über zwölf Quartale und wie viele gleichzeitig laufen.",
-    "The PUE is a ratio, not a goal. Fewer servers saved the most energy – and raised the PUE, because lighting, UPS and pumps draw the same power for fewer servers. A setpoint of 27 °C gives a better PUE than 25 °C, because the faster fans count as IT power – but it uses more energy. All servers on would have had the best PUE of all. Measure CO₂ or energy per request: the PUE only shows how well the building serves the IT, not whether the IT does useful work." to
-        "Die PUE ist ein Verhältnis: Sie steigt auch dann, wenn weniger Server laufen und der Gesamtverbrauch sinkt. Weniger Server sparten am meisten Energie, erhöhten aber die PUE, weil Licht, USV und Pumpen für weniger Server gleich viel Strom ziehen. Ein Sollwert von 27 °C ergibt eine bessere PUE als 25 °C, weil die schnelleren Lüfter als IT-Leistung zählen, verbraucht aber mehr Energie. Alle Server an hätte die beste PUE von allen gehabt. Miss CO₂ oder Energie pro Request: Die PUE zeigt nur, wie gut das Gebäude der IT dient, nicht, ob die IT nützliche Arbeit tut.",
+    "The PUE is a ratio, not a goal. Fewer servers saved the most energy – and on their own raised the PUE, because lighting, UPS and pumps draw the same power for fewer servers. A setpoint of 27 °C gives a better PUE than 25 °C, because the faster fans count as IT power – but it uses more energy. All servers on would have had the best PUE of all. Measure CO₂ or energy per request: the PUE only shows how well the building serves the IT, not whether the IT does useful work." to
+        "Die PUE ist ein Verhältnis: Sie steigt auch dann, wenn weniger Server laufen und der Gesamtverbrauch sinkt. Weniger Server sparten am meisten Energie, erhöhten für sich genommen aber die PUE, weil Licht, USV und Pumpen für weniger Server gleich viel Strom ziehen. Ein Sollwert von 27 °C ergibt eine bessere PUE als 25 °C, weil die schnelleren Lüfter als IT-Leistung zählen, verbraucht aber mehr Energie. Alle Server an hätte die beste PUE von allen gehabt. Miss CO₂ oder Energie pro Request: Die PUE zeigt nur, wie gut das Gebäude der IT dient, nicht, ob die IT nützliche Arbeit tut.",
     "The push service wakes the phone only when something has changed." to
         "Der Push-Dienst weckt das Smartphone nur, wenn sich etwas geändert hat.",
     "The regulated customers entirely on their own, everything else shared where allowed" to
@@ -3187,7 +3187,7 @@ internal val GERMAN: Map<String, String> = mapOf(
     "The security team searches the security entries of the last 12 months within an hour" to
         "Das Security-Team durchsucht die Sicherheitseinträge der letzten 12 Monate innerhalb einer Stunde",
     "The selected application: its facts, the four decisions with what they take and bring, the start quarter – and the button that carries out the plan." to
-        "Die gewählte Anwendung: ihre Fakten, die vier Entscheidungen mit dem, was sie kosten und bringen, das Startquartal und der Knopf, der den Plan umsetzt.",
+        "Die gewählte Anwendung: ihre Fakten, die vier Entscheidungen mit dem, was sie kosten und bringen, das Startquartal und der Button, der den Plan umsetzt.",
     "The selected application: its facts, the four places with theirs, and the button that carries out the plan." to
         "Die ausgewählte Anwendung: ihre Daten, die vier Orte mit ihren Daten und der Button, der den Plan umsetzt.",
     "The selected building block: the four tactics with what they mean, two ways to decouple, and the button that puts the architecture in place." to
@@ -3235,7 +3235,7 @@ internal val GERMAN: Map<String, String> = mapOf(
     "The sources marked [S…] are listed at the end of the glossary." to
         "Die Quellen [S…] stehen am Ende des Lexikons.",
     "The sources of data, and your plan: the budget, what you have spent and the button that carries the plan out." to
-        "Die Datenquellen und dein Plan: das Budget, deine Ausgaben und der Knopf, der den Plan umsetzt.",
+        "Die Datenquellen und dein Plan: das Budget, deine Ausgaben und der Button, der den Plan umsetzt.",
     "The status of one order, from the order database." to
         "Der Status einer Bestellung, aus der Bestelldatenbank.",
     "The steady ones to the colocation, the rest stays" to
@@ -3270,8 +3270,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Die 24 virtuellen Maschinen des Webshops (Frontends, Batch-Worker, Reporting, zwei Datenbank-Replikate und Caches) laufen auf zehn Hosts. Das vorige Team hat sie gleichmäßig verteilt: Jeder Host läuft, keiner ist ausgelastet. Ein Host zieht auch im Leerlauf etwa ein Viertel seiner Maximalleistung.",
     "The web shop's analytics cluster in Great Britain: twelve servers, nine jobs in three days. It is winter, and the British grid depends on the wind. Today is an ordinary winter day; tomorrow a storm front brings plenty of wind power, the day after the wind drops and gas power plants take over." to
         "Der Analyse-Cluster des Webshops in Großbritannien: zwölf Server, neun Jobs in drei Tagen. Es ist Winter. Das britische Netz hängt am Wind. Heute ist ein gewöhnlicher Wintertag; morgen bringt eine Sturmfront viel Windstrom, übermorgen lässt der Wind nach; dann übernehmen Gaskraftwerke.",
-    "The web shop's batch cluster in Frankfurt: 14 servers in Germany's autumn grid, about 335 g CO₂ per kWh. The company also rents 8 servers in Oslo – Norway's grid runs on hydropower and emits about 30 g, a tenth. Over three days ten jobs arrive: daily reports, two AI trainings, video encoding, customer analytics, a search index and price calculations." to
-        "Der Batch-Cluster des Webshops in Frankfurt: 14 Server im deutschen Herbst-Strommix, rund 335 g CO₂ pro kWh. Die Firma mietet außerdem 8 Server in Oslo. Norwegens Netz läuft mit Wasserkraft und stößt rund 30 g aus, ein Zehntel. In drei Tagen kommen zehn Jobs: Tagesberichte, zwei KI-Trainings, Video-Encoding, eine Kundenanalyse, ein Suchindex und Preisberechnungen.",
+    "The web shop's batch cluster in Frankfurt: 14 servers in Germany's autumn grid, about 275 g CO₂ per kWh on average over these three days. The company also rents 8 servers in Oslo – Norway's grid runs on hydropower and emits about 30 g, a ninth. Over three days ten jobs arrive: daily reports, two AI trainings, video encoding, customer analytics, a search index and price calculations." to
+        "Der Batch-Cluster des Webshops in Frankfurt: 14 Server im deutschen Herbst-Strommix, an diesen drei Tagen im Mittel rund 275 g CO₂ pro kWh. Die Firma mietet außerdem 8 Server in Oslo. Norwegens Netz läuft mit Wasserkraft und stößt rund 30 g aus, ein Neuntel. In drei Tagen kommen zehn Jobs: Tagesberichte, zwei KI-Trainings, Video-Encoding, eine Kundenanalyse, ein Suchindex und Preisberechnungen.",
     "The web shop's batch cluster in Spain: ten servers for reports, backups, imports and conversions. Over two days seven jobs arrive, each with a deadline. Nobody minds when a job runs – as long as it is finished in time." to
         "Der Batch-Cluster des Webshops in Spanien: zehn Server für Reports, Backups, Importe und Konvertierungen. In zwei Tagen kommen sieben Jobs, jeder mit einer Frist. Wann ein Job läuft, ist egal, solange er rechtzeitig fertig ist.",
     "The work in the data center grows with the bitrate: 4K needs four times as much as HD, SD less than half of HD. Viewers notice the difference on a TV, much less on a phone. Their average rating must stay at %@ or higher." to
@@ -3299,11 +3299,11 @@ internal val GERMAN: Map<String, String> = mapOf(
     "Three faxes a week" to
         "Drei Faxe pro Woche",
     "Three kinds of work share the data center. Each tab has its rules; Apply applies the changes of all three." to
-        "Drei Arten von Arbeit teilen sich das Rechenzentrum. Jeder Tab hat seine Regeln; Anwenden wendet die Änderungen aller drei an.",
+        "Drei Arten von Arbeit teilen sich das Rechenzentrum. Jeder Tab hat seine Regeln; „Übernehmen“ gilt für die Änderungen aller drei.",
     "Three replicas per service, as in production, so that resilience can be tested." to
         "Drei Replikas pro Service wie in Produktion, damit sich Ausfallsicherheit testen lässt.",
     "Three tabs – shop, batch, training – each with its rules. Apply applies all of them; an amber note shows changes not applied yet." to
-        "Drei Tabs (Shop, Batch, Training), jeder mit seinen Regeln. Anwenden wendet alle an; ein gelber Hinweis zeigt Änderungen, die noch nicht angewendet sind.",
+        "Drei Tabs (Shop, Batch, Training), jeder mit seinen Regeln. „Übernehmen“ gilt für alle; ein gelber Hinweis zeigt Änderungen, die noch nicht übernommen sind.",
     "Three tabs: the electricity contract with the CO₂ counted three ways, the shop's capacity rule and the batch rule." to
         "Drei Tabs: der Stromvertrag mit dem CO₂ auf drei Arten gezählt, die Kapazitätsregel des Shops und die Batch-Regel.",
     "Three years" to
@@ -3647,7 +3647,7 @@ internal val GERMAN: Map<String, String> = mapOf(
     "your plan" to
         "dein Plan",
     "Your plan: the budget, what it costs and the button that carries it out. We count three years, quarter by quarter, location-based." to
-        "Dein Plan: das Budget, seine Kosten und der Knopf, der ihn umsetzt. Gezählt werden drei Jahre, Quartal für Quartal, standortbasiert.",
+        "Dein Plan: das Budget, seine Kosten und der Button, der ihn umsetzt. Gezählt werden drei Jahre, Quartal für Quartal, standortbasiert.",
     "Your racks: grey servers are off, light blue ones are booting, the blue bar shows how busy a server is." to
         "Deine Racks: graue Server sind aus, hellblaue starten gerade, der blaue Balken zeigt, wie ausgelastet ein Server ist.",
     "Your racks: grey servers are off, the blue bar shows web requests, the amber bar batch jobs." to

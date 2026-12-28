@@ -159,6 +159,12 @@ class Grid(
         return (base * weather + denominator / 2) / denominator
     }
 
+    /** Mean of the first [days] days, weather included, in tenths of g CO₂e/kWh. */
+    fun meanTenths(days: Int): Int {
+        val ticks = days * GameTime.TICKS_PER_DAY
+        return ((0 until ticks).sumOf { intensityTenths(it).toLong() } / ticks).toInt()
+    }
+
     /** Carbon intensity at a tick, g CO₂e/kWh (rounded). */
     fun intensity(tick: Int): Int = (intensityTenths(tick) + 5) / 10
 

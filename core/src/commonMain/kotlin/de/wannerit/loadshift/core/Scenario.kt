@@ -544,8 +544,8 @@ data class Scenario(
             growth = GrowthModel(
                 ratePermille = 150, constant = 920,
                 parts = listOf(
-                    GrowthPart("Product lookup in a list", 40, Complexity.LINEAR, Complexity.CONSTANT, 35),
-                    GrowthPart("Order history without an index", 40, Complexity.LINEAR, Complexity.LOGARITHMIC, 35),
+                    GrowthPart("Product lookup", 40, Complexity.LINEAR, Complexity.CONSTANT, 35),
+                    GrowthPart("Order history", 40, Complexity.LINEAR, Complexity.LOGARITHMIC, 35),
                     GrowthPart("Search index, rebuilt every night", 40, Complexity.QUADRATIC, Complexity.LINEAR, 8, night = true),
                 ),
             ),
