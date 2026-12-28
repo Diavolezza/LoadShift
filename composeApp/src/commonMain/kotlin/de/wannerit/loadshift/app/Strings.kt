@@ -1476,8 +1476,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Alle Server laufen ständig, wie beim Referenzbetreiber.",
     "Every source of data bought" to
         "Alle Datenquellen gekauft",
-    "Every source of data bought, the cloud still market-based" to
-        "Alle Datenquellen gekauft, die Cloud weiter marktbasiert",
+    "All other data bought, the cloud still market-based" to
+        "Alle anderen Daten gekauft, die Cloud weiter marktbasiert",
     "Every technical term of the game, with what it means and where you meet it. The terms stay in English, as they are used in the field." to
         "Alle Fachbegriffe des Spiels: was sie bedeuten und wo sie vorkommen. Die Begriffe bleiben englisch, wie sie im Fach verwendet werden.",
     "Everything active-active, as the board asked" to
@@ -1500,8 +1500,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Wechselkurse",
     "Expected" to
         "Erwartet",
-    "Expected load %lld" to
-        "Erwartete Last %lld",
+    "Expected load: %lld load units" to
+        "Erwartete Last: %lld Lasteinheiten",
     "Expected load in 1 h" to
         "Erwartete Last in 1 h",
     "Expected rating for the whole run with these settings, by the forecast: %@ (at least %@)" to
@@ -1534,8 +1534,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Rückmeldungen und Ideen: github.com/Diavolezza/LoadShift/issues",
     "Feedback within 20 minutes, UI tests before the release and less CO₂ than the reference" to
         "Rückmeldung innerhalb von 20 Minuten, UI-Tests vor dem Release und weniger CO₂ als die Referenz",
-    "Feedback without waiting for a free agent" to
-        "Rückmeldung ohne Warten auf einen freien Agent",
+    "Feedback (up to the unit tests, if an agent is free)" to
+        "Rückmeldung (bis zu den Unit-Tests, wenn ein Agent frei ist)",
     "Feedback ≤ %lld min" to
         "Rückmeldung ≤ %lld min",
     "Fewer hosts, less idle power: pack the VMs tighter. Two things decide whether a VM fits: its RAM and its CPU over the day. By RAM alone five hosts would do – but then the peaks collide." to
@@ -2030,8 +2030,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Das meiste CO₂ steckte in Daten, die niemand liest: Logs, Backups und Klick-Events, für immer aufbewahrt, das erste Jahr davon auf SSDs. Löschen hilft am meisten (was nicht gespeichert ist, kostet nichts), aber nur bis zu dem, was Gesetz, Security-Team und Fachbereiche brauchen; bei den Kundenkonten setzt der Datenschutz sogar ein Maximum. Dann die Speicherklasse: Das Archiv kostet einen Bruchteil des HDD-Speichers, aber Lesen dauert Stunden. Das ist gut für eine Betriebsprüfung, nicht für die Bestellhistorie im Kundenkonto. Zwei Datenarten lohnen einen zweiten Blick: Nach einem Monat zählen nur 5 % der Logs. Der Jahresbericht braucht die Monatszahlen, nicht jeden Klick. Speichersysteme und Cloud-Speicherklassen verschieben und löschen Daten mit Lifecycle-Regeln nach ihrem Alter. So hängt der Plan nicht davon ab, dass jemand daran denkt.",
     "Most of the CO₂ was not on the servers but on the phones and in the network: every background refresh woke 400,000 phones 96 times a day, and the offers came along each time with 60 KB, changed or not. Conditional requests turn an unchanged answer into a short \"304 Not Modified\". What nobody needs while the app is closed – the offers – needs no refresh at all; they are loaded when the app is opened. Rare changes are a case for push: the delivery status and the number of unread messages reach the phone only when something happens, and \"The courier is at the door\" arrives in seconds. Frequent changes are a case for a stream: the courier on the map and the chat. A connection kept open in the background, on the other hand, wakes the phone every few minutes for a heartbeat message – real time everywhere is the most expensive plan." to
         "Das meiste CO₂ entstand nicht auf den Servern, sondern auf den Smartphones und im Netz: Jede Aktualisierung im Hintergrund weckte 400.000 Smartphones 96-mal am Tag. Die Angebote kamen jedes Mal mit 60 KB mit, ob geändert oder nicht. Bedingte Anfragen machen aus einer unveränderten Antwort ein kurzes „304 Not Modified“. Die Angebote braucht bei geschlossener App niemand. Sie brauchen keine Aktualisierung im Hintergrund, sondern werden beim Öffnen geladen. Seltene Änderungen sind ein Fall für Push: Lieferstatus und die Zahl der ungelesenen Nachrichten erreichen das Smartphone nur, wenn etwas passiert. „Der Kurier steht vor der Tür“ kommt in Sekunden. Häufige Änderungen sind ein Fall für einen Stream: der Kurier auf der Karte und der Chat. Eine im Hintergrund offen gehaltene Verbindung dagegen weckt das Smartphone alle paar Minuten für ein Lebenszeichen. Echtzeit überall ist der teuerste Plan.",
-    "Most of the energy went into waiting: environments at night and at the weekend – they are used on weekdays from 8:00 to 18:00, a third of the week – and agents without a job. Agents on demand only help with a remote cache: an agent that starts empty downloads and compiles everything again, and the feedback takes 18.5 minutes instead of 7.5. Test impact analysis cuts the tests to those a change can break [S31]; the slow UI tests do their job at night, in the greenest hours, as long as they have run before the release. Collecting commits saves runs but makes the team wait – fast feedback is a quality too. Tools such as Eco CI measure what a pipeline uses [S32]." to
-        "Der größte Teil der Energie ging ins Warten: Umgebungen nachts und am Wochenende (genutzt werden sie werktags von 8 bis 18, ein Drittel der Woche) und Agents ohne Job. Agents auf Abruf helfen nur mit einem Remote-Cache: Ein Agent, der leer startet, lädt und kompiliert alles neu. Die Rückmeldung dauert dann 18,5 statt 7,5 Minuten. Test Impact Analysis beschränkt die Tests auf die, die eine Änderung brechen kann [S31]; die langsamen UI-Tests erfüllen ihren Zweck auch nachts in den grünsten Stunden, solange sie vor dem Release gelaufen sind. Commits zu sammeln spart Läufe, lässt das Team aber warten. Schnelle Rückmeldung ist auch eine Qualität. Werkzeuge wie Eco CI messen, was eine Pipeline verbraucht [S32].",
+    "Most of the energy went into waiting: environments at night and at the weekend – they are used on weekdays from 8:00 to 18:00, a third of the week – and agents without a job. Agents on demand save the most with a remote cache: without it an agent starts empty, downloads and compiles everything again, and the feedback takes 18.5 minutes instead of 7.5. Test impact analysis cuts the tests to those a change can break [S31]; the slow UI tests do their job at night, in the greenest hours, as long as they have run before the release. Collecting commits saves runs but makes the team wait – fast feedback is a quality too. Tools such as Eco CI measure what a pipeline uses [S32]." to
+        "Der größte Teil der Energie ging ins Warten: Umgebungen nachts und am Wochenende (genutzt werden sie werktags von 8 bis 18, ein Drittel der Woche) und Agents ohne Job. Agents auf Abruf sparen am meisten mit einem Remote-Cache: Ohne ihn startet ein Agent leer, lädt und kompiliert alles neu. Die Rückmeldung dauert dann 18,5 statt 7,5 Minuten. Test Impact Analysis beschränkt die Tests auf die, die eine Änderung brechen kann [S31]; die langsamen UI-Tests erfüllen ihren Zweck auch nachts in den grünsten Stunden, solange sie vor dem Release gelaufen sind. Commits zu sammeln spart Läufe, lässt das Team aber warten. Schnelle Rückmeldung ist auch eine Qualität. Werkzeuge wie Eco CI messen, was eine Pipeline verbraucht [S32].",
     "Most of the saving needed no compromise: 4K on a phone is work nobody sees. The eco mode adds the rest – in the dirty evening hours, where it saves most and where it is noticed most. SD goes too far: the viewers' rating falls below the target. In reality most of the energy of streaming goes into networks and devices, not into the data center [S8]; a lower bitrate saves there as well." to
         "Der größte Teil der Einsparung kostete nichts: 4K auf einem Smartphone ist Arbeit, die niemand sieht. Den Rest bringt der Eco-Modus in den schmutzigen Abendstunden, wo er am meisten spart und am meisten auffällt. SD geht zu weit: Damit fällt die Bewertung des Publikums unter das Ziel. In Wirklichkeit geht der größte Teil der Energie beim Streaming in Netze und Geräte, nicht ins Rechenzentrum [S8]; eine niedrigere Bitrate spart auch dort.",
     "Most of the servers were minimums and overhead: 40 customers, each with seven instances of one or two servers at least, plus load balancer and monitoring. Pooling the small customers saves the most, because their peaks spread out. The quality scenarios decide where not to pool – and only there: the contract asks for the bank's and the insurer's data on their own servers, not their whole stack; the large customer's month-end run hits the payroll run and the database, not the web front end. One database for everyone looks cheapest, but then a single customer can no longer be restored on its own; a database per customer on shared servers keeps that. SaaS providers often mix the models in this way: a silo where a contract or a heavy customer needs it, a pool for the many." to
@@ -3706,4 +3706,18 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Kurze Spitzen über der Grenze sind in Ordnung, solange die SLA über den ganzen Tag bei mindestens %@ liegt.",
     "Plan again" to
         "Neu planen",
+    "Already filled in for this year: %lld new servers from the last run or the solution. You can change them." to
+        "Für dieses Jahr schon eingetragen: %lld neue Server aus dem letzten Lauf oder der Lösung. Du kannst sie ändern.",
+    "Waiting for more commits (on average)" to
+        "Warten auf weitere Commits (im Mittel)",
+    "Start of the agent" to
+        "Start des Agents",
+    "only at night" to
+        "nur nachts",
+    "“Really” is what would be missing without this one measure. Several measures act on the same electricity, so the rows do not add up to the total." to
+        "„Wirklich“ ist, was ohne diese eine Maßnahme fehlen würde. Mehrere Maßnahmen wirken auf denselben Strom. Darum ergeben die Zeilen zusammen nicht die Gesamtsumme.",
+    "“CO₂ so far” at the top is the hourly count plus the manufacturing of the servers: %@ kg." to
+        "„CO₂ bisher“ oben ist die Zählung in der Stunde plus die Herstellung der Server: %@ kg.",
+    "Includes the team for own hardware: €%@" to
+        "Darin enthalten: das Team für eigene Hardware, %@ €",
 )

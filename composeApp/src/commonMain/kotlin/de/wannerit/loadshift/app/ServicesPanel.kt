@@ -182,7 +182,7 @@ private fun DrawScope.drawArchitecture(c: ServiceConfig, measurer: TextMeasurer)
     if (!modulith || c.extractOptimizer) box(0.66f, 0.66f, 0.99f, 0.84f, t("Route optimization"), service)
     else {
         val layout = measurer.measure(t("+ route optimization"), Type.style(10, color = Palette.accent))
-        drawText(layout, topLeft = Offset(0.03f * w, 0.72f * h))
+        drawText(layout, topLeft = Offset(0.33f * w, 0.84f * h))
     }
     val cached = c.gpsTtl > 0 || c.mapTtl > 0
     if (cached) box(0.655f, 0.08f, 0.79f, 0.56f, t("Cache"), Color(0xFFF3E9FB))

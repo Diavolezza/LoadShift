@@ -144,7 +144,7 @@ class PortfolioController(val scenario: Scenario, fresh: Boolean = false) {
         fun inv(key: OnPremKey, cloud: Boolean, asked: Set<Int>) = Inventory(key, setOf(OnPremKey.SERVERS, key), cloud, asked)
         return listOf(
             t("Only the free data") to inv(OnPremKey.SERVERS, false, emptySet()),
-            t("Every source of data bought, the cloud still market-based") to inv(OnPremKey.POWER, false, all),
+            t("All other data bought, the cloud still market-based") to inv(OnPremKey.POWER, false, all),
             t("Cloud recalculated, the rest free") to inv(OnPremKey.SERVERS, true, emptySet()),
             t("CPU time and cloud recalculated") to inv(OnPremKey.CPU_TIME, true, emptySet()),
             t("Measured power and cloud recalculated") to inv(OnPremKey.POWER, true, emptySet()),

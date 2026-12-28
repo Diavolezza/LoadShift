@@ -1199,7 +1199,7 @@ the numbers stay so that saved stars keep their scenario):
 | D37 | Settings not applied | starting the clock while the panel holds settings that are not applied opens a question: apply and start, start with the old settings, or back. It comes once per setting and only when the game leaves the pause. In the playtest with two simulated students a forgotten "Apply" cost a whole run |
 | D38 | Terms in the briefing | a briefing lists the terms it uses without explaining them (SLA, location-based, PPA …); a click opens the meaning in place, with the text of the glossary. The first scenario also explains the SLA in its idea |
 | D39 | One reference for every CO₂ change | "What if" compares with the reference, like the stars and the end card – no longer with the player's own run |
-| D40 | Purchases after "Play again" (B7) | the last run's purchases are filled in at the pause at the start of each year, within the budget, so the panel shows what will be bought; the first change by hand in a year drops the rest of that year's purchases from the last run |
+| D40 | Purchases after "Play again" (B7) | the last run's purchases are filled in at the pause at the start of each year, within the budget, so the panel shows what will be bought; the first change by hand in a year drops the rest of that year's purchases from the last run; a line in the panel says how many were filled in |
 | D41 | Expected SLA before the start (B5) | the placement panel shows the SLA to expect from the daily profiles, so that a warning about a short peak can be weighed against the goal |
 
 ---

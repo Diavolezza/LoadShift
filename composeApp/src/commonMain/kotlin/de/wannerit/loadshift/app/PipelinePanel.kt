@@ -74,19 +74,29 @@ fun PipelinePanel(game: GameController) {
         // One run with the draft
         Card(Modifier.fillMaxWidth(), color = Palette.background, padding = 14.dp) {
             Txt(t("One pipeline run with these settings"), Type.subheading)
-            val rows = listOf(
-                t("Build") to model.buildMinutes(d), t("Unit tests") to model.unitMinutes(d),
-                t("System tests") to model.systemMinutes(d), t("UI and load tests") to model.heavyMinutes(d),
-            )
-            for ((label, min) in rows) {
+            fun minutes(min: Double) = t("%@ min", Format.number(min, 1))
+            // The feedback is the sum of the first rows; the longer tests run after it.
+            val rows = buildList {
+                if (d.trigger.minutes > 0) add(t("Waiting for more commits (on average)") to minutes(d.trigger.minutes / 2.0))
+                if (model.bootMinutes(d) > 0) add(t("Start of the agent") to minutes(model.bootMinutes(d)))
+                add(t("Build") to minutes(model.buildMinutes(d)))
+                add(t("Unit tests") to minutes(model.unitMinutes(d)))
+                add(t("System tests") to minutes(model.systemMinutes(d)))
+                add(t("UI and load tests") to when (d.heavy) {
+                    HeavyTests.EVERY_COMMIT -> minutes(model.heavyMinutes(d))
+                    HeavyTests.NIGHTLY -> t("only at night")
+                    HeavyTests.NEVER -> t("never")
+                })
+            }
+            for ((label, value) in rows) {
                 Row(Modifier.fillMaxWidth().padding(vertical = 1.dp)) {
                     Txt(label, Type.callout, Modifier.weight(1f))
-                    Txt(t("%@ min", Format.number(min, 1)), Type.callout)
+                    Txt(value, Type.callout)
                 }
             }
             val feedback = d.trigger.minutes / 2.0 + model.bootMinutes(d) + model.buildMinutes(d) + model.unitMinutes(d)
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-                Txt(t("Feedback without waiting for a free agent"), Type.callout, Modifier.weight(1f))
+                Txt(t("Feedback (up to the unit tests, if an agent is free)"), Type.callout, Modifier.weight(1f))
                 Txt(t("%@ min", Format.number(feedback, 1)), Type.style(15, FontWeight.SemiBold, if (feedback <= model.feedbackLimit) Palette.ink else Palette.red))
             }
             game.simulation.history.lastOrNull()?.pipeline?.let { r ->

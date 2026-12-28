@@ -372,6 +372,8 @@ private fun AbatementEnd(game: AbatementController, onExit: () -> Unit, onOvervi
                     val c = game.contribution(i)
                     listOf(t(game.model.measures[i].title), "−" + tonnes(game.model.consultantKg(i)), (if (c < 0) "+" else "−") + tonnes(kotlin.math.abs(c)))
                 }, firstWidth = 0.6f)
+                if (game.plan.sumOf { game.contribution(it) } != r.savedKg)
+                    Txt(t("“Really” is what would be missing without this one measure. Several measures act on the same electricity, so the rows do not add up to the total."), Type.caption)
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
                 Debrief(texts, game.scenario.number, game.stars)
                 AbatementWhatIf(game)

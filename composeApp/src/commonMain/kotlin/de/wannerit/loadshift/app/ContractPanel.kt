@@ -45,6 +45,7 @@ fun ContractPanel(game: GameController) {
                     Txt(t("%@ kg", Format.kilograms(value)), Type.style(15, FontWeight.SemiBold))
                 }
             }
+            Txt(t("“CO₂ so far” at the top is the hourly count plus the manufacturing of the servers: %@ kg.", Format.kilograms(totals.emissions)), Type.caption)
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
                 Txt(t("Electricity cost so far (reference)"), Type.callout, Modifier.weight(1f))
                 Txt(t("€%@ (€%@)", Format.number(totals.energyCost / 1_000.0, 0), Format.number(refCost / 1_000.0, 0)), Type.callout)

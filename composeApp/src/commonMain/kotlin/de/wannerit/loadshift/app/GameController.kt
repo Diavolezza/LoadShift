@@ -215,6 +215,7 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         // From now on the player decides this year: what the last run bought later in it is not added any more.
         val thisYear = year
         presetRenewal.keys.removeAll { yearOf(it) == thisYear }
+        takenOver = 0
         buy(site, delta)
     }
 
@@ -594,7 +595,14 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     val draftIsActive: Boolean get() = normalized(simulation.policy) == normalized(draftPolicy)
 
     /** B9: no list of qualities means the highest everywhere – the same rule as a list of UHD (else the panel says "not applied"). */
-    private fun normalized(p: Policy): Policy {
+    private fun normalized(policy: Policy): Policy {
+        // E4 and E10: lists not filled in yet mean "not cached" and "the large model".
+        val kinds = scenario.caching?.kinds?.size ?: 0
+        val questions = scenario.inference?.kinds?.size ?: 0
+        val p = policy.copy(
+            cache = policy.cache.copy(ttlMinutes = List(kinds) { policy.cache.ttlMinutes.getOrElse(it) { 0 } }),
+            inference = policy.inference.copy(answerers = List(questions) { policy.inference.answerers.getOrElse(it) { Answerer.LARGE } }),
+        )
         val n = scenario.streaming?.devices?.size ?: return p
         return p.copy(streaming = p.streaming.copy(maxQuality = List(n) { p.streaming.maxQuality.getOrElse(it) { Quality.UHD } }))
     }
@@ -815,10 +823,19 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     private var presetReplan: Set<Int> = emptySet()
     /** B7: purchases still to come, of the last run or of the solution (tick → number per site). */
     private val presetRenewal = mutableMapOf<Int, List<Int>>()
+    private var takenOver = 0
+    private var takenOverIn = 0
+
+    /** B7: servers filled in from the last run or the solution this year, as long as the player has not changed them. */
+    val purchasesTakenOver: Int get() = version.let { if (takenOverIn == year) takenOver else 0 }
 
     /** B7: makes the purchases planned for this moment, as far as this year's budget goes. */
     private fun buyPreset() {
-        presetRenewal.remove(current.tick)?.forEachIndexed { site, n -> if (n != 0) buy(site, n) }
+        val before = renewDraft.sum()
+        val planned = presetRenewal.remove(current.tick) ?: return
+        planned.forEachIndexed { site, n -> if (n != 0) buy(site, n) }
+        takenOver = renewDraft.sum() - before
+        takenOverIn = year
     }
 
     /** Applies what the solution does at this tick (called before each tick). */
@@ -1262,6 +1279,7 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         presetChanges = emptyMap()
         presetReplan = emptySet()
         presetRenewal.clear()
+        takenOver = 0
         renewLog.clear()
         replanned = false
         stars = 0

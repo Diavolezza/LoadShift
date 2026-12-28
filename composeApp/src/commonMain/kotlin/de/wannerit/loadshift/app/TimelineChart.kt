@@ -271,7 +271,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
             if (record.inTime < record.demand) lines += t("In time: %@", Format.wholePercent(record.inTime * 1_000 / maxOf(1, record.demand)))
         } else if (simulation.expectedDemand(tick) > 0) {
             // Scenarios without the shop's load (E7 and the like) have nothing to expect here.
-            lines += t("Expected load %lld", simulation.expectedDemand(tick))
+            lines += t("Expected load: %lld load units", simulation.expectedDemand(tick))
         }
         val xLine = x(tick) + (x(tick + 1) - x(tick)) / 2
         drawLine(Palette.accent, Offset(xLine, top), Offset(xLine, bottom), 1.2f * density)

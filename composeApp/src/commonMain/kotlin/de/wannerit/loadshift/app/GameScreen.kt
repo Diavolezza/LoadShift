@@ -198,7 +198,7 @@ private fun TopBar(game: GameController, onExit: () -> Unit, compact: Boolean = 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 val day = minOf(time.day - GameTime.START.day + 1, game.scenario.days)
                 Txt(if (game.hasRenewal) t("Quarter %lld, year %lld", (day - 1) % 4 + 1, (day - 1) / 4 + 1) else t("Day %lld", day), Type.caption)
-                Txt(clock, Type.style(22, FontWeight.SemiBold).copy(fontFeatureSettings = "tnum"))
+                if (!game.hasRenewal) Txt(clock, Type.style(22, FontWeight.SemiBold).copy(fontFeatureSettings = "tnum"))
             }
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                 TopMetrics(game)
@@ -220,7 +220,8 @@ private fun TopBar(game: GameController, onExit: () -> Unit, compact: Boolean = 
         Column(Modifier.padding(horizontal = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val day = minOf(time.day - GameTime.START.day + 1, game.scenario.days)
             Txt(if (game.hasRenewal) t("Quarter %lld, year %lld", (day - 1) % 4 + 1, (day - 1) / 4 + 1) else t("Day %lld", day), Type.caption)
-            Txt(clock, Type.style(30, FontWeight.SemiBold).copy(fontFeatureSettings = "tnum"))
+            // B7 counts in quarters: a time of day would say nothing.
+            if (!game.hasRenewal) Txt(clock, Type.style(30, FontWeight.SemiBold).copy(fontFeatureSettings = "tnum"))
         }
         Box(Modifier.weight(1.3f), contentAlignment = Alignment.CenterEnd) {
             Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
