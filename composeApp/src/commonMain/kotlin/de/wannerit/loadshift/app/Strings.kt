@@ -40,6 +40,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "%@ außerhalb Deutschlands",
     "%@ t CO₂" to
         "%@ t CO₂",
+    "%@ t (%@)" to
+        "%@ t (%@)",
     "%@ t CO₂ (%@)" to
         "%@ t CO₂ (%@)",
     "%@ TB" to
@@ -694,8 +696,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Oben: CO₂ im Jahr, die Änderung gegenüber heute, der Anteil der Smartphones und wie viele Arten von Updates aktuell genug sind; darunter deine Ziele.",
     "At the top: CO₂ in the report, CO₂ location-based, including server manufacturing, and the costs over three years; below it your goals." to
         "Oben: CO₂ im Bericht, CO₂ standortbasiert mit der Herstellung der Server und die Kosten über drei Jahre; darunter deine Ziele.",
-    "At the top: how many projects you plan and the most at a time; below it your goals." to
-        "Oben: wie viele Projekte du planst und die meisten gleichzeitig; darunter deine Ziele.",
+    "At the top: how many projects you plan, the most at a time and the CO₂ of your plan compared with today; below it your goals." to
+        "Oben: wie viele Projekte du planst, wie viele höchstens gleichzeitig laufen und wie viel CO₂ dein Plan gegenüber heute verursacht; darunter deine Ziele.",
     "At the top: what the consultant's list gives for your plan and the budget left; below it your goals." to
         "Oben: die Einsparung deines Plans laut Liste des Beratungshauses und das restliche Budget; darunter deine Ziele.",
     "At the top: your inventory, the saving your data expect and the budget left; below it your goals." to
@@ -1184,6 +1186,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "CO₂ ab %@",
     "CO₂ hourly matched (kg)" to
         "CO₂ in der Stunde abgeglichen (kg)",
+    "CO₂ in three years" to
+        "CO₂ in drei Jahren",
     "CO₂ in the report, market-based (kg)" to
         "CO₂ im Bericht, marktbasiert (kg)",
     "CO₂ location-based (kg)" to

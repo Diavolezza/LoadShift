@@ -161,9 +161,7 @@ private fun TidyTopBar(game: TidyController, onExit: () -> Unit, compact: Boolea
                 Txt(if (game.finished) t("Plan carried out") else t("The plan"), Type.style(18, FontWeight.SemiBold))
             }
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                Metric(t("Projects"), "${game.plan.size}")
-                val most = game.load.maxOrNull() ?: 0
-                Metric(t("Most at a time"), t("%lld of %lld", most, game.model.capacity), if (most > game.model.capacity) Palette.red else Palette.ink)
+                TidyMetrics(game)
             }
         }
         return
@@ -181,11 +179,19 @@ private fun TidyTopBar(game: TidyController, onExit: () -> Unit, compact: Boolea
             Txt(if (game.finished) t("Plan carried out") else t("The plan"), Type.style(24, FontWeight.SemiBold))
         }
         Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-            Metric(t("Projects"), "${game.plan.size}")
-            val most = game.load.maxOrNull() ?: 0
-            Metric(t("Most at a time"), t("%lld of %lld", most, game.model.capacity), if (most > game.model.capacity) Palette.red else Palette.ink)
+            TidyMetrics(game)
         }
     }
+}
+
+/** The figures of the top bar; the CO₂ follows every change of the plan, also when an old system next to a new one adds to it. */
+@Composable
+private fun TidyMetrics(game: TidyController) {
+    Metric(t("Projects"), "${game.plan.size}")
+    val most = game.load.maxOrNull() ?: 0
+    Metric(t("Most at a time"), t("%lld of %lld", most, game.model.capacity), if (most > game.model.capacity) Palette.red else Palette.ink)
+    val r = game.result
+    Metric(t("CO₂ in three years"), t("%@ t (%@)", tonnes(r.planKg), Format.changePermille(-r.reductionPermille)))
 }
 
 @Composable
