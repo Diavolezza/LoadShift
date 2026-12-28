@@ -98,7 +98,7 @@ class RepatriationController(val scenario: Scenario, fresh: Boolean = false) {
     fun whatIf(): List<Pair<String, MoveResult>> = listOf(
         t("Everything stays in the cloud in Frankfurt") to model.result(emptyMap()),
         t("Everything to the colocation") to model.result(model.all(Place.COLOCATION)),
-        t("The steady ones to the colocation, the rest stays") to model.result(mapOf(
+        t("ERP database, customer data archive and data warehouse to the colocation, the rest stays") to model.result(mapOf(
             "ERP database" to Move(Place.COLOCATION), "Customer data archive" to Move(Place.COLOCATION), "Data warehouse" to Move(Place.COLOCATION))),
         t("Steady load to the colocation, the rest to Stockholm, tests off at night") to model.result(model.example),
     )
@@ -262,6 +262,8 @@ private fun Comparison(game: RepatriationController, modifier: Modifier) {
         val maxEuro = maxOf(r.baselineEuro, r.planEuro).toFloat()
         Bars(t("Costs in three years"), r.baselineEuro / maxEuro, r.planEuro / maxEuro,
             millionEuros(r.baselineEuro), millionEuros(r.planEuro), Palette.demand, Modifier.fillMaxWidth())
+        val team = r.planEuro - game.model.apps.sumOf { game.model.euro(it, game.move(it)) }.toLong()
+        if (team > 1) Txt(t("Includes the team for own hardware: €%@", Format.number(game.model.teamEuroPerYear.toDouble() * game.model.years)), Type.caption)
     }
 }
 
@@ -322,7 +324,7 @@ private fun RepatriationPanel(game: RepatriationController, modifier: Modifier) 
             }
             val euro = model.euro(a, Move(s.place, m.offOutsideUse)).toLong()
             RuleOption(m.place == s.place, { game.place(a, s.place) }, t(s.title),
-                facts.joinToString(" · ") + "\n" + t("Costs in three years: €%@", Format.number(euro.toDouble())) +
+                facts.joinToString(" · ") + if (!fits) "" else "\n" + t("Costs in three years: €%@", Format.number(euro.toDouble())) +
                     (if (s.cloud) "" else " " + t("– plus the team for own hardware, €%@ a year, once for all applications", Format.number(model.teamEuroPerYear.toDouble()))))
         }
         HDivider()

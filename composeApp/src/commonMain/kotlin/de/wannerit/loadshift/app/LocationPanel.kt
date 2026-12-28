@@ -60,7 +60,7 @@ fun LocationPanel(game: GameController) {
                 val hours = model.transferTicks(job) / GameTime.TICKS_PER_HOUR.toDouble()
                 val transferKWh = model.transferEnergy(job) / 1e6
                 Txt(t("Data: %@ TB – to Oslo %@ h of transfer, %@ kWh in the German grid (about %@ kg CO₂)", Format.number(job.dataTenthsTb / 10.0, 1),
-                    Format.number(hours, 1), Format.number(transferKWh, 0), kgText(kg(transferKWh, 0))), Type.caption)
+                    Format.number(hours, 1), Format.number(transferKWh, if (transferKWh < 10) 1 else 0), kgText(kg(transferKWh, 0))), Type.caption)
                 // Facts, not verdicts: what follows from them is the player's to work out (the debrief says it).
                 if (job.stay == StayReason.RESIDENCY) Txt(t("Input: the orders of the last year with the customers' names and addresses."), Type.caption)
                 if (job.remoteDuration > 1_000) Txt(t("Reads prices and stock from the live database in Frankfurt while it runs – many thousands of small queries."), Type.caption)

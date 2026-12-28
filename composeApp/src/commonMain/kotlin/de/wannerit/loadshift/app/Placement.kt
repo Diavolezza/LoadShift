@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import de.wannerit.loadshift.core.GameTime
 import de.wannerit.loadshift.core.Packing
 import de.wannerit.loadshift.core.VmKind
+import kotlinx.coroutines.delay
 
 /** Colors of the VM kinds. */
 fun vmColor(kind: VmKind): Color = when (kind) {
@@ -216,6 +218,9 @@ fun PlacementPanel(game: GameController) {
         val used = placement.toSet()
         val ramUsed = vms.sumOf { it.ramGb }
         val ramAll = used.sumOf { servers[it].kind.ramGb }
+        var expected by remember { mutableStateOf<Int?>(null) }
+        LaunchedEffect(placement, game.canPlace) { if (game.canPlace) { delay(30); expected = game.expectedSla() } }
+        val target = game.scenario.slaTarget
         Card(Modifier.fillMaxWidth(), color = Palette.background, padding = 14.dp) {
             Row(Modifier.fillMaxWidth()) {
                 Txt(t("Hosts in use"), Type.callout, Modifier.weight(1f))
@@ -224,6 +229,12 @@ fun PlacementPanel(game: GameController) {
             Row(Modifier.fillMaxWidth()) {
                 Txt(t("RAM in use"), Type.callout, Modifier.weight(1f))
                 Txt(t("%lld of %lld GB", ramUsed, ramAll), Type.style(15, FontWeight.SemiBold))
+            }
+            if (game.canPlace) Row(Modifier.fillMaxWidth()) {
+                Txt(t("Expected SLA (goal ≥ %@)", Format.percent(target)), Type.callout, Modifier.weight(1f))
+                // An estimate: the day may turn out up to 0.3 points better or worse, so close to the goal it is amber, not red.
+                val color = expected?.let { if (it < target - 3) Palette.red else if (it < target + 3) Color(0xFFB0741A) else null } ?: Palette.ink
+                Txt(expected?.let { "≈ " + Format.percent(it) } ?: "–", Type.style(15, FontWeight.SemiBold, color))
             }
         }
         val hot = used.sorted().filter { Packing.expectedPeakMilli(vms, placement, it) > servers[it].kind.capacity * Packing.SAFE }
@@ -239,6 +250,7 @@ fun PlacementPanel(game: GameController) {
                     Format.number(peak / 1_000.0, 1), servers[host].kind.capacity, Format.wholePercent(Packing.SAFE)), Type.callout, Modifier.weight(1f))
             }
         }
+        if (hot.isNotEmpty() && game.canPlace) Txt(t("Short peaks above the limit are fine as long as the SLA for the whole day stays at %@ or more.", Format.percent(target)), Type.style(14, color = Palette.secondary))
         game.placementMessage?.let { Txt(it, Type.style(14, FontWeight.SemiBold, Palette.red)) }
         game.selectedVm?.let { vm ->
             Txt(t("Picked up: %@ (%lld GB). Now click a host.", t(vms[vm].title), vms[vm].ramGb), Type.style(14, FontWeight.SemiBold, Palette.accent))

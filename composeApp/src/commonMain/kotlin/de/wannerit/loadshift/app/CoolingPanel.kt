@@ -21,7 +21,7 @@ fun CoolingPanel(game: GameController) {
     val setpoint = simulation.policy.setpoint
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Txt(t("Cooling"), Type.heading)
-        Txt(t("The cooling keeps the air at the server inlets at the setpoint. Outside air cools for free when it is at least 6 °C cooler than the setpoint; otherwise the chiller works – the hotter it is outside, the more power it needs. A warmer setpoint saves chiller power, but above 25 °C the server fans speed up."), Type.style(15, color = Palette.secondary))
+        Txt(t("The cooling keeps the air at the server inlets at the setpoint. Outside air cools for free when it is at least 6 °C cooler than the setpoint. When it is warmer, the chiller helps; from 1 °C below the setpoint it does all the work. The hotter it is outside, the more power it needs. A warmer setpoint saves chiller power, but above 25 °C the server fans speed up."), Type.style(15, color = Palette.secondary))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Txt(t("Setpoint"), Type.style(15, FontWeight.SemiBold), Modifier.weight(1f))
             val range = CoolingModel.SETPOINTS

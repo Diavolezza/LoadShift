@@ -598,8 +598,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Ein Architekturmuster löst ein wiederkehrendes Problem in einem Kontext und bringt seine Konsequenzen mit: ein zweites Modell, das synchron bleiben muss, einen Event-Speicher, der nur wächst, eine Berechnung, die doppelt läuft, Nachrichten an alle. Die Qualitätsszenarien sagen, was die Plattform können muss. Sieh dir für jedes Teilsystem an, welches Problem es hat und was jedes Muster kostet.",
     "An archive service in the cloud" to
         "Ein Archivdienst in der Cloud",
-    "An idle server still draws about a quarter of its maximum power. Switch off the servers that are not needed – and switch them on again in time: a server takes 30 minutes before it can work." to
-        "Ein Server im Leerlauf zieht noch etwa ein Viertel seiner Maximalleistung. Schalte die Server ab, die nicht gebraucht werden. Schalte sie rechtzeitig wieder ein: Ein Server braucht 30 Minuten, bis er arbeiten kann.",
+    "An idle server still draws about a quarter of its maximum power. Switch off the servers that are not needed – and switch them on again in time: a server takes 30 minutes before it can work. Your goal is an SLA of at least 99 %: at least 99 of 100 requests get a fast answer." to
+        "Ein Server im Leerlauf zieht noch etwa ein Viertel seiner Maximalleistung. Schalte die Server ab, die nicht gebraucht werden. Schalte sie rechtzeitig wieder ein: Ein Server braucht 30 Minuten, bis er arbeiten kann. Dein Ziel ist eine SLA von mindestens 99 %: Mindestens 99 von 100 Anfragen bekommen schnell eine Antwort.",
     "An idle server still draws about a quarter of its maximum power. Switch off what is not needed – but a server you switch on takes 30 minutes before it can work." to
         "Ein Server im Leerlauf zieht noch etwa ein Viertel seiner Maximalleistung. Schalte ab, was nicht gebraucht wird, aber denk daran: Ein eingeschalteter Server braucht 30 Minuten, bis er arbeiten kann.",
     "An insurer's customer portal has seven building blocks. After an outage last winter the board decided: 99.99 % for everything – since then every building block runs active-active on two sites, each site big enough for the whole load. The IT management now asks what that costs in CO₂. The architecture team has written down the quality scenarios with the departments: five of them, each with the downtime it may have in a year." to
@@ -1126,8 +1126,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Kühlung",
     "Cooling (PUE)" to
         "Kühlung (PUE)",
-    "Cooling is the biggest part of the facility's own power. Outside air cools for free when it is at least 6 °C cooler than the setpoint; in a heat wave the chiller does the work, and the hotter it is outside, the more power it needs. Servers tolerate warmer air than most data centers give them – up to 27 °C – but above 25 °C their fans speed up. And the PUE, facility power divided by IT power, is not always a good guide." to
-        "Die Kühlung ist der größte Teil des Eigenverbrauchs eines Rechenzentrums. Außenluft kühlt kostenlos, wenn sie mindestens 6 °C kühler ist als der Sollwert; in einer Hitzewelle arbeitet die Kältemaschine. Je heißer es draußen ist, desto mehr Strom braucht sie. Server vertragen Zuluft bis 27 °C, also wärmere Luft als in den meisten Rechenzentren üblich. Über 25 °C drehen ihre Lüfter aber hoch. Und die PUE, die Leistung des Rechenzentrums geteilt durch die IT-Leistung, zeigt nicht immer in die richtige Richtung.",
+    "Cooling is the biggest part of the facility's own power. Outside air cools for free when it is at least 6 °C cooler than the setpoint. When it is warmer, the chiller helps; from 1 °C below the setpoint it does all the work. The hotter it is outside, the more power it needs. Servers tolerate warmer air than most data centers give them – up to 27 °C – but above 25 °C their fans speed up. And the PUE, facility power divided by IT power, is not always a good guide." to
+        "Die Kühlung ist der größte Teil des Eigenverbrauchs eines Rechenzentrums. Außenluft kühlt kostenlos, wenn sie mindestens 6 °C kühler ist als der Sollwert. Bei wärmerer Außenluft läuft die Kältemaschine mit. Ab 1 °C unter dem Sollwert kühlt nur noch die Kältemaschine. Je heißer es draußen ist, desto mehr Strom braucht sie. Server vertragen Zuluft bis 27 °C, also wärmere Luft als in den meisten Rechenzentren üblich. Über 25 °C drehen ihre Lüfter aber hoch. Und die PUE, die Leistung des Rechenzentrums geteilt durch die IT-Leistung, zeigt nicht immer in die richtige Richtung.",
     "Cooling: the setpoint and what is cooling at the moment. Below it: the capacity rule and the current situation." to
         "Kühlung: der Sollwert und womit gerade gekühlt wird. Darunter die Kapazitätsregel und die Lage gerade jetzt.",
     "Costs" to
@@ -1210,8 +1210,6 @@ internal val GERMAN: Map<String, String> = mapOf(
         "CO₂ ggü. Referenz",
     "CO₂ vs. reference: %@" to
         "CO₂ ggü. Referenz: %@",
-    "CO₂ vs. you" to
-        "CO₂ ggü. dir",
     "CPU per tracking request" to
         "CPU pro Tracking-Anfrage",
     "CPU time and cloud recalculated" to
@@ -1384,8 +1382,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Stromkosten ≤ +%@",
     "Electricity: %@ cents/kWh, the budget may rise by %@" to
         "Strom: %1\$@ ct/kWh, das Budget darf um %2\$@ steigen",
-    "Eliminating paid off first: the old test environments, the old reporting system and the old intranet took a quarter or two of the team and then emitted nothing at all. A migration runs the new system next to the old one – during the project the footprint grows, and the saving comes only once the old system is switched off; left running, it saves nothing. The new ERP takes six quarters and a seventh to switch off the old one: within three years its parallel run costs more than it saves, and tuning the old ERP saved more – the migration pays off in the years after. The order counts as much as the decision: with three projects at a time, short projects with a large effect go first. And value is not the only reason to keep something: the mail archive and the time recording are of little value, but the law requires them." to
-        "Eliminieren lohnte sich zuerst: Die alten Testumgebungen, das alte Reporting und das alte Intranet kosteten das Team ein oder zwei Quartale und verursachten danach gar nichts mehr. Eine Migration lässt das neue System neben dem alten laufen. Während des Projekts wächst der Fußabdruck. Die Einsparung kommt erst, wenn das alte System abgeschaltet ist; läuft es weiter, spart sie nichts. Das neue ERP braucht sechs Quartale und ein siebtes, um das alte abzuschalten: In drei Jahren kostet sein Parallelbetrieb mehr, als es spart. Das alte ERP zu tunen sparte mehr. Die Migration lohnt sich erst in den Jahren danach. Die Reihenfolge zählt so viel wie die Entscheidung: Bei drei Projekten gleichzeitig kommen kurze Projekte mit großer Wirkung zuerst. Und der Wert ist nicht der einzige Grund, etwas zu behalten: Das Mail-Archiv und die Zeiterfassung haben wenig Wert, sind aber gesetzlich vorgeschrieben.",
+    "Eliminating paid off first: the old test environments, the old reporting system and the old intranet took a quarter or two of the team and then emitted nothing at all. A migration runs the new system next to the old one – during the project the footprint grows, and the saving comes only once the old system is switched off; left running, it saves nothing. The new ERP takes six quarters and a seventh to switch off the old one: within three years it saves 24 t of CO₂ at most, because both systems run side by side for so long. Tuning the old ERP saves twice as much in that time; the migration pays off in the years after. The order counts as much as the decision: with three projects at a time, short projects with a large effect go first. And value is not the only reason to keep something: the mail archive and the time recording are of little value, but the law requires them." to
+        "Eliminieren lohnte sich zuerst: Die alten Testumgebungen, das alte Reporting und das alte Intranet kosteten das Team ein oder zwei Quartale und verursachten danach gar nichts mehr. Eine Migration lässt das neue System neben dem alten laufen. Während des Projekts wächst der Fußabdruck. Die Einsparung kommt erst, wenn das alte System abgeschaltet ist; läuft es weiter, spart sie nichts. Das neue ERP braucht sechs Quartale und ein siebtes, um das alte abzuschalten: In drei Jahren spart es höchstens 24 t CO₂, weil beide Systeme so lange nebeneinander laufen. Das alte ERP zu tunen spart in dieser Zeit doppelt so viel. Die Migration lohnt sich erst in den Jahren danach. Die Reihenfolge zählt so viel wie die Entscheidung: Bei drei Projekten gleichzeitig kommen kurze Projekte mit großer Wirkung zuerst. Und der Wert ist nicht der einzige Grund, etwas zu behalten: Das Mail-Archiv und die Zeiterfassung haben wenig Wert, sind aber gesetzlich vorgeschrieben.",
     "Energy (kWh)" to
         "Energie (kWh)",
     "Energy (MWh)" to
@@ -1476,8 +1474,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Alle Server laufen ständig, wie beim Referenzbetreiber.",
     "Every source of data bought" to
         "Alle Datenquellen gekauft",
-    "Every source of data bought, the cloud still market-based" to
-        "Alle Datenquellen gekauft, die Cloud weiter marktbasiert",
+    "All other data bought, the cloud still market-based" to
+        "Alle anderen Daten gekauft, die Cloud weiter marktbasiert",
     "Every technical term of the game, with what it means and where you meet it. The terms stay in English, as they are used in the field." to
         "Alle Fachbegriffe des Spiels: was sie bedeuten und wo sie vorkommen. Die Begriffe bleiben englisch, wie sie im Fach verwendet werden.",
     "Everything active-active, as the board asked" to
@@ -1500,8 +1498,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Wechselkurse",
     "Expected" to
         "Erwartet",
-    "Expected load %lld" to
-        "Erwartete Last %lld",
+    "Expected load: %lld load units" to
+        "Erwartete Last: %lld Lasteinheiten",
     "Expected load in 1 h" to
         "Erwartete Last in 1 h",
     "Expected rating for the whole run with these settings, by the forecast: %@ (at least %@)" to
@@ -1534,8 +1532,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Rückmeldungen und Ideen: github.com/Diavolezza/LoadShift/issues",
     "Feedback within 20 minutes, UI tests before the release and less CO₂ than the reference" to
         "Rückmeldung innerhalb von 20 Minuten, UI-Tests vor dem Release und weniger CO₂ als die Referenz",
-    "Feedback without waiting for a free agent" to
-        "Rückmeldung ohne Warten auf einen freien Agent",
+    "Feedback (up to the unit tests, if an agent is free)" to
+        "Rückmeldung (bis zu den Unit-Tests, wenn ein Agent frei ist)",
     "Feedback ≤ %lld min" to
         "Rückmeldung ≤ %lld min",
     "Fewer hosts, less idle power: pack the VMs tighter. Two things decide whether a VM fits: its RAM and its CPU over the day. By RAM alone five hosts would do – but then the peaks collide." to
@@ -2032,8 +2030,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Das meiste CO₂ steckte in Daten, die niemand liest: Logs, Backups und Klick-Events, für immer aufbewahrt, das erste Jahr davon auf SSDs. Löschen hilft am meisten (was nicht gespeichert ist, kostet nichts), aber nur bis zu dem, was Gesetz, Security-Team und Fachbereiche brauchen; bei den Kundenkonten setzt der Datenschutz sogar ein Maximum. Dann die Speicherklasse: Das Archiv kostet einen Bruchteil des HDD-Speichers, aber Lesen dauert Stunden. Das ist gut für eine Betriebsprüfung, nicht für die Bestellhistorie im Kundenkonto. Zwei Datenarten lohnen einen zweiten Blick: Nach einem Monat zählen nur 5 % der Logs. Der Jahresbericht braucht die Monatszahlen, nicht jeden Klick. Speichersysteme und Cloud-Speicherklassen verschieben und löschen Daten mit Lifecycle-Regeln nach ihrem Alter. So hängt der Plan nicht davon ab, dass jemand daran denkt.",
     "Most of the CO₂ was not on the servers but on the phones and in the network: every background refresh woke 400,000 phones 96 times a day, and the offers came along each time with 60 KB, changed or not. Conditional requests turn an unchanged answer into a short \"304 Not Modified\". What nobody needs while the app is closed – the offers – needs no refresh at all; they are loaded when the app is opened. Rare changes are a case for push: the delivery status and the number of unread messages reach the phone only when something happens, and \"The courier is at the door\" arrives in seconds. Frequent changes are a case for a stream: the courier on the map and the chat. A connection kept open in the background, on the other hand, wakes the phone every few minutes for a heartbeat message – real time everywhere is the most expensive plan." to
         "Das meiste CO₂ entstand nicht auf den Servern, sondern auf den Smartphones und im Netz: Jede Aktualisierung im Hintergrund weckte 400.000 Smartphones 96-mal am Tag. Die Angebote kamen jedes Mal mit 60 KB mit, ob geändert oder nicht. Bedingte Anfragen machen aus einer unveränderten Antwort ein kurzes „304 Not Modified“. Die Angebote braucht bei geschlossener App niemand. Sie brauchen keine Aktualisierung im Hintergrund, sondern werden beim Öffnen geladen. Seltene Änderungen sind ein Fall für Push: Lieferstatus und die Zahl der ungelesenen Nachrichten erreichen das Smartphone nur, wenn etwas passiert. „Der Kurier steht vor der Tür“ kommt in Sekunden. Häufige Änderungen sind ein Fall für einen Stream: der Kurier auf der Karte und der Chat. Eine im Hintergrund offen gehaltene Verbindung dagegen weckt das Smartphone alle paar Minuten für ein Lebenszeichen. Echtzeit überall ist der teuerste Plan.",
-    "Most of the energy went into waiting: environments at night and at the weekend – they are used on weekdays from 8:00 to 18:00, a third of the week – and agents without a job. Agents on demand only help with a remote cache: an agent that starts empty downloads and compiles everything again, and the feedback becomes too slow. Test impact analysis cuts the tests to those a change can break [S31]; the slow UI tests do their job at night, in the greenest hours, as long as they have run before the release. Collecting commits saves runs but makes the team wait – fast feedback is a quality too. Tools such as Eco CI measure what a pipeline uses [S32]." to
-        "Der größte Teil der Energie ging ins Warten: Umgebungen nachts und am Wochenende (genutzt werden sie werktags von 8 bis 18, ein Drittel der Woche) und Agents ohne Job. Agents auf Abruf helfen nur mit einem Remote-Cache: Ein Agent, der leer startet, lädt und kompiliert alles neu. Die Rückmeldung wird dadurch zu langsam. Test Impact Analysis beschränkt die Tests auf die, die eine Änderung brechen kann [S31]; die langsamen UI-Tests erfüllen ihren Zweck auch nachts in den grünsten Stunden, solange sie vor dem Release gelaufen sind. Commits zu sammeln spart Läufe, lässt das Team aber warten. Schnelle Rückmeldung ist auch eine Qualität. Werkzeuge wie Eco CI messen, was eine Pipeline verbraucht [S32].",
+    "Most of the energy went into waiting: environments at night and at the weekend – they are used on weekdays from 8:00 to 18:00, a third of the week – and agents without a job. Agents on demand save the most with a remote cache: without it an agent starts empty, downloads and compiles everything again, and the feedback takes 18.5 minutes instead of 7.5. Test impact analysis cuts the tests to those a change can break [S31]; the slow UI tests do their job at night, in the greenest hours, as long as they have run before the release. Collecting commits saves runs but makes the team wait – fast feedback is a quality too. Tools such as Eco CI measure what a pipeline uses [S32]." to
+        "Der größte Teil der Energie ging ins Warten: Umgebungen nachts und am Wochenende (genutzt werden sie werktags von 8 bis 18, ein Drittel der Woche) und Agents ohne Job. Agents auf Abruf sparen am meisten mit einem Remote-Cache: Ohne ihn startet ein Agent leer, lädt und kompiliert alles neu. Die Rückmeldung dauert dann 18,5 statt 7,5 Minuten. Test Impact Analysis beschränkt die Tests auf die, die eine Änderung brechen kann [S31]; die langsamen UI-Tests erfüllen ihren Zweck auch nachts in den grünsten Stunden, solange sie vor dem Release gelaufen sind. Commits zu sammeln spart Läufe, lässt das Team aber warten. Schnelle Rückmeldung ist auch eine Qualität. Werkzeuge wie Eco CI messen, was eine Pipeline verbraucht [S32].",
     "Most of the saving needed no compromise: 4K on a phone is work nobody sees. The eco mode adds the rest – in the dirty evening hours, where it saves most and where it is noticed most. SD goes too far: the viewers' rating falls below the target. In reality most of the energy of streaming goes into networks and devices, not into the data center [S8]; a lower bitrate saves there as well." to
         "Der größte Teil der Einsparung kostete nichts: 4K auf einem Smartphone ist Arbeit, die niemand sieht. Den Rest bringt der Eco-Modus in den schmutzigen Abendstunden, wo er am meisten spart und am meisten auffällt. SD geht zu weit: Damit fällt die Bewertung des Publikums unter das Ziel. In Wirklichkeit geht der größte Teil der Energie beim Streaming in Netze und Geräte, nicht ins Rechenzentrum [S8]; eine niedrigere Bitrate spart auch dort.",
     "Most of the servers were minimums and overhead: 40 customers, each with seven instances of one or two servers at least, plus load balancer and monitoring. Pooling the small customers saves the most, because their peaks spread out. The quality scenarios decide where not to pool – and only there: the contract asks for the bank's and the insurer's data on their own servers, not their whole stack; the large customer's month-end run hits the payroll run and the database, not the web front end. One database for everyone looks cheapest, but then a single customer can no longer be restored on its own; a database per customer on shared servers keeps that. SaaS providers often mix the models in this way: a silo where a contract or a heavy customer needs it, a pool for the many." to
@@ -2382,8 +2380,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Geplant: %@",
     "Planning every job by hand does not scale. A rule does it for you: at a fixed hour, below a threshold, or into the greenest hours of the forecast. But the forecast is uncertain – ±25 % a day ahead in a wind grid – and a rule that waits for clean power may wait in vain. With a fixed hour or a threshold, the deadline safety makes sure that no job misses its deadline." to
         "Jeden Job von Hand zu planen, skaliert nicht. Eine Regel übernimmt das: zu einer festen Uhrzeit, unter einem Schwellwert oder in die saubersten Stunden der Prognose. Doch die Prognose ist unsicher (in einem Windnetz ±25 % einen Tag im Voraus). Eine Regel, die auf sauberen Strom wartet, wartet vielleicht vergeblich. Die Fristsicherung (bei fester Uhrzeit und Schwellwert) sorgt dafür, dass kein Job seine Frist verpasst.",
-    "Plans made with the old forecast may now fall into dirty hours. Look at the new forecast below." to
-        "Pläne, die mit der alten Prognose gemacht wurden, liegen jetzt vielleicht in schmutzigen Stunden. Schau dir unten die neue Prognose an.",
+    "Plans made with the old forecast may now fall into dirty hours." to
+        "Pläne nach der alten Prognose liegen jetzt vielleicht in schmutzigen Stunden.",
     "Plans with more stars than you have reached stay hidden until you find them." to
         "Pläne mit mehr Sternen, als du bisher erreicht hast, bleiben verborgen, bis du sie findest.",
     "Play again" to
@@ -2982,8 +2980,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Die Kurve des Beratungshauses: jeder Balken eine Maßnahme (seine Breite das CO₂, das sie in drei Jahren spart, seine Höhe die Kosten einer Tonne). Ein Klick auf einen Balken nimmt die Maßnahme in den Plan.",
     "The control center sees the occupancy of the lines within a minute." to
         "Die Leitstelle sieht die Auslastung der Linien innerhalb einer Minute.",
-    "The cooling keeps the air at the server inlets at the setpoint. Outside air cools for free when it is at least 6 °C cooler than the setpoint; otherwise the chiller works – the hotter it is outside, the more power it needs. A warmer setpoint saves chiller power, but above 25 °C the server fans speed up." to
-        "Die Kühlung hält die Luft am Servereinlass auf dem Sollwert. Außenluft kühlt kostenlos, wenn sie mindestens 6 °C kühler ist als der Sollwert; sonst arbeitet die Kältemaschine. Je heißer es draußen ist, desto mehr Strom braucht sie. Ein wärmerer Sollwert spart Strom für die Kältemaschine, aber über 25 °C drehen die Lüfter der Server hoch.",
+    "The cooling keeps the air at the server inlets at the setpoint. Outside air cools for free when it is at least 6 °C cooler than the setpoint. When it is warmer, the chiller helps; from 1 °C below the setpoint it does all the work. The hotter it is outside, the more power it needs. A warmer setpoint saves chiller power, but above 25 °C the server fans speed up." to
+        "Die Kühlung hält die Luft am Servereinlass auf dem Sollwert. Außenluft kühlt kostenlos, wenn sie mindestens 6 °C kühler ist als der Sollwert. Bei wärmerer Außenluft läuft die Kältemaschine mit. Ab 1 °C unter dem Sollwert kühlt nur noch die Kältemaschine. Je heißer es draußen ist, desto mehr Strom braucht sie. Ein wärmerer Sollwert spart Strom für die Kältemaschine, aber über 25 °C drehen die Lüfter der Server hoch.",
     "The core of the company, on an old platform" to
         "Der Kern des Unternehmens, auf einer alten Plattform",
     "The CPU hours each application used, from the monitoring. %@." to
@@ -3010,8 +3008,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Die fünf Arten von Updates: wie jede die App bei offener und bei geschlossener App erreicht und wie aktuell sie dann ist. Klick auf einen Weg, um ihn zu wählen.",
     "The five quality scenarios: the downtime each may have in a year and the downtime to expect with your architecture." to
         "Die fünf Qualitätsszenarien: die erlaubte Ausfallzeit im Jahr und die mit deiner Architektur zu erwartende Ausfallzeit.",
-    "The free data got the footprint wrong in three ways. The cloud provider's tool counted its certificates: the cloud looked almost clean, and the analytics platform – the largest single emitter – looked like nothing; moving it to a clean region removed more CO₂ per euro than any other measure. Splitting the data center's energy by servers made the 24 small intranet servers look big; splitting it by CPU time made the test environments look tiny – but idle servers draw power too, and switching them off at night saved a lot. The invoices made the CRM look large because it is expensive; video conferencing and the old videos in the file sharing are cheap and large. Better data paid off where it changed a decision, and not where it did not. Real portfolios have the same three paths; the GHG Protocol asks for Scope 2 both location-based and market-based." to
-        "Die kostenlosen Daten lagen auf drei Arten daneben. Das Werkzeug des Cloud-Anbieters rechnete seine Zertifikate ein: Die Cloud sah fast sauber aus. Die Analyseplattform, der größte einzelne Verursacher, fiel gar nicht auf; der Umzug in eine saubere Region nahm mehr CO₂ pro Euro weg als jede andere Maßnahme. Die Energie des Rechenzentrums nach Servern verteilt ließ die 24 kleinen Intranet-Server groß aussehen; nach CPU-Zeit verteilt sahen die Testumgebungen winzig aus. Aber auch Server im Leerlauf ziehen Strom. Sie nachts abzuschalten sparte viel. Die Rechnungen ließen das CRM groß aussehen, weil es teuer ist; Videokonferenzen und die alten Videos in der Dateiablage sind billig und groß. Bessere Daten lohnten sich nur dort, wo sie eine Entscheidung änderten. Echte Portfolios haben dieselben drei Pfade; das GHG Protocol verlangt Scope 2 sowohl standortbasiert als auch marktbasiert.",
+    "The free data got the footprint wrong in three ways. The cloud provider's tool counted its certificates: the cloud looked almost clean, and the analytics platform – the largest single emitter – looked like nothing; moving it to a clean region removed more CO₂ than any other measure. Splitting the data center's energy by servers made the 24 small intranet servers look big; splitting it by CPU time made the test environments look tiny – but idle servers draw power too, and switching them off at night saved a lot. The invoices made the CRM look large because it is expensive; video conferencing and the old videos in the file sharing are cheap and large. Better data paid off where it changed a decision, and not where it did not. Real portfolios have the same three paths; the GHG Protocol asks for Scope 2 both location-based and market-based." to
+        "Die kostenlosen Daten lagen auf drei Arten daneben. Das Werkzeug des Cloud-Anbieters rechnete seine Zertifikate ein: Die Cloud sah fast sauber aus. Die Analyseplattform, der größte einzelne Verursacher, fiel gar nicht auf; der Umzug in eine saubere Region nahm mehr CO₂ weg als jede andere Maßnahme. Die Energie des Rechenzentrums nach Servern verteilt ließ die 24 kleinen Intranet-Server groß aussehen; nach CPU-Zeit verteilt sahen die Testumgebungen winzig aus. Aber auch Server im Leerlauf ziehen Strom. Sie nachts abzuschalten sparte viel. Die Rechnungen ließen das CRM groß aussehen, weil es teuer ist; Videokonferenzen und die alten Videos in der Dateiablage sind billig und groß. Bessere Daten lohnten sich nur dort, wo sie eine Entscheidung änderten. Echte Portfolios haben dieselben drei Pfade; das GHG Protocol verlangt Scope 2 sowohl standortbasiert als auch marktbasiert.",
     "The game needs the width: the hall, the controls and the timeline sit side by side. Hold your phone sideways." to
         "Das Spiel braucht die Breite: Halle, Steuerung und Zeitleiste stehen nebeneinander. Halte dein Telefon quer.",
     "The game pauses at the start of every year. You can pause any time and buy; the servers arrive at the start of the next quarter." to
@@ -3222,8 +3220,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Der Shop will ein Sprachmodell für seine Suche, trainiert bis Ende von Tag 3. Acht GPU-Server stehen bereit, jeder bis zu 10 kW. Es ist Frühling in Deutschland: sonnige Mittage, ein windstiller erster Tag, ein windiger zweiter, ein windstiller dritter. Das Data-Science-Team würde sofort starten, mit allen Servern und ohne Grenzen.",
     "The shop's product pages have grown heavy: 2,000-pixel-wide photos for every screen, a product video that starts by itself, 100 products per list and six tracking tags from marketing. A visit transfers about 12 MB – more than four times the median web page [S29]. And the page is slow: its largest image appears only after 3.2 s." to
         "Die Produktseiten des Shops sind schwer geworden: Fotos mit 2.000 Pixeln für jeden Bildschirm, ein Produktvideo, das von selbst startet, 100 Produkte pro Liste und sechs Tracking-Tags vom Marketing. Ein Besuch überträgt rund 12 MB, mehr als das Vierfache der mittleren Webseite [S29]. Und die Seite ist langsam: Ihr größtes Bild erscheint erst nach 3,2 s.",
-    "The simplest pattern everywhere" to
-        "Überall das einfachste Muster",
+    "The pattern with the least CO₂ everywhere" to
+        "Überall das Muster mit dem wenigsten CO₂",
     "The six applications with their load over a week and where each runs. Click a place to move it there, or a row to see its facts." to
         "Die sechs Anwendungen mit ihrer Last über eine Woche und wo jede läuft. Klick auf einen Ort, um sie dorthin zu verlegen, oder auf eine Zeile, um ihre Daten zu sehen.",
     "The six kinds of data: where data older than 90 days lives, how long it is kept, and what is stored then. Click an option to choose it, a row to see its facts." to
@@ -3250,8 +3248,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Die Datenquellen und dein Plan: das Budget, deine Ausgaben und der Button, der den Plan umsetzt.",
     "The status of one order, from the order database." to
         "Der Status einer Bestellung, aus der Bestelldatenbank.",
-    "The steady ones to the colocation, the rest stays" to
-        "Die gleichmäßigen in die Colocation, der Rest bleibt",
+    "ERP database, customer data archive and data warehouse to the colocation, the rest stays" to
+        "ERP-Datenbank, Kundendatenarchiv und Data Warehouse in die Colocation, der Rest bleibt",
     "The team changes nothing (reference)" to
         "Das Team ändert nichts (Referenz)",
     "The term for it is %@: %@" to
@@ -3686,4 +3684,40 @@ internal val GERMAN: Map<String, String> = mapOf(
         "≈ %@ t",
     "≤ %lld hosts" to
         "≤ %lld Hosts",
+    "A promise about the quality of a service, with a number to check it by. In the game the SLA is the share of requests answered fast enough. Above 85 % utilization a server answers some requests too slowly: they count half. A request without an answer counts as not met." to
+        "Eine Zusage über die Qualität eines Dienstes, mit einer Zahl zum Nachprüfen. Im Spiel ist die SLA der Anteil der Anfragen, die schnell genug beantwortet werden. Über 85 % Auslastung beantwortet ein Server einen Teil der Anfragen zu langsam. Diese Anfragen zählen nur halb. Eine Anfrage ohne Antwort zählt als nicht erfüllt.",
+    "A contract with the operator of a certain wind or solar farm: the company buys its electricity at an agreed price for many years. The farm delivers only when the wind blows or the sun shines." to
+        "Ein Vertrag mit dem Betreiber eines bestimmten Wind- oder Solarparks: Das Unternehmen kauft dessen Strom über viele Jahre zu einem festen Preis. Der Park liefert nur, wenn der Wind weht oder die Sonne scheint.",
+    "The computing power of one physical server, as a unit for the cloud: there an application gets a share of many servers. Four server equivalents are as much computing power as four servers of the company's own." to
+        "Die Rechenleistung eines physischen Servers als Maß für die Cloud, wo eine Anwendung Anteile an vielen Servern bekommt. Vier Server-Äquivalente leisten so viel wie vier eigene Server.",
+    "Also used here (click for the meaning)" to
+        "Kommt hier auch vor (Klick zeigt die Bedeutung)",
+    "Your changes are not applied yet" to
+        "Deine Änderungen sind noch nicht übernommen",
+    "You have changed settings on the right. They take effect only after “Apply”; until then the old settings run." to
+        "Du hast rechts Einstellungen geändert. Sie gelten erst nach „Übernehmen“. Bis dahin laufen die alten Einstellungen.",
+    "Apply and start" to
+        "Übernehmen und starten",
+    "Start with the old settings" to
+        "Mit den alten Einstellungen starten",
+    "Expected SLA (goal ≥ %@)" to
+        "Erwartete SLA (Ziel ≥ %@)",
+    "Short peaks above the limit are fine as long as the SLA for the whole day stays at %@ or more." to
+        "Kurze Spitzen über der Grenze sind in Ordnung, solange die SLA über den ganzen Tag bei mindestens %@ liegt.",
+    "Plan again" to
+        "Neu planen",
+    "Already filled in for this year: %lld new servers from the last run or the solution. You can change them." to
+        "Für dieses Jahr schon eingetragen: %lld neue Server aus dem letzten Lauf oder der Lösung. Du kannst sie ändern.",
+    "Waiting for more commits (on average)" to
+        "Warten auf weitere Commits (im Mittel)",
+    "Start of the agent" to
+        "Start des Agents",
+    "only at night" to
+        "nur nachts",
+    "“Really” is what would be missing without this one measure. Several measures act on the same electricity, so the rows do not add up to the total." to
+        "„Wirklich“ ist, was ohne diese eine Maßnahme fehlen würde. Mehrere Maßnahmen wirken auf denselben Strom. Darum ergeben die Zeilen zusammen nicht die Gesamtsumme.",
+    "“CO₂ so far” at the top is the hourly count plus the manufacturing of the servers: %@ kg." to
+        "„CO₂ bisher“ oben ist die Zählung in der Stunde plus die Herstellung der Server: %@ kg.",
+    "Includes the team for own hardware: €%@" to
+        "Darin enthalten: das Team für eigene Hardware, %@ €",
 )

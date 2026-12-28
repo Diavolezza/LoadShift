@@ -26,6 +26,8 @@ fun RenewalPanel(game: GameController) {
         Txt(t("Hardware renewal"), Type.heading)
         Txt(t("New servers arrive at the start of the next quarter. A new server does the work of two old ones; making it emits about 550 kg CO₂, booked over its six years. Old servers past six years begin to fail. The shop grows by 15 % a year."), Type.style(15, color = Palette.secondary))
         Txt(t("Budget year %lld: %lld of %lld new servers left – what is not spent by the end of the year is gone.", game.year + 1, maxOf(0, game.budgetLeft), model.budgetPerYear), Type.style(15, FontWeight.SemiBold))
+        if (game.purchasesTakenOver > 0)
+            Txt(t("Already filled in for this year: %lld new servers from the last run or the solution. You can change them.", game.purchasesTakenOver), Type.style(14, FontWeight.SemiBold, Palette.accent))
         val saving = 1_000 - model.generationPower(day)
         Txt(
             if (saving == 0) t("This year's generation: the first.") else t("This year's generation needs %@ less power than the first.", Format.wholePercent(saving)),

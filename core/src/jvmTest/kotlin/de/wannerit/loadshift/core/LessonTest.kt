@@ -1369,4 +1369,24 @@ class LessonTest {
         }
         assertTrue(failed.isEmpty(), "solutions that fail when played a little late: $failed")
     }
+
+    /** B5: the SLA the panel shows before the start is within 0.3 points of how the day turns out. */
+    @Test fun scenario5ExpectedSla() {
+        val scenario = Scenario.ALL.first { it.number == 5 }
+        val host = scenario.fleet.first().kind
+        val fleet = scenario.serverCount
+        val both = { k: VmKind -> k.ramGb * 1_000 / host.ramGb + k.peak * 1_000 / host.capacity }
+        val placements = listOf(
+            Packing.firstFitDecreasing(scenario.vms, host, fleet, Packing.Check.RAM_ONLY) { it.ramGb },
+            Packing.firstFitDecreasing(scenario.vms, host, fleet, Packing.Check.PROFILES, key = both),
+            Packing.firstFitDecreasing(scenario.vms, host, fleet, Packing.Check.PROFILES, 900, both),
+            Packing.firstFitDecreasing(scenario.vms, host, fleet, Packing.Check.PROFILES, 1_000, both),
+        )
+        for (p in placements) {
+            val sim = Simulation(scenario, Policy(CapacityMode.Placed(p)))
+            val expected = sim.projected(sim.policy).sla
+            sim.run()
+            assertTrue(kotlin.math.abs(expected - sim.totals.sla) <= 3, "expected $expected, actual ${sim.totals.sla}")
+        }
+    }
 }

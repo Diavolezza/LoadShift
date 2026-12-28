@@ -81,7 +81,7 @@ class PatternsController(val scenario: Scenario, fresh: Boolean = false) {
         val ex = model.example
         fun with(sub: String, id: String) = PatternPlan(ex.choices + (sub to id))
         return listOf(
-            t("The simplest pattern everywhere") to model.result(PatternPlan(model.subsystems.associate { it.name to it.options.minBy { o -> model.kg(o) }.id })),
+            t("The pattern with the least CO₂ everywhere") to model.result(PatternPlan(model.subsystems.associate { it.name to it.options.minBy { o -> model.kg(o) }.id })),
             t("Each pattern where it fits, but the apps get every event") to model.result(with("Delay notifications", "all")),
             t("Each pattern where it fits, but Event Sourcing for the bookings too") to model.result(with("Booking", "es-cqrs")),
             t("Each pattern where it fits, but the Lambda architecture kept") to model.result(with("Analytics", "lambda")),
