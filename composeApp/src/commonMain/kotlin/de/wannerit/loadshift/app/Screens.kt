@@ -350,8 +350,8 @@ private fun ScenarioCard(scenario: Scenario, highlighted: Boolean, modifier: Mod
         }
         Txt(t(scenario.title), Type.style(16, FontWeight.SemiBold), maxLines = 2)
         Spacer(Modifier.weight(1f))
-        // One line on the small card: the term without its explanation in brackets ("Green AI (Right-sizing Models)").
-        Txt(ScenarioTexts.of(scenario).term.substringBefore(" ("), Type.style(13, FontWeight.SemiBold, Palette.accent), maxLines = 1)
+        // On the small card the term without its explanation in brackets ("Green AI (Right-sizing Models)").
+        Txt(ScenarioTexts.of(scenario).term.substringBefore(" ("), Type.style(13, FontWeight.SemiBold, Palette.accent), maxLines = 2)
     }
 }
 

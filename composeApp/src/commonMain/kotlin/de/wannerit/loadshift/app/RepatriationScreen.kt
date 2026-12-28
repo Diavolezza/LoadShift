@@ -173,7 +173,7 @@ private fun RepatriationGoals(game: RepatriationController, compact: Boolean = f
         GoalsFlow(compact) {
             Txt(t("Goals"), Type.style(13, FontWeight.SemiBold, Palette.secondary))
             GoalItem(r.savingPermille >= model.savingGoalPermille, game.started, t("Costs at least %@ lower", Format.wholePercent(model.savingGoalPermille)))
-            GoalItem(r.outsideGermany.isEmpty(), true, t("Customer data stay in Germany"))
+            GoalItem(r.outsideGermany.isEmpty(), true, t("Customer data stays in Germany"))
             GoalItem(!r.bookingTooSlow, true, t("A booking in the plant under %@ s", Format.number(model.bookingLimitMs / 1_000.0)))
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -380,7 +380,7 @@ private fun RepatriationEnd(game: RepatriationController, onExit: () -> Unit, on
 private fun Waterfall(r: MoveResult) {
     val measurer = rememberTextMeasurer()
     val b = r.breakdown
-    val steps = listOf(t("Grid") to b.region, t("Servers and load") to b.energy, t("Cooling (PUE)") to b.pue, t("Server manufacturing") to b.embodied)
+    val steps = listOf(t("Grid") to b.region, t("Servers and load") to b.energy, t("Cooling (PUE)") to b.pue, t("Making servers") to b.embodied)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Txt(t("Where the change comes from, t CO₂ in three years"), Type.style(13, FontWeight.SemiBold))
         Canvas(Modifier.fillMaxWidth().height(170.dp)) {

@@ -229,7 +229,7 @@ private fun KindTable(game: UpdatesController) {
             ) {
                 Column(Modifier.weight(1f).padding(end = 10.dp)) {
                     Txt(t(k.name), Type.style(15, FontWeight.SemiBold))
-                    Txt(t(k.description), Type.caption, maxLines = 3)
+                    Txt(t(k.description), Type.caption, maxLines = 4)
                 }
                 FlowRow(Modifier.weight(1.3f), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     for (o in k.openOptions) Chip(openTitle(o), game.open(k) == o, !game.finished) { game.selected = i; game.setOpen(k, o) }

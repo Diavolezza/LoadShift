@@ -527,7 +527,7 @@ private class TimelineDrawing(val simulation: Simulation, val measurer: TextMeas
                 drawRect(Palette.trainingLoad, Offset(x(tick), top), Size(maxOf(2f, x(tick + 1) - x(tick)), bottom - top))
             }
         }
-        axis(top, bottom, t("%lld servers", scaleTop.toInt()))
+        axis(top, bottom, "${scaleTop.toInt()}") // the title says "servers"; the word would run out of the chart
         text(t("Servers on – blue: build agents, light blue: test environments; violet: UI tests at night"), Offset(left, top - 12f * density), Type.style(12, FontWeight.SemiBold))
     }
 
