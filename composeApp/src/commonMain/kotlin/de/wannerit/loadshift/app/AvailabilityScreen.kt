@@ -184,11 +184,21 @@ private fun AvailabilityTopBar(game: AvailabilityController, onExit: () -> Unit,
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EndButtons(scenario: Scenario, stars: Int, onRestart: () -> Unit, onExit: () -> Unit, onOverview: (() -> Unit)?, onNext: ((Scenario) -> Unit)?) {
+    val sameTrack = Scenario.ALL.filter { it.track == scenario.track }
+    // The last scenario of its track with all stars: nothing to improve here, so the overview comes first.
+    val trackEnds = scenario == sameTrack.last() && stars >= 3 && onOverview != null
+    if (trackEnds) {
+        val all = sameTrack.all { it == scenario || Progress.stars(it.number) >= 3 }
+        Txt(
+            if (all) t("That was the last scenario of this track. You have three stars in every one of them.")
+            else t("That was the last scenario of this track. The overview shows where stars are still missing."),
+            Type.style(15, FontWeight.SemiBold), Modifier.padding(start = 30.dp, end = 30.dp, top = 14.dp),
+        )
+    }
     FlowRow(
         Modifier.fillMaxWidth().padding(horizontal = 30.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        val sameTrack = Scenario.ALL.filter { it.track == scenario.track }
         val next = sameTrack.getOrNull(sameTrack.indexOf(scenario) + 1)?.takeIf { Progress.isUnlocked(it) }
         if (next != null && onNext != null && stars < 3) {
             // Not all stars in this run: trying again comes first.
@@ -197,11 +207,14 @@ fun EndButtons(scenario: Scenario, stars: Int, onRestart: () -> Unit, onExit: ()
         } else if (next != null && onNext != null) {
             PrimaryButton(t("To scenario %@", next.shownLabel)) { onNext(next) }
             SecondaryButton(t("Play again"), onClick = onRestart)
+        } else if (trackEnds) {
+            PrimaryButton(t("To the overview")) { onOverview?.invoke() }
+            SecondaryButton(t("Play again"), onClick = onRestart)
         } else {
             PrimaryButton(t("Play again"), onClick = onRestart)
         }
         SecondaryButton(t("To the briefing"), onClick = onExit)
-        if (onOverview != null) SecondaryButton(t("To the overview"), onClick = onOverview)
+        if (onOverview != null && !trackEnds) SecondaryButton(t("To the overview"), onClick = onOverview)
     }
 }
 
@@ -386,7 +399,9 @@ private fun AvailabilityPanel(game: AvailabilityController, modifier: Modifier) 
     val model = game.model
     val b = game.block
     val (n, util) = model.sizing(game.arch, b)
-    Column(modifier.background(Palette.panel).verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    PanelWithAction(modifier, action = {
+        PrimaryButton(t("Put the architecture in place"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
+    }) {
         Txt(t(b.name), Type.heading)
         Txt(t(b.description), Type.style(15, color = Palette.secondary))
         Txt(t("%lld servers, on average %@ busy. It fails about %lld times a year.", n.toLong(), Format.wholePercent(util * 10), model.failuresPerYear.toLong()), Type.callout)
@@ -415,7 +430,6 @@ private fun AvailabilityPanel(game: AvailabilityController, modifier: Modifier) 
         }
         HDivider()
         Txt(t("We count a year of electricity, location-based. A standby that is off draws nothing; a running one does."), Type.caption)
-        PrimaryButton(t("Put the architecture in place"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
     }
 }
 

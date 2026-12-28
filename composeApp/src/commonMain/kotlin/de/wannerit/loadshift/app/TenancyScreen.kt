@@ -267,7 +267,9 @@ private fun TenancyPanel(game: TenancyController, modifier: Modifier) {
     val model = game.model
     val c = game.component
     val data = Tenancy.BRIDGE in c.options
-    Column(modifier.background(Palette.panel).verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    PanelWithAction(modifier, action = {
+        PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
+    }) {
         Txt(t(c.name), Type.heading)
         Txt(t(c.description), Type.style(15, color = Palette.secondary))
         Txt(t("Peak load per customer, in fully busy servers:"), Type.callout)
@@ -292,7 +294,6 @@ private fun TenancyPanel(game: TenancyController, modifier: Modifier) {
         }
         HDivider()
         Txt(t("We count a year: the servers' energy with a PUE of %@, location-based.", Format.number(model.pueHundredths / 100.0, 2)), Type.caption)
-        PrimaryButton(t("Carry out the plan"), Modifier.fillMaxWidth(), enabled = !game.finished && game.started) { game.finish() }
     }
 }
 

@@ -2084,8 +2084,6 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Zweimal am Tag neue Angebote; sie müssen da sein, wenn die App geöffnet wird",
     "New rule" to
         "Neue Regel",
-    "New servers" to
-        "Neue Server",
     "New servers arrive at the start of the next quarter. A new server does the work of two old ones; making it emits about 550 kg CO₂, booked over its six years. Old servers past six years begin to fail. The shop grows by 15 % a year." to
         "Neue Server kommen zu Beginn des nächsten Quartals. Ein neuer Server leistet so viel wie zwei alte; seine Herstellung verursacht etwa 550 kg CO₂, verteilt über seine sechs Jahre. Alte Server über sechs Jahre fallen nach und nach aus. Der Shop wächst um 15 % pro Jahr.",
     "new servers at €%@ each, %@ t CO₂ each to make" to
@@ -2444,8 +2442,6 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Encoding Produktvideos",
     "Profile the shop" to
         "Den Shop profilen",
-    "profiler: −%@" to
-        "gemessen: −%@",
     "Profiling first, then by the measurements" to
         "Erst Profiling, dann nach den Messwerten",
     "Progress: %@ · resumed %lld times" to
@@ -3720,4 +3716,12 @@ internal val GERMAN: Map<String, String> = mapOf(
         "„CO₂ bisher“ oben ist die Zählung in der Stunde plus die Herstellung der Server: %@ kg.",
     "Includes the team for own hardware: €%@" to
         "Darin enthalten: das Team für eigene Hardware, %@ €",
+    "New servers in total: %lld, this year: %lld" to
+        "Neue Server insgesamt: %lld, davon dieses Jahr: %lld",
+    "would save %@ (measured)" to
+        "würde laut Messung %@ sparen",
+    "That was the last scenario of this track. You have three stars in every one of them." to
+        "Das war das letzte Szenario in diesem Bereich. Du hast überall drei Sterne.",
+    "That was the last scenario of this track. The overview shows where stars are still missing." to
+        "Das war das letzte Szenario in diesem Bereich. In der Übersicht siehst du, wo noch Sterne fehlen.",
 )

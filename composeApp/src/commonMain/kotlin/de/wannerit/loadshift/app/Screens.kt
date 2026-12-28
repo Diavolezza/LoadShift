@@ -486,17 +486,22 @@ private fun ScreenPreview(scenario: Scenario, modifier: Modifier) {
     val game = remember(scenario) { if (portfolio == null && abatement == null && tidy == null && repatriation == null && availability == null && updates == null && tenancy == null && lifecycle == null && patterns == null) GameController(scenario, fresh = true) else null }
     val width = 1366.dp
     val height = 960.dp
-    // Marker positions on the full-size screen (GameScreen at 1366 × 960: panel 380 wide, timeline 288 high).
-    val markers = if (availability != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to 470.dp, (width - 36.dp) to 136.dp)
-        else if (updates != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to 560.dp, (width - 36.dp) to 136.dp)
-        else if (tenancy != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to 700.dp, (width - 36.dp) to 136.dp)
-        else if (lifecycle != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to 640.dp, (width - 36.dp) to 136.dp)
-        else if (patterns != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to 640.dp, (width - 36.dp) to 136.dp)
-        else if (repatriation != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to (height - 100.dp), (width - 36.dp) to 136.dp)
-        else if (tidy != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to (height - 290.dp), (width - 36.dp) to 136.dp)
-        else if (abatement != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 40.dp to 440.dp, (width - 36.dp) to 136.dp)
-        else if (portfolio != null) listOf(470.dp to 36.dp, 40.dp to 150.dp, 300.dp to 345.dp, (width - 36.dp) to 136.dp)
-        else listOf(470.dp to 36.dp, 40.dp to 150.dp, (width - 36.dp) to 136.dp, (width - 36.dp) to (height - 258.dp))
+    // Marker positions on the full-size screen (1366 × 960; GameScreen: panel 380 wide, timeline 288 high), each in
+    // a free spot of its area, so that no marker covers a text.
+    val panel = (width - 36.dp) to 136.dp
+    val markers = when {
+        availability != null -> listOf(600.dp to 36.dp, 40.dp to 150.dp, 500.dp to 473.dp, panel)
+        updates != null -> listOf(600.dp to 36.dp, 800.dp to 120.dp, 850.dp to 576.dp, panel)
+        tenancy != null -> listOf(600.dp to 36.dp, 850.dp to 120.dp, 850.dp to 650.dp, panel)
+        lifecycle != null -> listOf(600.dp to 36.dp, 800.dp to 120.dp, 850.dp to 700.dp, (width - 36.dp) to 238.dp)
+        patterns != null -> listOf(600.dp to 36.dp, 800.dp to 120.dp, 850.dp to 583.dp, panel)
+        repatriation != null -> listOf(600.dp to 36.dp, 800.dp to 120.dp, 480.dp to 619.dp, panel)
+        tidy != null -> listOf(850.dp to 36.dp, 330.dp to 160.dp, 850.dp to 660.dp, panel)
+        abatement != null -> listOf(850.dp to 36.dp, 250.dp to 200.dp, 849.dp to 563.dp, panel)
+        portfolio != null -> listOf(850.dp to 36.dp, 500.dp to 127.dp, 930.dp to 283.dp, panel)
+        // With tabs the panel starts with a line of text over its full width, so the marker sits by the heading below.
+        else -> listOf(706.dp to 36.dp, 40.dp to 190.dp, if (game?.isTabbed == true) (width - 36.dp) to 255.dp else panel, (width - 36.dp) to (height - 258.dp))
+    }
     BoxWithConstraints(modifier) {
         val scale = maxWidth / width
         Box(

@@ -67,8 +67,9 @@ fun RenewalPanel(game: GameController) {
                     Txt(t("This year the old servers are past their life: each quarter about %@ of them fail.", Format.wholePercent(model.failure)), Type.caption)
                 Txt(t("So far %@ t CO₂", Format.tonnes(simulation.totals.emissions)), Type.caption)
                 if (game.canRenew) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Txt(t("New servers"), Type.style(14, FontWeight.SemiBold), Modifier.weight(1f))
+                    // The number counts all years, so say how many of them are from this year (playtest with students).
+                    Txt(t("New servers in total: %lld, this year: %lld", game.renewDraft[i], game.boughtThisYear(i)), Type.style(13, FontWeight.SemiBold))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         Stepper("${game.renewDraft[i]}", minus = { game.changeRenewal(i, -1) }, plus = { game.changeRenewal(i, 1) })
                     }
                 }
