@@ -399,8 +399,7 @@ private fun TidyEnd(game: TidyController, onExit: () -> Unit, onOverview: (() ->
                 if (r.stillRunning.isNotEmpty()) Txt(t("Old systems still running after their migration: %@", r.stillRunning.joinToString(", ") { t(it) }), Type.style(15, FontWeight.SemiBold))
                 QuarterLines(game)
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
-                Txt(t(texts.remark), Type.style(15, color = Palette.secondary))
-                SourcesNote(texts)
+                Debrief(texts, game.scenario.number, game.stars)
                 TidyWhatIf(game)
             }
             EndButtons(game.scenario, game.stars, { game.restart() }, onExit, onOverview, onNext)

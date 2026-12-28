@@ -105,8 +105,6 @@ fun CachePanel(game: GameController) {
         Measure(game.cacheWarmUp, t("Warm the cache every night"), t("From 03:00 to 07:00 it computes all catalog pages in all variants (language, currency, sort order) in advance, so that nothing is missing in the morning.")) { game.cacheWarmUp = !game.cacheWarmUp }
         Measure(game.cacheCount, t("Count unique visitors with HyperLogLog"), t("About 2 % error, which the marketing team accepts – instead of keeping every visitor ID.")) { game.cacheCount = !game.cacheCount }
         Measure(game.cacheView, t("Materialized view for the sales dashboard"), t("Stores the result instead of recomputing it every 15 minutes; costs storage.")) { game.cacheView = !game.cacheView }
-
-        ApplyRow(game) { cacheText(it.cache) }
     }
 }
 

@@ -596,8 +596,7 @@ private fun EndCard(game: GameController, onExit: () -> Unit, onNext: ((Scenario
                 }
                 Table(listOf("", t("You"), t("Reference")), rows.map { listOf(it.first, it.second.first, it.second.second) })
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
-                Txt(t(texts.remark), Type.style(15, color = Palette.secondary))
-                SourcesNote(texts)
+                Debrief(texts, scenario.number, game.stars)
                 WhatIf(game)
             }
             EndButtons(scenario, game.stars, { game.restart() }, onExit, onOverview, onNext)

@@ -367,8 +367,7 @@ private fun RepatriationEnd(game: RepatriationController, onExit: () -> Unit, on
                 ), firstWidth = 0.5f)
                 Waterfall(r)
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
-                Txt(t(texts.remark), Type.style(15, color = Palette.secondary))
-                SourcesNote(texts)
+                Debrief(texts, game.scenario.number, game.stars)
                 RepatriationWhatIf(game)
             }
             EndButtons(game.scenario, game.stars, { game.restart() }, onExit, onOverview, onNext)

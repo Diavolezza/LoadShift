@@ -205,10 +205,17 @@ fun EndButtons(scenario: Scenario, stars: Int, onRestart: () -> Unit, onExit: ()
     }
 }
 
-/** Under a debrief that cites sources: where to find them (playtest round 4 – nobody found the list). */
+/**
+ * The debrief on the end card. It names the solution, so it waits for the first star in the scenario, now or in an
+ * earlier run, or for "Show the solution" (D36). Below it: where to find the sources it cites (playtest round 4 –
+ * nobody found the list) and that the assumptions belong to the scenario.
+ */
 @Composable
-fun SourcesNote(texts: ScenarioTexts) {
-    if ("[S" in texts.remark || "[S" in texts.termText) Txt(t("The sources marked [S…] are listed at the end of the glossary."), Type.caption)
+fun Debrief(texts: ScenarioTexts, scenario: Int, stars: Int) {
+    val open = stars > 0 || Progress.stars(scenario) > 0 || Progress.revealed(scenario)
+    Txt(if (open) t(texts.remark) else t("The debrief appears with your first star or after \"Show the solution\"."), Type.style(15, color = Palette.secondary))
+    if ((open && "[S" in texts.remark) || "[S" in texts.termText) Txt(t("The sources marked [S…] are listed at the end of the glossary."), Type.caption)
+    Txt(t("The scenarios make different assumptions about the manufacturing of servers and about the grid. Compare figures only within one scenario."), Type.caption)
 }
 
 @Composable
@@ -451,8 +458,7 @@ private fun AvailabilityEnd(game: AvailabilityController, onExit: () -> Unit, on
                     listOf(t("Servers on"), Format.number(model.result(model.reference).serversOn), Format.number(r.serversOn)),
                 ), firstWidth = 0.5f)
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
-                Txt(t(texts.remark), Type.style(15, color = Palette.secondary))
-                SourcesNote(texts)
+                Debrief(texts, game.scenario.number, game.stars)
                 WhatIfCard(game.whatIf().map { (l, x) -> Triple(l, x.reductionPermille, model.stars(x, scenario.goals)) },
                     maxOf(Progress.stars(scenario.number), game.stars), t("The same portal, other architectures:"), scenario.number,
                     reasons = game.whatIf().map { (_, x) -> x.missed.joinToString(", ") { t(it) } }) { game.loadSolution() }
@@ -498,7 +504,8 @@ fun WhatIfCard(rows: List<Triple<String, Long, Int>>, best: Int, subtitle: Strin
 fun SolutionBar(scenario: Int, hidden: Int, onLoad: (() -> Unit)?, steps: List<String> = emptyList(), clock: Boolean = false,
     differences: List<GameController.Difference>? = null) {
     val seen = Progress.revealed(scenario)
-    if (!seen && hidden == 0) return
+    // Without a star the button always shows: it also opens the debrief.
+    if (!seen && hidden == 0 && Progress.stars(scenario) > 0) return
     Spacer(Modifier.height(8.dp))
     if (!seen) {
         SecondaryButton(t("Show the solution")) { Progress.reveal(scenario) }

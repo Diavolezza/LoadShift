@@ -459,8 +459,7 @@ private fun PortfolioEnd(game: PortfolioController, onExit: () -> Unit, onOvervi
                     listOf(t("Spent on measures (€)"), Format.number(r.planCost.toDouble())),
                 ), firstWidth = 0.6f)
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
-                Txt(t(texts.remark), Type.style(15, color = Palette.secondary))
-                SourcesNote(texts)
+                Debrief(texts, game.scenario.number, game.stars)
                 PortfolioWhatIf(game)
             }
             EndButtons(game.scenario, game.stars, { game.restart() }, onExit, onOverview, onNext)

@@ -373,8 +373,7 @@ private fun AbatementEnd(game: AbatementController, onExit: () -> Unit, onOvervi
                     listOf(t(game.model.measures[i].title), "−" + tonnes(game.model.consultantKg(i)), (if (c < 0) "+" else "−") + tonnes(kotlin.math.abs(c)))
                 }, firstWidth = 0.6f)
                 Txt(termSentence(texts), Type.style(15, color = Palette.secondary))
-                Txt(t(texts.remark), Type.style(15, color = Palette.secondary))
-                SourcesNote(texts)
+                Debrief(texts, game.scenario.number, game.stars)
                 AbatementWhatIf(game)
             }
             EndButtons(game.scenario, game.stars, { game.restart() }, onExit, onOverview, onNext)
