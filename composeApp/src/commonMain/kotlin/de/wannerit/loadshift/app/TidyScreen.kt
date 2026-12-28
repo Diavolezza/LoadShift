@@ -128,6 +128,8 @@ fun TidyScreen(game: TidyController, onExit: () -> Unit, onOverview: (() -> Unit
         // A low screen (a phone held sideways): the page scrolls and keeps a height everything fits into.
         val low = maxHeight < 640.dp
         val compact = maxWidth < 1150.dp
+        // On an iPad held sideways the matrix needs the height more than the plan, which scrolls.
+        val planHeight = if (low) 300.dp else (maxHeight - 550.dp).coerceIn(190.dp, 300.dp)
         Column(if (low) Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).height(860.dp) else Modifier.fillMaxSize()) {
             TidyTopBar(game, onExit, compact)
             TidyGoals(game, compact)
@@ -136,7 +138,7 @@ fun TidyScreen(game: TidyController, onExit: () -> Unit, onOverview: (() -> Unit
                 Column(Modifier.weight(1f).fillMaxHeight()) {
                     Box(Modifier.fillMaxWidth().weight(1f).background(Palette.panel)) { Matrix(game) }
                     HDivider()
-                    Box(Modifier.fillMaxWidth().height(300.dp).background(Palette.panel)) { ProjectPlan(game) }
+                    Box(Modifier.fillMaxWidth().height(planHeight).background(Palette.panel)) { ProjectPlan(game) }
                 }
                 VDivider()
                 TidyPanel(game, Modifier.width(panelWidth).fillMaxHeight())

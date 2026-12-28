@@ -226,7 +226,7 @@ private fun Matrix(game: TenancyController) {
             ) {
                 Column(Modifier.weight(1.1f)) {
                     Txt(t(c.name), Type.style(15, FontWeight.SemiBold, if (broken) Palette.red else Palette.ink))
-                    Txt(t(c.description), Type.caption, maxLines = 2)
+                    Txt(t(c.description), Type.caption, maxLines = 3)
                 }
                 for (g in model.groups) {
                     FlowRow(Modifier.weight(1f).padding(start = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

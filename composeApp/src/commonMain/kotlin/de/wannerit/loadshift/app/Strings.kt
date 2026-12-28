@@ -54,7 +54,7 @@ internal val GERMAN: Map<String, String> = mapOf(
         "%@-mal im Jahr; jedes Mal %lld min offen, %lld min geschlossen; %@ Änderungen; eine Antwort hat %lld KB.",
     "%@ Wh · %@ s" to
         "%1\$@ Wh · %2\$@ s",
-    "%@ · %@ t a year · %@ €/t" to
+    "%@ · %@ t a year · €%@/t" to
         "%@ · %@ t im Jahr · %@ €/t",
     "%@ · grid on average %lld g/kWh" to
         "%1\$@ · Strommix im Mittel %2\$lld g/kWh",
@@ -1236,8 +1236,6 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Kundendaten ins Ausland verschoben",
     "customer data moved abroad" to
         "Kundendaten ins Ausland verschoben",
-    "Customer data stay in Germany" to
-        "Kundendaten bleiben in Deutschland",
     "Customer data stays in Germany" to
         "Kundendaten bleiben in Deutschland",
     "Customer portal" to
@@ -1944,6 +1942,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Mail-Archiv",
     "Business mails must be kept for six years by law, accounting records for eight" to
         "Geschäftliche Mails müssen laut Gesetz sechs Jahre aufbewahrt werden, Buchungsbelege acht",
+    "Making servers" to
+        "Herstellung der Server",
     "Manufacturing the 8 new servers emits about 10 t CO₂; three quarters" to
         "Die Herstellung der 8 neuen Server verursacht rund 10 t CO₂e; drei Quartale",
     "Marketing has stored its videos there for years" to
@@ -2696,8 +2696,6 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Verträge ansehen",
     "Senders publish messages to topics; receivers subscribe to the topics they need and get only those messages." to
         "Sender veröffentlichen Nachrichten zu Themen (Topics); Empfänger abonnieren nur die Themen, die sie brauchen. Andere Nachrichten bekommen sie nicht.",
-    "Server manufacturing" to
-        "Herstellung der Server",
     "server manufacturing is in the price" to
         "die Herstellung der Server steckt im Preis",
     "Server room" to
@@ -3674,6 +3672,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "– dazu das Team für eigene Hardware, %@ € im Jahr, einmal für alle Anwendungen",
     "“%@”" to
         "„%@“",
+    "€%@/t" to
+        "%@ €/t",
     "€%@ (€%@)" to
         "%1\$@ € (%2\$@ €)",
     "€%@ in three years" to

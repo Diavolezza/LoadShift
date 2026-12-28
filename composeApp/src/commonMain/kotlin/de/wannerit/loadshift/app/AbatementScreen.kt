@@ -236,7 +236,7 @@ private fun CostCurve(game: AbatementController) {
             // Axis: € per tonne.
             for (v in listOf(0L, scaleTop.toLong() / 2, scaleTop.toLong())) {
                 drawLine(Color.Gray.copy(alpha = 0.2f), Offset(left, y(v)), Offset(size.width, y(v)), 1f)
-                val layout = measurer.measure(Format.number(v.toDouble()) + " €/t", Type.small)
+                val layout = measurer.measure(t("€%@/t", Format.number(v.toDouble())), Type.small)
                 drawText(layout, topLeft = Offset(left - layout.size.width - 6f * density, y(v) - layout.size.height / 2))
             }
             var x = left
@@ -292,7 +292,7 @@ private fun MeasureCard(game: AbatementController, i: Int, modifier: Modifier) {
         }
         Txt(t(m.title), Type.style(14, FontWeight.SemiBold, if (game.canAfford(i)) Palette.ink else Palette.secondary))
         Txt(t(m.facts), Type.caption)
-        Txt(t("%@ · %@ t a year · %@ €/t", euros(m.costEuro), tonnes(m.grossKgPerYear), Format.number(model.consultantEuroPerTonne(i).toDouble())), Type.style(13, FontWeight.SemiBold))
+        Txt(t("%@ · %@ t a year · €%@/t", euros(m.costEuro), tonnes(m.grossKgPerYear), Format.number(model.consultantEuroPerTonne(i).toDouble())), Type.style(13, FontWeight.SemiBold))
         if (game.finished && inPlan) {
             val c = game.contribution(i)
             Txt(t("Really %@ t in three years", (if (c < 0) "+" else "−") + tonnes(kotlin.math.abs(c))), Type.style(13, FontWeight.SemiBold, if (c > 0) Palette.accent else Palette.red))

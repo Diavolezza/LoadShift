@@ -147,10 +147,22 @@
             }
             window.addEventListener("error", function (e) { if (e.message) failed(e.message); });
             window.addEventListener("unhandledrejection", function (e) { failed(e.reason && (e.reason.message || e.reason)); });
-            // Called by the app once it runs (main.kt); the loading screen goes after its first frames.
+            // Called by the app once it runs (main.kt); the loading screen goes after its first frames and once the
+            // font is there (three files; without it "₂" and "↺" are boxes), but after five seconds at the latest.
             window.loadShiftStarted = function () {
                 window.loadShiftRunning = true;
-                setTimeout(function () { readyAt = Date.now(); if (!broken) box.style.display = "none"; }, 800);
+                var startedAt = Date.now();
+                function fontLoaded() {
+                    return performance.getEntriesByType("resource").filter(function (r) {
+                        return r.name.indexOf("/font/inter_") >= 0 && r.responseEnd > 0;
+                    }).length >= 3;
+                }
+                function hide() {
+                    if (!fontLoaded() && Date.now() - startedAt < 5000) return setTimeout(hide, 100);
+                    // A moment for the app to draw its text again with the font.
+                    setTimeout(function () { readyAt = Date.now(); if (!broken) box.style.display = "none"; }, 200);
+                }
+                setTimeout(hide, 600);
             };
             // Safari (all browsers on iPhone and iPad, Safari on the Mac) gets the app compiled to JavaScript: its
             // WebAssembly compiler draws the Kotlin/Wasm build blank. ?engine=js or ?engine=wasm to choose by hand.
