@@ -145,8 +145,30 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         version++
     }
 
+    /** The speed asked for while the panel holds settings that are not applied: the screen asks what to do first. */
+    var startAsked by mutableStateOf<Speed?>(null)
+        private set
+    /** The settings the player chose to leave unapplied: no second question about the same ones. */
+    private var leftUnapplied: Policy? = null
+
+    /** The answer to [startAsked]: apply the settings or not, then run. */
+    fun startAnyway(apply: Boolean) {
+        val wanted = startAsked ?: return
+        if (apply) applyDraft() else leftUnapplied = draftPolicy
+        startAsked = null
+        speed = wanted
+    }
+
+    fun cancelStart() {
+        startAsked = null
+    }
+
     fun changeSpeed(newSpeed: Speed) {
         if (isFinished && newSpeed != Speed.PAUSED) return
+        if (speed == Speed.PAUSED && newSpeed != Speed.PAUSED && !draftIsActive && draftPolicy != leftUnapplied) {
+            startAsked = newSpeed
+            return
+        }
         // E3/E2: a speed button while a sprint waits to be planned starts that sprint with what is picked – otherwise
         // the week would run without one (playtest round 2).
         if (newSpeed != Speed.PAUSED && canPlanSprint) { startSprint(); speed = newSpeed; return }
@@ -190,10 +212,22 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
 
     fun changeRenewal(site: Int, delta: Int) {
         if (!canRenew) return
+        // From now on the player decides this year: what the last run bought later in it is not added any more.
+        val thisYear = year
+        presetRenewal.keys.removeAll { yearOf(it) == thisYear }
+        buy(site, delta)
+    }
+
+    private fun yearOf(tick: Int): Int = scenario.renewal?.year((tick - scenario.startTick) / GameTime.TICKS_PER_DAY) ?: 0
+
+    private fun buy(site: Int, delta: Int) {
         // More: as far as this year's budget goes; fewer: only servers bought this year that have not arrived yet.
         val boughtNow = boughtInYear[year] ?: 0
         val n = (renewDraft[site] + delta).coerceIn(maxOf(installed(site), renewDraft[site] - boughtNow), renewDraft[site] + maxOf(0, budgetLeft))
-        boughtInYear[year] = boughtNow + (n - renewDraft[site])
+        val bought = n - renewDraft[site]
+        boughtInYear[year] = boughtNow + bought
+        // Remembered for "Play again": the next run buys the same servers at the same time.
+        renewLog.getOrPut(current.tick) { MutableList(siteCount) { 0 } }[site] += bought
         renewDraft = renewDraft.toMutableList().also { it[site] = n }
         changed()
     }
@@ -212,9 +246,6 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
             if (renewDraft[i] > sims[i].policy.renewed) {
                 sims[i].policy = sims[i].policy.copy(renewed = renewDraft[i])
                 sims[i].applyPolicy()
-                // Remembered for "Play again": the next run buys the same servers on the same day.
-                val day = (current.tick - scenario.startTick) / GameTime.TICKS_PER_DAY
-                renewLog[i][day] = renewDraft[i]
             }
         }
     }
@@ -223,7 +254,11 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     private fun checkQuarter() {
         val model = scenario.renewal ?: return
         val sinceStart = current.tick - scenario.startTick
-        if (sinceStart % (GameTime.TICKS_PER_DAY * model.daysPerYear) == 0) speed = Speed.PAUSED
+        if (sinceStart % (GameTime.TICKS_PER_DAY * model.daysPerYear) == 0) {
+            speed = Speed.PAUSED
+            // Now, not at the next tick: the panel shows what will be bought, and the player can still change it.
+            buyPreset()
+        }
     }
 
     /** O7: capacity of all servers of a site and the peak of the coming quarter (the current one while it runs). */
@@ -332,6 +367,12 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     /** Plans the open jobs again with the latest forecast (greenest-hours rule). */
     /** The player planned again after the forecast changed (compared with the solution in the debrief). */
     private var replanned = false
+
+    /** There is a plan by the forecast, and time has passed since it was made. */
+    val canReplan: Boolean get() {
+        val planned = simulation.plannedWithForecastOf ?: return false
+        return simulation.policy.batch == BatchMode.Greenest && simulation.tick > planned && !isFinished
+    }
 
     fun replan() {
         replanned = true
@@ -471,6 +512,16 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     /** O11: everything together – the panel has tabs (shop, batch, training), the timeline shows all three. */
     val isCapstone: Boolean get() = scenario.controls.size > 1 && scenario.training != null
     var panelTab by mutableIntStateOf(0)
+    /** Counts the clicks on "New forecast": the panel scrolls to its top each time. */
+    var panelTop by mutableIntStateOf(0)
+        private set
+
+    /** Opens the Batch tab at its top, where the message about the new forecast is. */
+    fun showForecastNews() {
+        val batch = tabs.indexOf(PanelTab.BATCH)
+        if (batch >= 0) panelTab = batch
+        panelTop++
+    }
 
     /** The panel's tabs when a scenario has more than one kind of control (O11, B12). */
     enum class PanelTab { CONTRACT, SHOP, BATCH, TRAINING }
@@ -669,6 +720,9 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     /** VMs can be moved until the day starts. */
     val canPlace: Boolean get() = simulation.history.isEmpty() && placement != null
 
+    /** The SLA to expect from the placement: the day simulated with the VMs' daily profiles, per mille. Not while drawing. */
+    fun expectedSla(): Int = current.projected(current.policy).sla
+
     /** Picks a VM up for dragging (always selects it). */
     fun pickVm(vm: Int) {
         if (!canPlace) return
@@ -751,15 +805,21 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
     // apply from the start and change when the solution changes them; sprint plans fill in at the start of each
     // sprint; servers by hand and servers bought switch by themselves; planning again happens when the forecast changes.
 
-    /** B7: the servers each site had after each quarter's purchase in this run (day → total), for "Play again". */
-    private var renewLog: List<MutableMap<Int, Int>> = List(siteCount) { mutableMapOf() }
+    /** B7: the servers bought in this run (tick → number per site), for "Play again". */
+    private val renewLog = mutableMapOf<Int, MutableList<Int>>()
 
     val solution: Solution? = Solutions.of(scenario)
     private var presetSprints: List<List<Int>> = emptyList()
     private var presetServers: Map<Int, Int> = emptyMap()
     private var presetChanges: Map<Int, Policy> = emptyMap()
     private var presetReplan: Set<Int> = emptySet()
-    private var presetRenewal: List<Map<Int, Int>> = emptyList()
+    /** B7: purchases still to come, of the last run or of the solution (tick → number per site). */
+    private val presetRenewal = mutableMapOf<Int, List<Int>>()
+
+    /** B7: makes the purchases planned for this moment, as far as this year's budget goes. */
+    private fun buyPreset() {
+        presetRenewal.remove(current.tick)?.forEachIndexed { site, n -> if (n != 0) buy(site, n) }
+    }
 
     /** Applies what the solution does at this tick (called before each tick). */
     private fun presetTick() {
@@ -767,15 +827,7 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         presetServers[tick]?.let { setWantedServers(it) }
         presetChanges[tick]?.let { setDraftFrom(it); setPolicy(it) }
         if (tick in presetReplan) replan()
-        if (presetRenewal.isNotEmpty() && (tick - scenario.startTick) % GameTime.TICKS_PER_DAY == 0) {
-            val day = (tick - scenario.startTick) / GameTime.TICKS_PER_DAY
-            for ((i, plan) in presetRenewal.withIndex()) plan[day]?.let { n ->
-                if (n > renewDraft[i]) {
-                    boughtInYear[year] = (boughtInYear[year] ?: 0) + (n - renewDraft[i])
-                    renewDraft = renewDraft.toMutableList().also { it[i] = n }
-                }
-            }
-        }
+        buyPreset()
     }
 
     /** A new run with the solution in the panel. */
@@ -789,7 +841,17 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         presetChanges = sol.changes
         presetReplan = sol.replanAt
         presetServers = sol.servers
-        presetRenewal = sol.renewal
+        // The solution names the total per site from a day on; bought is the difference to the total before.
+        for ((site, plan) in sol.renewal.withIndex()) {
+            var before = 0
+            for ((day, total) in plan.entries.sortedBy { it.key }) {
+                val tick = scenario.startTick + day * GameTime.TICKS_PER_DAY
+                val row = presetRenewal[tick] ?: List(siteCount) { 0 }
+                presetRenewal[tick] = row.toMutableList().also { it[site] = total - before }
+                before = total
+            }
+        }
+        buyPreset()
         presetSprints = sol.sprints
         presetSprints.firstOrNull()?.let { planSprint(it) }
         presetServers[current.tick]?.let { setWantedServers(it) }
@@ -1175,7 +1237,7 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         // the purchases (B7) and the sprints (E2, E3) – like the rules, which the draft keeps.
         val keptJobs = if (keepDraft && Control.BATCH_BY_HAND in scenario.controls)
             current.jobs.mapNotNull { job -> (job.startedAt ?: job.plannedStart)?.let { job.id to it } } else emptyList()
-        val keptRenewal = if (keepDraft && hasRenewal) renewLog.map { it.toMap() } else emptyList()
+        val keptRenewal = if (keepDraft && hasRenewal) renewLog.mapValues { it.value.toList() } else emptyMap()
         val keptSprints = if (keepDraft && hasSprints && sprintPlans.isNotEmpty())
             List((sprintPlans.keys.maxOrNull() ?: 0) + 1) { sprintPlans[it] ?: emptyList() } else emptyList()
         speed = Speed.PAUSED
@@ -1199,16 +1261,19 @@ class GameController(val scenario: Scenario, fresh: Boolean = false) {
         presetServers = emptyMap()
         presetChanges = emptyMap()
         presetReplan = emptySet()
-        presetRenewal = emptyList()
-        renewLog = List(siteCount) { mutableMapOf() }
+        presetRenewal.clear()
+        renewLog.clear()
         replanned = false
         stars = 0
         showEnd = false
         urgentJob = null
         forecastNews = false
+        startAsked = null
+        leftUnapplied = null
         warnedJobs.clear()
         for ((job, start) in keptJobs) current.plan(job, start)
-        presetRenewal = keptRenewal
+        presetRenewal.putAll(keptRenewal)
+        buyPreset()
         presetSprints = keptSprints
         presetSprints.firstOrNull()?.let { planSprint(it) }
         changed()

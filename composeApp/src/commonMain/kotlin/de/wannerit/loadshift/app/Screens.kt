@@ -421,6 +421,7 @@ private fun Story(scenario: Scenario, texts: ScenarioTexts, modifier: Modifier) 
             }
         }
         Term(texts)
+        OtherTerms(scenario)
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Txt(t("On the screen"), Type.heading)
             ScreenPreview(scenario, Modifier.fillMaxWidth())
@@ -431,6 +432,27 @@ private fun Story(scenario: Scenario, texts: ScenarioTexts, modifier: Modifier) 
                 }
             }
         }
+    }
+}
+
+/** Further terms the scenario uses: a click opens the meaning in place, another closes it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun OtherTerms(scenario: Scenario) {
+    val terms = remember(scenario) { briefingTerms(scenario) }
+    if (terms.isEmpty()) return
+    var open by remember(scenario) { mutableStateOf<String?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Txt(t("Also used here (click for the meaning)"), Type.style(15, FontWeight.SemiBold, Palette.secondary))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((term, _) in terms) {
+                val chosen = open == term
+                Txt(term, Type.style(16, FontWeight.SemiBold, if (chosen) Color.White else Palette.accent),
+                    Modifier.clip(RoundedCornerShape(50)).background(if (chosen) Palette.accent else Palette.accent.copy(alpha = 0.1f))
+                        .clickable { open = if (chosen) null else term }.padding(horizontal = 14.dp, vertical = 7.dp))
+            }
+        }
+        terms.firstOrNull { it.first == open }?.let { (_, text) -> Txt(t(text), Type.bodyLarge) }
     }
 }
 

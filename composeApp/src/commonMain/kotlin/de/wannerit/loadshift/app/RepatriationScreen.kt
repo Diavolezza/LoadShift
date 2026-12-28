@@ -98,7 +98,7 @@ class RepatriationController(val scenario: Scenario, fresh: Boolean = false) {
     fun whatIf(): List<Pair<String, MoveResult>> = listOf(
         t("Everything stays in the cloud in Frankfurt") to model.result(emptyMap()),
         t("Everything to the colocation") to model.result(model.all(Place.COLOCATION)),
-        t("The steady ones to the colocation, the rest stays") to model.result(mapOf(
+        t("ERP database, customer data archive and data warehouse to the colocation, the rest stays") to model.result(mapOf(
             "ERP database" to Move(Place.COLOCATION), "Customer data archive" to Move(Place.COLOCATION), "Data warehouse" to Move(Place.COLOCATION))),
         t("Steady load to the colocation, the rest to Stockholm, tests off at night") to model.result(model.example),
     )

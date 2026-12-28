@@ -27,6 +27,9 @@ private class Entry(val term: String, val text: String, val scenarios: List<Scen
 
 /** Terms the scenarios use without being about them. */
 private val GENERAL = listOf(
+    "SLA (Service Level Agreement)" to "A promise about the quality of a service, with a number to check it by. In the game the SLA is the share of requests answered fast enough. Above 85 % utilization a server answers some requests too slowly: they count half. A request without an answer counts as not met.",
+    "PPA (Power Purchase Agreement)" to "A contract with the operator of a certain wind or solar farm: the company buys its electricity at an agreed price for many years. The farm delivers only when the wind blows or the sun shines.",
+    "Server Equivalent" to "The computing power of one physical server, as a unit for the cloud: there an application gets a share of many servers. Four server equivalents are as much computing power as four servers of the company's own.",
     "Carbon Intensity" to "How much CO₂e the generation of one kilowatt-hour of electricity emits, in g CO₂e/kWh. It changes from hour to hour with the share of wind, sun, water, coal and gas in the grid.",
     "Circuit Breaker" to "A pattern for calls between building blocks: after repeated failures the caller stops calling for a while and answers without the other block – for example with less content – instead of failing too.",
     "Quality Scenario" to "A requirement for a quality attribute, written as a small story: a source, a stimulus, the part of the system it hits, the response and a measure – for example: after a storm many customers report damage (stimulus), the portal takes every report (response), down at most 4.4 hours a year (measure).",
@@ -50,6 +53,9 @@ private val GENERAL = listOf(
 
 /** The scenarios in which the general terms appear (by number; see Scenario.ALL). */
 private val GENERAL_IN = mapOf(
+    "SLA (Service Level Agreement)" to listOf(1, 4, 5, 6, 7, 9, 11, 12, 101, 102, 103),
+    "PPA (Power Purchase Agreement)" to listOf(12),
+    "Server Equivalent" to listOf(204),
     "Circuit Breaker" to listOf(108),
     "Quality Scenario" to listOf(108, 110, 112),
     "Long Polling" to listOf(109), "WebSocket" to listOf(109), "Push Notification" to listOf(109),
@@ -64,6 +70,41 @@ private val GENERAL_IN = mapOf(
     "Idle Power" to listOf(1, 5),
     "Carbon Intensity" to listOf(2, 3),
 )
+
+private const val PUE = "PUE (Power Usage Effectiveness)"
+private const val LOCATION = "Location-based and Market-based"
+
+/** The terms a briefing or its screen uses without explaining them, by scenario number: each opens there with a click. */
+private val IN_BRIEFING = mapOf(
+    1 to listOf("SLA (Service Level Agreement)", "Carbon Intensity"),
+    4 to listOf("SLA (Service Level Agreement)"),
+    5 to listOf("SLA (Service Level Agreement)"),
+    6 to listOf("SLA (Service Level Agreement)"),
+    7 to listOf("SLA (Service Level Agreement)", "Software Carbon Intensity (SCI)"),
+    9 to listOf("SLA (Service Level Agreement)"),
+    11 to listOf("SLA (Service Level Agreement)"),
+    12 to listOf("SLA (Service Level Agreement)", "PPA (Power Purchase Agreement)", LOCATION, "Scope 1, 2 and 3"),
+    101 to listOf("SLA (Service Level Agreement)", "Software Carbon Intensity (SCI)"),
+    102 to listOf("SLA (Service Level Agreement)"),
+    103 to listOf("SLA (Service Level Agreement)"),
+    108 to listOf("Quality Scenario", LOCATION),
+    109 to listOf(PUE, LOCATION),
+    110 to listOf("Tenant", "Quality Scenario", PUE, LOCATION),
+    111 to listOf("Erasure Coding", LOCATION),
+    112 to listOf("Quality Scenario", PUE, LOCATION),
+    201 to listOf("CO₂e (CO₂ equivalent)", "Scope 1, 2 and 3", LOCATION),
+    202 to listOf(LOCATION),
+    203 to listOf(LOCATION),
+    204 to listOf("Server Equivalent", "Colocation", PUE, LOCATION),
+)
+
+/** Term and meaning (a key of [GERMAN]) of the terms to explain in a scenario's briefing. */
+fun briefingTerms(scenario: Scenario): List<Pair<String, String>> {
+    val general = GENERAL.toMap()
+    return IN_BRIEFING[scenario.number].orEmpty().mapNotNull { term ->
+        (general[term] ?: Scenario.ALL.map { ScenarioTexts.of(it) }.firstOrNull { it.term == term }?.termText)?.let { term to it }
+    }
+}
 
 private fun entries(): List<Entry> {
     val byTerm = Scenario.ALL.groupBy { ScenarioTexts.of(it).term }

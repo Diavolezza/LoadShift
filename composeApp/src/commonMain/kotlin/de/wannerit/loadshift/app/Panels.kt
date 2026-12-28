@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +49,8 @@ import kotlinx.coroutines.launch
 fun ControlPanel(game: GameController, modifier: Modifier = Modifier) {
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
+    // News of the forecast stand at the top of the panel: bring them into view.
+    LaunchedEffect(game.forecastNews, game.panelTab, game.panelTop) { scroll.scrollTo(0) }
     Column(modifier.background(Palette.panel)) {
         Column(
             Modifier.weight(1f).verticalScroll(scroll).padding(20.dp),
@@ -324,8 +327,7 @@ private fun JobStatus(game: GameController, job: BatchJob, now: Int) {
 @Composable
 private fun BatchRules(game: GameController) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Txt(t("Batch rule"), Type.heading)
-        Txt(t("A rule sets when each job starts – you no longer plan every job by hand. Choose a rule and apply it; you can change it at any time."), Type.style(15, color = Palette.secondary))
+        // First, so that the button to plan again is in view when the panel is at its top.
         if (game.forecastNews) ForecastNews(game)
         else if (game.forecastOutdated) Row(
             Modifier.fillMaxWidth().background(Palette.amber.copy(alpha = 0.15f), RoundedCornerShape(10.dp)).padding(12.dp),
@@ -334,9 +336,11 @@ private fun BatchRules(game: GameController) {
             CheckMark(ok = false, warning = true)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Txt(t("New forecast since %@: the wind returns about a day later than forecast.", timeText(game.scenario.forecastMiss?.revisedAt ?: 0)), Type.style(15, FontWeight.SemiBold))
-                Txt(t("Plans made with the old forecast may now fall into dirty hours. Look at the new forecast below."), Type.callout)
+                ReplanHint(game)
             }
         }
+        Txt(t("Batch rule"), Type.heading)
+        Txt(t("A rule sets when each job starts – you no longer plan every job by hand. Choose a rule and apply it; you can change it at any time."), Type.style(15, color = Palette.secondary))
         RuleOption(game.draftKind == GameController.RuleKind.ASAP, { game.draftKind = GameController.RuleKind.ASAP }, t("As soon as possible"), t("Every job starts when it arrives."))
         RuleOption(game.draftKind == GameController.RuleKind.HOUR, { game.draftKind = GameController.RuleKind.HOUR }, t("At a fixed hour"), t("Every job starts at the next %@ after it arrives.", GameTime.at(0, game.draftHour).clockText)) {
             Stepper(GameTime.at(0, game.draftHour).clockText,
@@ -344,11 +348,13 @@ private fun BatchRules(game: GameController) {
         }
         RuleOption(game.draftKind == GameController.RuleKind.GREENEST, { game.draftKind = GameController.RuleKind.GREENEST }, t("Greenest hours (forecast)"), t("Every job is planned into the hours with the lowest forecast before its deadline. The plan is made once, when you apply the rule.")) {
             val active = game.simulation.policy.batch == BatchMode.Greenest
+            // While the message about a new forecast shows, its button is enough.
+            val inMessage = game.forecastNews || game.forecastOutdated
             val planned = game.simulation.plannedWithForecastOf
             if (active && planned != null) {
                 Txt(t("Planned with the forecast of %@.", timeText(planned)), Type.caption)
                 // Only once there is a newer forecast than the one the plan was made with (not right after the start).
-                if (game.simulation.tick > planned && !game.isFinished)
+                if (game.canReplan && !inMessage)
                     SecondaryButton(t("Plan again with the latest forecast")) { game.replan() }
             }
         }
@@ -446,6 +452,13 @@ fun capacityText(capacity: CapacityMode): String = when (capacity) {
     } ?: t("autoscaling at %@", Format.wholePercent(capacity.targetUtilization))
 }
 
+/** What a new forecast means for the plan, with the button to plan again where a plan by the forecast is running. */
+@Composable
+private fun ReplanHint(game: GameController) {
+    Txt(t("Plans made with the old forecast may now fall into dirty hours."), Type.callout)
+    if (game.canReplan) SecondaryButton(t("Plan again")) { game.replan() }
+}
+
 /** The forecast has changed: what that means for the plan, and the way to plan again. */
 @Composable
 private fun ForecastNews(game: GameController) {
@@ -456,7 +469,7 @@ private fun ForecastNews(game: GameController) {
         CheckMark(ok = false, warning = true)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Txt(t("Forecast update: the wind drops about 12 hours earlier than forecast."), Type.style(15, FontWeight.SemiBold))
-            Txt(t("Plans made with the old forecast may now fall into dirty hours. Look at the new forecast below."), Type.callout)
+            ReplanHint(game)
             Txt(t("OK"), Type.style(15, FontWeight.SemiBold, Palette.accent), Modifier.clip(RoundedCornerShape(6.dp)).clickable { game.dismissForecastNews() }.padding(horizontal = 4.dp))
         }
     }

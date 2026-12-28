@@ -143,8 +143,30 @@ fun GameScreen(game: GameController, onExit: () -> Unit, onNext: ((Scenario) -> 
                 timeline(Modifier.fillMaxWidth().height(timelineHeight))
             }
         }
+        if (game.startAsked != null) StartQuestion(game)
         if (game.showEnd) EndCard(game, onExit, onNext, onOverview)
         RotateHint(maxWidth, maxHeight)
+    }
+}
+
+/** The game is about to run, but the panel holds settings that are not applied: ask instead of running with the old ones. */
+@Composable
+private fun StartQuestion(game: GameController) {
+    Box(
+        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier.padding(24.dp).widthIn(max = 480.dp).background(Palette.panel, RoundedCornerShape(20.dp)).padding(28.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Txt(t("Your changes are not applied yet"), Type.heading)
+            Txt(t("You have changed settings on the right. They take effect only after “Apply”; until then the old settings run."), Type.callout)
+            PrimaryButton(t("Apply and start")) { game.startAnyway(apply = true) }
+            SecondaryButton(t("Start with the old settings")) { game.startAnyway(apply = false) }
+            SecondaryButton(t("Back")) { game.cancelStart() }
+        }
     }
 }
 
@@ -420,7 +442,7 @@ private fun GoalBar(game: GameController, compact: Boolean = false) {
             val revised = scenario.forecastMiss?.revisedAt ?: 0
             Txt(t("New forecast since %@", timeText(revised)), Type.style(13, FontWeight.SemiBold, Color(0xFFB0741A)),
                 Modifier.clip(RoundedCornerShape(50)).background(Palette.amber.copy(alpha = 0.18f))
-                    .clickable { game.tabs.indexOf(GameController.PanelTab.BATCH).takeIf { it >= 0 }?.let { game.panelTab = it } }
+                    .clickable { game.showForecastNews() }
                     .padding(horizontal = 10.dp, vertical = 4.dp), maxLines = 1)
         }
         // Live ticks for the star goals too (playtest round 2): green when the run so far meets them – and the first
@@ -689,7 +711,6 @@ fun Table(header: List<String>, rows: List<List<String>>, firstWidth: Float = 0.
 /** The same run replayed with other rules: the same load and grid mix, so only the rules differ. */
 @Composable
 private fun WhatIf(game: GameController) {
-    val you = game.totals
     val ref = game.referenceTotals
     // The end card appears at once; "what if" (whole scenarios replayed) follows after the first frame.
     var computed by remember(game.version) { mutableStateOf(game.whatIfReady) }
@@ -703,11 +724,13 @@ private fun WhatIf(game: GameController) {
         Spacer(Modifier.height(8.dp))
         val pue = game.scenario.cooling != null
         val labelWeight = if (pue) 0.38f else 0.50f
+        // B8: only the training runs, so there are no requests and no SLA; what counts is when it is done.
+        val onlyTraining = game.hasTraining && !game.hasInteractive && !game.hasBatch
         Row {
             Spacer(Modifier.weight(labelWeight))
-            Txt(t("CO₂ vs. you"), Type.caption.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
+            Txt(t("CO₂ vs. reference"), Type.caption.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
             if (pue) Txt(t("PUE"), Type.caption.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.12f))
-            Txt(if (game.hasBatch) t("Missed") else if (game.scenario.streaming != null) t("Rating") else if (game.hasInference) t("Quality") else if (game.hasWeb) t("LCP") else if (game.hasPipeline) t("Feedback") else if (game.hasServices) t("Response") else t("SLA"), Type.caption.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f), maxLines = 1)
+            Txt(if (onlyTraining) t("Training done") else if (game.hasBatch) t("Missed") else if (game.scenario.streaming != null) t("Rating") else if (game.hasInference) t("Quality") else if (game.hasWeb) t("LCP") else if (game.hasPipeline) t("Feedback") else if (game.hasServices) t("Response") else t("SLA"), Type.caption.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f), maxLines = 1)
             Spacer(Modifier.weight(0.14f))
         }
         if (computed == null) Txt(t("Calculating …"), Type.style(15, color = Palette.secondary))
@@ -720,13 +743,16 @@ private fun WhatIf(game: GameController) {
             Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (secret) Txt(t("A setting you have not found yet"), Type.style(15, color = Palette.secondary).copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), Modifier.weight(labelWeight))
                 else Txt(label, Type.callout, Modifier.weight(labelWeight))
-                Txt(Format.change(totals.emissions, you.emissions), Type.callout.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
+                Txt(Format.change(totals.emissions, ref.emissions), Type.callout.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
                 if (pue) Txt(Format.number(totals.pue / 1_000.0, 2), Type.callout.copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.12f))
                 val inference = game.scenario.inference
                 val web = game.scenario.web
  val pipe = game.scenario.pipeline
                 val svc = game.scenario.services
-                if (svc != null) {
+                if (onlyTraining) {
+                    val done = totals.trainingFinishedAt
+                    Txt(done?.let { timeText(it) } ?: t("not done"), Type.style(15, color = if (done != null) Palette.ink else Palette.red).copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
+                } else if (svc != null) {
                     Txt(t("%lld ms", totals.meanLatency), Type.style(15, color = if (totals.meanLatency <= svc.latencyLimit) Palette.ink else Palette.red).copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
                 } else if (pipe != null) {
                     Txt(t("%@ min", Format.number(totals.meanFeedback / 10.0, 1)), Type.style(15, color = if (totals.meanFeedback <= pipe.feedbackLimit * 10) Palette.ink else Palette.red).copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), Modifier.weight(0.18f))
