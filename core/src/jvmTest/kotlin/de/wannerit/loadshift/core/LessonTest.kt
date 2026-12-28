@@ -1044,7 +1044,7 @@ class LessonTest {
         val careful = mapOf(
             "Old test environments" to c(Decision.ELIMINATE, 0), "Old reporting system" to c(Decision.ELIMINATE, 0), "Old intranet" to c(Decision.ELIMINATE, 0),
             "Web shop" to c(Decision.INVEST, 1), "Fax server" to c(Decision.ELIMINATE, 2), "Wiki" to c(Decision.ELIMINATE, 1),
-            "Data warehouse" to c(Decision.INVEST, 2), "Time recording" to c(Decision.ELIMINATE, 3), "Warehouse management" to c(Decision.MIGRATE, 3),
+            "Data warehouse" to c(Decision.INVEST, 2), "Time recording" to c(Decision.INVEST, 3), "Warehouse management" to c(Decision.MIGRATE, 3),
             "CRM" to c(Decision.INVEST, 4), "Old customer portal" to c(Decision.MIGRATE, 5), "ERP" to c(Decision.INVEST, 5),
         )
         val plans = listOf(
@@ -1054,6 +1054,7 @@ class LessonTest {
             "careful, ERP migrated late" to careful + ("ERP" to c(Decision.MIGRATE, 5)),
             "careful, old systems left running" to careful.mapValues { it.value.copy(decommission = false) },
             "careful, mail archive eliminated" to careful + ("Mail archive" to c(Decision.ELIMINATE, 9)),
+            "careful, time recording eliminated" to careful + ("Time recording" to c(Decision.ELIMINATE, 3)),
         )
         val lines = mutableListOf("P3 Tidy up with TIME: baseline ${model.baselineKg / 1_000} t over ${model.quarters / 4} years, ${model.capacity} projects at a time")
         val results = plans.associate { (name, plan) ->
@@ -1069,8 +1070,9 @@ class LessonTest {
         assertEquals(1, stars("by quadrant, old systems left running"))
         assertEquals(3, stars("careful: quick wins first, ERP tuned"))
         assertEquals(2, stars("careful, ERP migrated late"))
-        assertEquals(2, stars("careful, old systems left running"))
+        assertEquals(1, stars("careful, old systems left running"))
         assertEquals(0, stars("careful, mail archive eliminated"))
+        assertEquals(0, stars("careful, time recording eliminated"))
     }
 
     @Test fun p4LeaveTheCloud() {
