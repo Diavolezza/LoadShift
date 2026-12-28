@@ -1608,6 +1608,10 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Berechnet von 03:00 bis 07:00 alle Katalogseiten in allen Varianten (Sprache, Währung, Sortierung) vorab, damit morgens nichts fehlt.",
     "from year %lld, quarter %lld: %lld new servers" to
         "ab Jahr %lld, Quartal %lld: %lld neue Server",
+    "First full backup" to
+        "Erstes Vollbackup",
+    "Second full backup" to
+        "Zweites Vollbackup",
     "Full backup" to
         "Vollbackup",
     "Full: entries are pushed out before their TTL ends." to
@@ -3232,6 +3236,12 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Die Lösung",
     "The solution goes into the screen; look at it and carry it out." to
         "Die Lösung kommt in den Bildschirm; sieh sie dir an und setz sie um.",
+    "The debrief appears with your first star or after \"Show the solution\"." to
+        "Die Auflösung erscheint ab dem ersten Stern oder über „Lösung zeigen“.",
+    "The saving today can be smaller than the part's share: with little data the better algorithm does almost the same work. The gap grows with the data." to
+        "Die Ersparnis heute kann kleiner sein als der Anteil: Bei wenig Daten macht der bessere Algorithmus fast genauso viel Arbeit. Der Unterschied wächst mit den Daten.",
+    "The scenarios make different assumptions about the manufacturing of servers and about the grid. Compare figures only within one scenario." to
+        "Die Szenarien rechnen mit unterschiedlichen Annahmen zur Herstellung der Server und zum Strommix. Vergleiche Zahlen nur innerhalb eines Szenarios.",
     "The sources marked [S…] are listed at the end of the glossary." to
         "Die Quellen [S…] stehen am Ende des Lexikons.",
     "The sources of data, and your plan: the budget, what you have spent and the button that carries the plan out." to
@@ -3356,6 +3366,8 @@ internal val GERMAN: Map<String, String> = mapOf(
         "Heute nutzte die Plattform überall dieselben Muster. Ein Muster lohnt sich aber nur dort, wo sein Problem liegt. CQRS passt zum Fahrplan, der für jede Änderung tausendfach gelesen wird; bei den Buchungen kostet das zweite Modell nur. Event Sourcing zahlt sich aus, wo die Historie eine Anforderung ist, wie beim Prüfpfad der Zahlungen; anderswo ist es ein Speicher, der nur wächst. Lambda rechnet alles zweimal; ein Stream mit Replay erfüllt dieselbe Anforderung. Publish/Subscribe spart am meisten, wenn jede App nur bekommt, was sie betrifft. Alles an alle zu schicken verursachte halb so viel CO₂ wie ständiges Nachfragen, aber immer noch etwa viermal so viel wie Meldungen je Linie. Pipes and Filters müssen nicht den ganzen Tag als Services warten: Als Batch warten die Schritte auf sauberen Strom. Eine fehlerhafte Datei hält trotzdem nur ihre eigene Pipe an.",
     "Today, some parts of the code hardly matter: a lookup in a list, a query without an index, a nightly job that compares every pair of products. But their work grows with the data – in step with it, or even with its square. Savings by a constant factor look bigger today. The complexity of an algorithm describes how its work grows." to
         "Heute gemessen spielen manche Teile des Codes kaum eine Rolle: eine Suche in einer Liste, eine Abfrage ohne Index, ein nächtlicher Job, der jedes Produktpaar vergleicht. Doch ihre Arbeit wächst mit den Daten, im Gleichschritt oder sogar mit dem Quadrat. Konstante Einsparungen sehen heute größer aus. Die Komplexität eines Algorithmus beschreibt, wie seine Arbeit wächst.",
+    "↓ More below" to
+        "↓ Weiter unten steht noch mehr",
     "today: −%@" to
         "heute: −%@",
     "Together" to

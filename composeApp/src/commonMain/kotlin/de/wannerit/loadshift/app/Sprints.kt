@@ -88,6 +88,7 @@ fun SprintPanel(game: GameController) {
 
         // The backlog
         Txt(t("Backlog"), Type.subheading)
+        if (growth != null) Txt(t("The saving today can be smaller than the part's share: with little data the better algorithm does almost the same work. The gap grows with the data."), Type.caption)
         val carried = game.sprintCarried
         val order = carried + game.sprintDraft
         for ((i, item) in backlog.withIndex()) {

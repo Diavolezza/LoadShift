@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,60 +41,81 @@ import de.wannerit.loadshift.core.BatchPlanner
 import de.wannerit.loadshift.core.Control
 import de.wannerit.loadshift.core.GameTime
 import de.wannerit.loadshift.core.ServerState
+import kotlinx.coroutines.launch
 
 /** The controls on the right (docs/CONCEPT.md 10.1): only what the scenario unlocks. */
 @Composable
 fun ControlPanel(game: GameController, modifier: Modifier = Modifier) {
-    Column(
-        modifier.background(Palette.panel).verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        if (game.isTabbed) {
-            CapstoneTabs(game)
-            when (game.tabs.getOrElse(game.panelTab) { game.tabs.first() }) {
-                GameController.PanelTab.CONTRACT -> ContractPanel(game)
-                GameController.PanelTab.SHOP -> { CapacityRules(game); NowBox(game) }
-                GameController.PanelTab.BATCH -> BatchPanel(game)
-                GameController.PanelTab.TRAINING -> TrainingPanel(game)
-            }
-        } else if (Control.BATCH_BY_HAND in game.scenario.controls || Control.BATCH_RULES in game.scenario.controls) {
-            BatchPanel(game)
-        } else if (Control.CACHING in game.scenario.controls) {
-            CachePanel(game)
-            NowBox(game)
-        } else if (Control.SPRINTS in game.scenario.controls) {
-            SprintPanel(game)
-            NowBox(game)
-        } else if (Control.PLACEMENT in game.scenario.controls) {
-            PlacementPanel(game)
-        } else if (Control.SERVICES in game.scenario.controls) {
-            ServicesPanel(game)
-        } else if (Control.PIPELINE in game.scenario.controls) {
-            PipelinePanel(game)
-        } else if (Control.PAGES in game.scenario.controls) {
-            PagesPanel(game)
-        } else if (Control.INFERENCE in game.scenario.controls) {
-            InferencePanel(game)
-        } else if (Control.LOCATION in game.scenario.controls) {
-            LocationPanel(game)
-        } else if (Control.STREAMING in game.scenario.controls) {
-            StreamingPanel(game)
-        } else if (Control.TRAINING in game.scenario.controls) {
-            TrainingPanel(game)
-        } else if (Control.RENEWAL in game.scenario.controls) {
-            RenewalPanel(game)
-        } else if (Control.COOLING in game.scenario.controls) {
-            CoolingPanel(game)
-            CapacityRules(game)
-            NowBox(game)
-        } else if (Control.CAPACITY_RULES in game.scenario.controls) {
-            CapacityRules(game)
-            NowBox(game)
-        } else {
-            Txt(t("Capacity"), Type.heading)
-            ManualCapacity(game)
-            NowBox(game)
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    Column(modifier.background(Palette.panel)) {
+        Column(
+            Modifier.weight(1f).verticalScroll(scroll).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            PanelContent(game)
         }
+        // At the top of a panel longer than the screen: say that it goes on below.
+        if (scroll.value == 0 && scroll.maxValue > 0) {
+            HDivider()
+            Txt(t("↓ More below"), Type.style(14, FontWeight.SemiBold, Palette.accent).copy(textAlign = TextAlign.Center),
+                Modifier.fillMaxWidth().clickable { scope.launch { scroll.animateScrollBy(scroll.viewportSize * 0.8f) } }.padding(vertical = 8.dp))
+        }
+        // E4: the panel is long, so "Apply" stays in view below it.
+        if (Control.CACHING in game.scenario.controls) {
+            HDivider()
+            Box(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) { ApplyRow(game) { cacheText(it.cache) } }
+        }
+    }
+}
+
+@Composable
+private fun PanelContent(game: GameController) {
+    if (game.isTabbed) {
+        CapstoneTabs(game)
+        when (game.tabs.getOrElse(game.panelTab) { game.tabs.first() }) {
+            GameController.PanelTab.CONTRACT -> ContractPanel(game)
+            GameController.PanelTab.SHOP -> { CapacityRules(game); NowBox(game) }
+            GameController.PanelTab.BATCH -> BatchPanel(game)
+            GameController.PanelTab.TRAINING -> TrainingPanel(game)
+        }
+    } else if (Control.BATCH_BY_HAND in game.scenario.controls || Control.BATCH_RULES in game.scenario.controls) {
+        BatchPanel(game)
+    } else if (Control.CACHING in game.scenario.controls) {
+        CachePanel(game)
+        NowBox(game)
+    } else if (Control.SPRINTS in game.scenario.controls) {
+        SprintPanel(game)
+        NowBox(game)
+    } else if (Control.PLACEMENT in game.scenario.controls) {
+        PlacementPanel(game)
+    } else if (Control.SERVICES in game.scenario.controls) {
+        ServicesPanel(game)
+    } else if (Control.PIPELINE in game.scenario.controls) {
+        PipelinePanel(game)
+    } else if (Control.PAGES in game.scenario.controls) {
+        PagesPanel(game)
+    } else if (Control.INFERENCE in game.scenario.controls) {
+        InferencePanel(game)
+    } else if (Control.LOCATION in game.scenario.controls) {
+        LocationPanel(game)
+    } else if (Control.STREAMING in game.scenario.controls) {
+        StreamingPanel(game)
+    } else if (Control.TRAINING in game.scenario.controls) {
+        TrainingPanel(game)
+    } else if (Control.RENEWAL in game.scenario.controls) {
+        RenewalPanel(game)
+    } else if (Control.COOLING in game.scenario.controls) {
+        CoolingPanel(game)
+        CapacityRules(game)
+        NowBox(game)
+    } else if (Control.CAPACITY_RULES in game.scenario.controls) {
+        CapacityRules(game)
+        NowBox(game)
+    } else {
+        Txt(t("Capacity"), Type.heading)
+        ManualCapacity(game)
+        NowBox(game)
     }
 }
 

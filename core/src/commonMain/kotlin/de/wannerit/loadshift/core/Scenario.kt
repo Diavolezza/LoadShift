@@ -427,12 +427,12 @@ data class Scenario(
             goals = StarGoals(600, SpecialGoal.Reduction(750)),
             batchLimit = 12,
             batchJobs = listOf(
-                BatchJobSpec.of("Full backup", 8, 14, GameTime.at(0, 1), GameTime.at(2, 23)),
+                BatchJobSpec.of("First full backup", 8, 14, GameTime.at(0, 1), GameTime.at(2, 23)),
                 BatchJobSpec.of("Data warehouse reload", 10, 12, GameTime.at(1, 2), GameTime.at(3, 20)),
                 BatchJobSpec.of("Recommendations", 8, 16, GameTime.at(2, 6), GameTime.at(4, 22)),
                 BatchJobSpec.of("Billing run", 12, 10, GameTime.at(3, 0), GameTime.at(5, 12)),
                 BatchJobSpec.of("Search index", 8, 10, GameTime.at(4, 6), GameTime.at(6, 18)),
-                BatchJobSpec.of("Full backup", 8, 14, GameTime.at(5, 1), GameTime.at(6, 23)),
+                BatchJobSpec.of("Second full backup", 8, 14, GameTime.at(5, 1), GameTime.at(6, 23)),
             ),
             contract = ContractModel(ppaEnergy = 2_038_948_500L),
         )
