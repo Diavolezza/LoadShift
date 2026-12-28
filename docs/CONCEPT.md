@@ -415,7 +415,8 @@ its end – only if switching off is chosen; an elimination removes it. ★ need
 and nothing eliminated that must stay (high business value, or the law); ★★ −25 %, ★★★ −30 % over three years. Each
 quadrant's decision as early as possible: −18.8 % with the old systems switched off, −2.1 % without (★); quick wins
 first and the ERP tuned: −30.9 % (★★★); the same with the ERP migrated: −26.3 % (★★); without switching off: −24.9 %
-(★). The mail archive and the time recording must stay by law.
+(★). The mail archive and the time recording must stay by law. The top bar shows the CO₂ of the plan over three years as
+it changes: the ticks at the stars reacted to the plan already, but not how far it is from them.
 
 **As built (P4).** Per application and place over three years: servers × hours × (120 W + 240 W × utilization) × PUE
 × grid, plus the making of the servers (1.5 t each, three fifths of a five-year life; none for the server room's

@@ -119,7 +119,7 @@ class ScenarioTexts(
                 situation = "Thirteen applications, sorted the way enterprise architects sort them: by business value and by technical condition. The IT management wants less CO₂ over the next three years. The team can run three projects at a time; tuning an application, migrating it to a new platform or switching it off takes one to seven quarters. Today everything simply keeps running.",
                 idea = "Gartner's TIME model gives each quadrant a decision: tolerate what is in good condition but of little value, invest in what is good and valuable, migrate what is valuable but in poor condition, eliminate what is neither. Counted over three years, two things matter as much as the decision: when a project starts – the team can only run three – and when the old system is really off.",
                 screen = listOf(
-                    "At the top: how many projects you plan and the most at a time; below it your goals.",
+                    "At the top: how many projects you plan, the most at a time and the CO₂ of your plan compared with today; below it your goals.",
                     "The TIME matrix: technical condition to the right, business value up; each bubble an application, its size the CO₂ a year, its colour your decision. Click a bubble to decide.",
                     "The project plan: each project over twelve quarters, and how many run at a time.",
                     "The selected application: its facts, the four decisions with what they take and bring, the start quarter – and the button that carries out the plan.",
